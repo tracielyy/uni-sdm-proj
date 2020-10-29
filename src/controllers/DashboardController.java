@@ -21,12 +21,11 @@ public class DashboardController {
       
         // Reporter
          dashboardScene = new Scene(dashboardView.reporterDashboard());
-      
-        
-        
+
         // Reviewer
         //dashboardView.reviewerDashboard();
         
+        dashboardScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(dashboardScene);
         
     }
