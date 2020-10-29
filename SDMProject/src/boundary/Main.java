@@ -127,5 +127,4 @@ public class Main extends Application {
         launch(args);
     }
 
-//trying to see if you can see the changes
 }
