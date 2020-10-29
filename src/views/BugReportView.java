@@ -19,6 +19,7 @@ import javafx.collections.*;
 public class BugReportView {
     HomeController homeControl = new HomeController();
     DashboardController dashboardControl = new DashboardController();
+    LoginController loginControl = new LoginController();
     GridPane gp;
     private Hyperlink link[];
     private Label submitBugLabel, bugCategoryLabel, categoryLabel1, categoryLabel2, categoryLabel3;
@@ -40,7 +41,7 @@ public class BugReportView {
 
         link[0].setOnAction(e -> homeControl.displayHome());
         link[1].setOnAction(e -> dashboardControl.displayDashboard());
-//        link[2].setOnAction(e -> LoginView.LogOut());
+        link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
 
@@ -111,8 +112,8 @@ public class BugReportView {
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome());
-//        link[1].setOnAction(e -> Main.displayDashboard());
-//        link[2].setOnAction(e -> LoginView.LogOut());
+        link[1].setOnAction(e -> dashboardControl.displayDashboard());
+        link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
 
