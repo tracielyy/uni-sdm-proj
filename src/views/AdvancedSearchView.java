@@ -20,6 +20,8 @@ import javafx.collections.*;
 
 public class AdvancedSearchView {
     HomeController homeControl = new HomeController();
+    DashboardController dashControl = new DashboardController();
+    LoginController loginControl = new LoginController();
     GridPane gp;
     private Hyperlink link[];
     private Label advSearchLabel, searchLabel1, searchLabel2, searchLabel3;
@@ -34,8 +36,8 @@ public class AdvancedSearchView {
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome());
-//        link[1].setOnAction(e -> Main.displayDashboard());
-//        link[2].setOnAction(e -> LoginView.LogOut());
+        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
 
