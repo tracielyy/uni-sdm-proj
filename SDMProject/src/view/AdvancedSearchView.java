@@ -1,0 +1,68 @@
+
+package view;
+
+import boundary.Main;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
+import javafx.scene.text.FontWeight;
+import javafx.collections.*;
+
+public class AdvancedSearchView
+{
+    GridPane gp;
+    private Hyperlink link[];
+    private Label advSearchLabel, searchLabel1, searchLabel2, searchLabel3;
+    
+    public GridPane advSearch()
+    {
+	gp = Main.mainGrid(); // create default grid
+	HBox hb = new HBox(4);
+	
+        link = new Hyperlink[3];
+        link[0] = new Hyperlink("Home");
+	link[1] = new Hyperlink("Dashboard");
+        link[2] = new Hyperlink("Logout"); // if user is logged in
+
+        link[0].setOnAction(e -> Main.displayHome());
+	link[1].setOnAction(e -> Main.displayDashboard());
+	link[2].setOnAction(e-> LoginView.LogOut());
+
+        hb.getChildren().addAll(link);
+
+	advSearchLabel = new Label("Advanced Search");
+	advSearchLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+	
+	searchLabel1 = new Label ("Classification");
+	searchLabel1.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
+	
+	searchLabel2 = new Label("Products");
+	searchLabel2.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
+	
+	searchLabel3 = new Label("Bug Status");
+	searchLabel3.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
+	
+	String[] classificationCategory = {"Client Software", "Developer Infrastructure", "Components", "Server Software", "Other"};
+	String[] productsCategory = {"Internet", "Mozilla", "Chrome"};
+	String[] bugStatusCategory = {"Opened", "Unassigned", "Solved", "Closed"};
+	
+	ComboBox classification = new ComboBox(FXCollections.observableArrayList(classificationCategory));
+	ComboBox products = new ComboBox(FXCollections.observableArrayList(productsCategory));
+	ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugStatusCategory));
+	
+	Button search = new Button("Search");
+	
+	gp.add(advSearchLabel, 0, 0);
+	gp.add(hb,4,0);
+	gp.add(searchLabel1, 2, 1);
+	gp.add(searchLabel2, 3, 1);
+	gp.add(searchLabel3, 4, 1);
+	gp.add(classification, 2, 2);
+	gp.add(products, 3, 2);
+	gp.add(bugStatus, 4, 2);
+	gp.add(search, 3, 3);
+	return gp;
+    }
+}
