@@ -4,7 +4,6 @@ package views;
 import controllers.*;
 import main.Main;
 
-
 // java library
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -18,9 +17,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 
-
 // Home Page UI
-public class HomeView{
+public class HomeView {
+
     private Hyperlink link[];
     private Image icon;
     private ImageView grpLogo;
@@ -30,31 +29,32 @@ public class HomeView{
     private Image documentationIcon, advSearchIcon, submitIcon, searchIcon;
     private ImageView documentation, advancedSearch, submitNewBug, search;
     GridPane gp;
+
     
 
-
     //return Home Layout
-    public GridPane Home()
-    {
+    public GridPane Home() {
         // controller objects
         LoginController loginControl = new LoginController();
         DashboardController dashboardControl = new DashboardController();
+        BugReportController bugReportControl = new BugReportController();
+        AdvancedSearchController advancedSearchControl = new AdvancedSearchController();
+        DocumentationController documentControl = new DocumentationController();
+
         gp = Main.mainGrid(); // create default grid
-        
+
         // Icon and Logo
         String ic = "icons/MilkyMoon.jpg";
         icon = new Image(ic); // App Icon
         grpLogo = new ImageView(new Image(ic,
-                100,100,false,false)); // place image in image view        
+                100, 100, false, false)); // place image in image view        
 
         HBox hb = new HBox(4);
 
         link = new Hyperlink[2];
-        link[0]= new Hyperlink("Dashboard");
+        link[0] = new Hyperlink("Dashboard");
         link[1] = new Hyperlink("Logout");
-            
 
-    
         link[0].setOnAction(e -> {
             dashboardControl.displayDashboard();
         });
@@ -75,7 +75,7 @@ public class HomeView{
         document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
         EventHandler<ActionEvent> documentationEventHandler = (ActionEvent e) -> {
-//            Main.displayDocumentation();
+            documentControl.displayDocumentation();
         };
         documentationBtn.addEventFilter(ActionEvent.ACTION, documentationEventHandler);
 
@@ -92,7 +92,7 @@ public class HomeView{
         EventHandler<ActionEvent> advSearchEventHandler = new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-//                Main.displayAdvSearch();
+                advancedSearchControl.displayAdvancedSearch();
             }
         };
         advancedSearchBtn.addEventFilter(ActionEvent.ACTION, advSearchEventHandler);
@@ -106,11 +106,10 @@ public class HomeView{
         submitBug = new Label("Submit New Bug");
         submitBug.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
-        
         EventHandler<ActionEvent> submitNewBugEventHandler = new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-//                Main.displayBugReportPage1();
+                bugReportControl.displayBugReportPage1();
             }
         };
 
