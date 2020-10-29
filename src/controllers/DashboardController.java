@@ -25,6 +25,7 @@ public class DashboardController {
         // Reviewer
         //dashboardView.reviewerDashboard();
         
+        // set stylesheet 
         dashboardScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(dashboardScene);
         
