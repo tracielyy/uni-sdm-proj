@@ -24,6 +24,7 @@ public class DashboardView{
     private final HBox hb = new HBox(4);
     
     HomeController homeControl = new HomeController();
+    LoginController loginControl = new LoginController();
 //dashboard for bug reporters
     public GridPane reporterDashboard()
     {        
@@ -35,7 +36,7 @@ public class DashboardView{
         link[1] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome());
-//        link[1].setOnAction(e -> LoginView.LogOut());
+        link[1].setOnAction(e -> loginControl.LogOut());
 
         dashboardLabel = new Label ("Bugs reported by you");
         dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));        
