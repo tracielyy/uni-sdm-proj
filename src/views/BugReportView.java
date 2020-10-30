@@ -15,6 +15,8 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.collections.*;
+import javafx.geometry.Pos;
+import javafx.scene.layout.Priority;
 
 public class BugReportView {
 
@@ -111,6 +113,7 @@ public class BugReportView {
         BugReportController bugReportControl = new BugReportController();
         gp = Main.mainGrid(); // create default grid
         HBox hb = new HBox(4);
+        HBox buttonBox = new HBox(2);
 
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
@@ -138,14 +141,19 @@ public class BugReportView {
         back = new Button("Back");
         submit = new Button("Submit");
         back.setOnAction(e -> bugReportControl.displayBugReportPage1());
+        
+        buttonBox.getChildren().addAll(back, submit);
+        buttonBox.setSpacing(400);
+        buttonBox.setAlignment(Pos.CENTER);
+        
         gp.add(newBug, 0, 0);
         gp.add(hb, 4, 0);
         gp.add(title, 0, 1);
-        gp.add(titleField, 1, 1);
+        gp.add(titleField, 1, 1, 2,1);
         gp.add(description, 0, 2);
-        gp.add(descriptionField, 1, 2);
-        gp.add(back, 1, 3);
-        gp.add(submit, 2, 3);
+        gp.add(descriptionField, 1, 2, 2, 1);
+        gp.add(buttonBox, 1, 3,2,1);
+//        gp.add(submit, 2, 3);
         return gp;
     }
 
