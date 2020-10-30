@@ -39,7 +39,9 @@ public class LoginView {
 
     // return Login UI
     public GridPane Login() {
-        LoginController loginControl = new LoginController(); // create controller object
+        // create controller object
+        LoginController loginControl = new LoginController(); 
+        
         String checkUser, checkPassword;
         gp = Main.mainGrid(); // create default grid
         // Icon and Logo
@@ -66,38 +68,34 @@ public class LoginView {
         note.setTextFill(Color.RED);
         note.setVisible(false);
 
-        EventHandler<ActionEvent> signInHandler = new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent e) {
-                String user = uNameField.getText().trim();
-                String pw = passwordField.getText().trim();    
-               
-                /* debug input values */
-                System.out.println(user);
-                System.out.println(pw);
-                
-                if (!user.equals("")&& !pw.equals("")) { // check for empty fields
-                    note.setVisible(false);
-                    if (loginControl.checkCredentials(user, pw)) {
+        EventHandler<ActionEvent> signInHandler = (ActionEvent e) -> {
+            String user = uNameField.getText().trim();
+            String pw = passwordField.getText().trim();
+
+            /* debug input values */
+            System.out.println(user);
+            System.out.println(pw);
+
+            if (!user.equals("") && !pw.equals("")) { // check for empty fields
+                note.setVisible(false);
+                if (loginControl.checkCredentials(user, pw)) {
 //		    move to home
-                        System.out.println("Successfully logged in"); //debug txt
-                        hc.displayHome();
+                    System.out.println("Successfully logged in"); //debug txt
+                    hc.displayHome();
 //		    show bug reported by user list
-//		    show bug assigned to user list 
-                    } else {
-                        System.out.println("Wrong credential. Fail to login"); // debug txt
-                        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                        alert.setTitle("Error");
-                        alert.setContentText("Error logging in system");
-                        alert.show();
-                        uNameField.setText("");
-                        passwordField.setText("");
-                    }
+//		    show bug assigned to user list
                 } else {
-                    System.out.println("Email/Password is left blank");
-                    note.setVisible(true);
-                    
+                    System.out.println("Wrong credential. Fail to login"); // debug txt
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Error");
+                    alert.setContentText("Error logging in system");
+                    alert.show();
+                    uNameField.setText("");
+                    passwordField.setText("");
                 }
+            } else {
+                System.out.println("Email/Password is left blank");
+                note.setVisible(true);
 
             }
         };
