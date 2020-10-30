@@ -44,10 +44,10 @@ public class HomeView {
         gp = Main.mainGrid(); // create default grid
 
         // Icon and Logo
-        String ic = "icons/MilkyMoon.jpg";
+        String ic = "icons/BugAppLogo.PNG";
         icon = new Image(ic); // App Icon
         grpLogo = new ImageView(new Image(ic,
-                100, 100, false, false)); // place image in image view        
+                150, 80, false, false)); // place image in image view        
 
         HBox hb = new HBox(4);
 

@@ -45,10 +45,10 @@ public class LoginView {
         String checkUser, checkPassword;
         gp = Main.mainGrid(); // create default grid
         // Icon and Logo
-        String ic = "icons/MilkyMoon.jpg"; // change to group logo
+        String ic = "icons/BugAppLogo.PNG"; // change to group logo
         icon = new Image(ic); // App Icon
         grpLogo = new ImageView(new Image(ic,
-                100, 100, false, false)); // place image in image view
+                150, 80, false, false)); // place image in image view
 
         login = new Label("Login");
         login.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
