@@ -89,11 +89,8 @@ public class HomeView {
         advsearch.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
         // call AdvanceSearchView
-        EventHandler<ActionEvent> advSearchEventHandler = new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent e) {
-                advancedSearchControl.displayAdvancedSearch();
-            }
+        EventHandler<ActionEvent> advSearchEventHandler = (ActionEvent e) -> {
+            advancedSearchControl.displayAdvancedSearch();
         };
         advancedSearchBtn.addEventFilter(ActionEvent.ACTION, advSearchEventHandler);
 
@@ -106,11 +103,9 @@ public class HomeView {
         submitBug = new Label("Submit New Bug");
         submitBug.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
-        EventHandler<ActionEvent> submitNewBugEventHandler = new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent e) {
-                bugReportControl.displayBugReportPage1();
-            }
+        // call Bug Reporting Page 1
+        EventHandler<ActionEvent> submitNewBugEventHandler = (ActionEvent e) -> {
+            bugReportControl.displayBugReportPage1();
         };
 
         submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);
@@ -124,11 +119,8 @@ public class HomeView {
         searchBar = new TextField();
         searchBar.setPromptText("Search");
 
-        EventHandler<ActionEvent> searchBarEventHandler = new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent e) {
-
-            }
+        // call Search View
+        EventHandler<ActionEvent> searchBarEventHandler = (ActionEvent e) -> {
         };
 
         //add
