@@ -7,7 +7,7 @@ import views.*;
 
 public class BugReportController {
     Scene bugReportScene;
-    int width = 850;
+    int width = 980;
     int height = 500;
 
     BugReportView bugReportView = new BugReportView();
