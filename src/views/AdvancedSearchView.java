@@ -63,6 +63,7 @@ public class AdvancedSearchView {
 
         Button search = new Button("Search");
 
+        // add to grid
         gp.add(advSearchLabel, 0, 0);
         gp.add(hb, 4, 0);
         gp.add(searchLabel1, 2, 1);
