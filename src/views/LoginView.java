@@ -2,6 +2,7 @@ package views;
 
 // project library
 import controllers.*;
+import java.util.HashSet;
 import main.Main;
 
 // java library
@@ -12,9 +13,11 @@ import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
-import javafx.scene.layout.GridPane;
+import javafx.scene.layout.*;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.Pos;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -32,18 +35,21 @@ public class LoginView {
     private Label login;
     private ScrollBar scroll;
     private Hyperlink[] nav;
+
     GridPane gp;
-    HomeController hc = new HomeController();
-    LoginController lc = new LoginController();
     
 
     // return Login UI
     public GridPane Login() {
         // create controller object
+            HomeController hc = new HomeController();
         LoginController loginControl = new LoginController(); 
         
         String checkUser, checkPassword;
         gp = Main.mainGrid(); // create default grid
+
+        
+
         // Icon and Logo
         String ic = "icons/BugAppLogo.PNG"; // change to group logo
         icon = new Image(ic); // App Icon
@@ -100,17 +106,16 @@ public class LoginView {
             }
         };
         SignIn.addEventFilter(ActionEvent.ACTION, signInHandler);
-
-
-        gp.add(grpLogo, 0, 0); // grp icon at top left hand corner
-        gp.add(login, 2, 1);
-        gp.add(Username, 1, 2);
-        gp.add(uNameField, 2, 2);
-        gp.add(Password, 1, 3);
-        gp.add(passwordField, 2, 3);
-        gp.add(SignIn, 3, 3);
-        gp.add(note,1,4);
-        
+     
+        gp.add(grpLogo, 0, 0, 1, 2); // grp icon at top left hand corner
+        gp.add(Username, 0, 2);
+        gp.add(uNameField, 1, 2);
+        gp.add(Password, 0, 3);
+        gp.add(passwordField, 1, 3);
+        gp.add(SignIn, 2, 3);
+        gp.add(note,0,4);
+        gp.setAlignment(Pos.CENTER);
+      
         return gp;
     }
 
