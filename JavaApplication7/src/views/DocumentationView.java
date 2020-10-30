@@ -1,0 +1,73 @@
+package views;
+
+// project library
+import main.Main;
+import controllers.*;
+
+// java library
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.geometry.Insets;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
+import javafx.scene.text.FontWeight;
+
+public class DocumentationView {
+    HomeController homeControl = new HomeController();
+    DashboardController dashControl = new DashboardController();
+    LoginController loginControl = new LoginController();
+    BugReportController bugReportControl = new BugReportController();
+    
+    private Hyperlink link[], documentLink[], reportLink[];
+    private Label document, report;
+    GridPane gp;
+
+    public GridPane document() {
+        gp = Main.mainGrid(); // create default grid
+
+        document = new Label("Documentation");
+        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+
+        HBox hb = new HBox(4);
+
+        link = new Hyperlink[3];
+        link[0] = new Hyperlink("Home");
+        link[1] = new Hyperlink("Dashboard");
+        link[2] = new Hyperlink("Logout"); // if user is logged in
+
+        link[0].setOnAction(e -> homeControl.displayHome());
+        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[2].setOnAction(e -> loginControl.LogOut());
+
+        hb.getChildren().addAll(link);
+
+        documentLink = new Hyperlink[3];
+        documentLink[0] = new Hyperlink("1. About this document");
+        documentLink[0].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 20));
+        documentLink[1] = new Hyperlink("2. User Guide");
+        documentLink[1].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 20));
+        documentLink[2] = new Hyperlink("3. Admin Guide");
+        documentLink[2].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 20));
+
+        report = new Label("This documentation undoubtly has bugs. If you find a bug, please file them ");
+        report.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
+        reportLink = new Hyperlink[1];
+        reportLink[0] = new Hyperlink("here");
+        reportLink[0].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
+        reportLink[0].setOnAction(e -> bugReportControl.displayBugReportPage1());
+
+        gp.add(document, 0, 0);
+        gp.add(hb, 4, 0);
+        gp.add(documentLink[0], 2, 1);
+        gp.add(documentLink[1], 2, 2);
+        gp.add(documentLink[2], 2, 3);
+        gp.add(report, 2, 4);
+        gp.add(reportLink[0], 3, 4);
+        return gp;
+    }
+}
