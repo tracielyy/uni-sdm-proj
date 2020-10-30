@@ -11,8 +11,8 @@ import main.Main;
 import views.LoginView;
 
 public class LoginController {
-    private int width = Main.getWidth();
-    private int height = Main.getHeight();
+    private int width = 500;
+    private int height = 300;
     public  String roleName = null;
     private final User user = new User(); // create user object
     private ArrayList<User> userList;
@@ -48,7 +48,7 @@ public class LoginController {
     public void displayLogin(){
         LoginView lv = new LoginView();
         Scene loginView = new Scene(lv.Login(), width, height);
-        loginView.getStylesheets().add("css/MainCSS.css");
+//        loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
         
         
