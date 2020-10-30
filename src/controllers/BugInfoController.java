@@ -1,14 +1,20 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package controllers;
 
-/**
- *
- * @author yanyi
- */
+import javafx.scene.Scene;
+import main.Main;
+import views.*;
+
 public class BugInfoController {
+    int width = 850;
+    int height = 500;
+    Scene BugInfoScene;
+    BugInfoView bugInfoView = new BugInfoView();
+    
+    public void displayBugInfo(){
+        BugInfoScene = new Scene(bugInfoView.BugInfo(),width, height);
+        BugInfoScene.getStylesheets().add("css/MainCSS.css");
+        Main.getStage().setScene(BugInfoScene);
+    }
     
 }
