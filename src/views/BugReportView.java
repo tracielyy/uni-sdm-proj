@@ -20,6 +20,8 @@ public class BugReportView {
     HomeController homeControl = new HomeController();
     DashboardController dashboardControl = new DashboardController();
     LoginController loginControl = new LoginController();
+    BugReportController bugReportControl = new BugReportController();
+    
     GridPane gp;
     private Hyperlink link[];
     private Label submitBugLabel, bugCategoryLabel, categoryLabel1, categoryLabel2, categoryLabel3;
@@ -79,16 +81,12 @@ public class BugReportView {
         categoryLabel3 = new Label("Bugs only found in Internet Explorer");
         categoryLabel3.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
 
-        EventHandler<ActionEvent> eventHandler = new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent e) {
-//                Main.displayBugReportPage2();
-            }
-
+        EventHandler<ActionEvent> categoryHandler = (ActionEvent e) -> {
+            bugReportControl.displayBugReportPage2();
         };
-        google.addEventFilter(ActionEvent.ACTION, eventHandler);
-        firefox.addEventFilter(ActionEvent.ACTION, eventHandler);
-        ie.addEventFilter(ActionEvent.ACTION, eventHandler);
+        google.addEventFilter(ActionEvent.ACTION, categoryHandler);
+        firefox.addEventFilter(ActionEvent.ACTION, categoryHandler);
+        ie.addEventFilter(ActionEvent.ACTION, categoryHandler);
 
         gp.add(submitBugLabel, 0, 0);
         gp.add(hb, 4, 0);
@@ -131,7 +129,7 @@ public class BugReportView {
 
         back = new Button("Back");
         submit = new Button("Submit");
-//        back.setOnAction(e -> Main.displayBugReportPage1());
+        back.setOnAction(e -> bugReportControl.displayBugReportPage1());
         gp.add(newBug, 0, 0);
         gp.add(hb, 4, 0);
         gp.add(title, 0, 1);
