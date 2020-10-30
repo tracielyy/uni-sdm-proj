@@ -15,12 +15,12 @@ import views.*;
  * @author yanyi
  */
 public class HomeController {
-    int width = 1000;
+    int width = 850;
     int height = 500;
     HomeView hv = new HomeView();
     
     public void displayHome(){
-        Scene homeView = new Scene(hv.Home(), 1000, 500);
+        Scene homeView = new Scene(hv.Home(), width, height);
         homeView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(homeView); // get main stage and set homepage
     }
