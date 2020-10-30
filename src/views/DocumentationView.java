@@ -19,6 +19,10 @@ import javafx.scene.text.FontWeight;
 
 public class DocumentationView {
     HomeController homeControl = new HomeController();
+    DashboardController dashControl = new DashboardController();
+    LoginController loginControl = new LoginController();
+    BugReportController bugReportControl = new BugReportController();
+    
     private Hyperlink link[], documentLink[], reportLink[];
     private Label document, report;
     GridPane gp;
@@ -37,8 +41,8 @@ public class DocumentationView {
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome());
-//        link[1].setOnAction(e -> Main.displayDashboard());
-//        link[2].setOnAction(e -> LoginView.LogOut());
+        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
 
@@ -55,7 +59,7 @@ public class DocumentationView {
         reportLink = new Hyperlink[1];
         reportLink[0] = new Hyperlink("here");
         reportLink[0].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
-//        reportLink[0].setOnAction(e -> BugReportControl.displayBugReportPage1());
+        reportLink[0].setOnAction(e -> bugReportControl.displayBugReportPage1());
 
         gp.add(document, 0, 0);
         gp.add(hb, 4, 0);
