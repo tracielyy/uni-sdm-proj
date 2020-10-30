@@ -35,8 +35,8 @@ public class AdvancedSearchView {
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> homeControl.displayHome());
-        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[0].setOnAction(e -> homeControl.displayHome()); // home page
+        link[1].setOnAction(e -> dashControl.displayDashboard()); // dashboard page
         link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
