@@ -58,7 +58,7 @@ public class Main extends Application {
         
         window.getIcons().add(icon); // set app icon
         window.setTitle("1Sem4K Bug App"); // app title
-        window.setMaximized(false);  // set full screen (true)
+        window.setMaximized(true);  // set full screen (true)
         window.show();
 
     }
