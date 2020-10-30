@@ -1,0 +1,10 @@
+.hyperlink
+{
+    -fx-border-color: transparent;
+    -fx-text-fill: black;
+}
+.hyperlink:hover
+{
+    -fx-underline: true;
+
+}
