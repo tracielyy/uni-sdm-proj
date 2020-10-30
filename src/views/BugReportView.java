@@ -17,10 +17,7 @@ import javafx.scene.text.FontWeight;
 import javafx.collections.*;
 
 public class BugReportView {
-    HomeController homeControl = new HomeController();
-    DashboardController dashboardControl = new DashboardController();
-    LoginController loginControl = new LoginController();
-    BugReportController bugReportControl = new BugReportController();
+
     
     GridPane gp;
     private Hyperlink link[];
@@ -32,7 +29,13 @@ public class BugReportView {
     private Image chrome, ff, IE;
     private ImageView chromeIcon, ffIcon, IEIcon;
 
+    // page 1
     public GridPane bugReport() {
+        // controller object
+        HomeController homeControl = new HomeController();
+        DashboardController dashboardControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+        BugReportController bugReportControl = new BugReportController();
         gp = Main.mainGrid(); // create default grid
         HBox hb = new HBox(4);
 
@@ -100,7 +103,12 @@ public class BugReportView {
         return gp;
     }
 
+    // page 2
     public GridPane bugReport2() {
+        HomeController homeControl = new HomeController();
+        DashboardController dashboardControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+        BugReportController bugReportControl = new BugReportController();
         gp = Main.mainGrid(); // create default grid
         HBox hb = new HBox(4);
 
