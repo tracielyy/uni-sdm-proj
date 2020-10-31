@@ -51,7 +51,7 @@ public class LoginController {
     public void displayLogin(){
         LoginView lv = new LoginView();
         Scene loginView = new Scene(lv.Login(), width, height);
-        loginView.getStylesheets().add("css/MainCSS.css");
+//        loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
         
         
@@ -65,8 +65,8 @@ public class LoginController {
             /* debug input values */
             System.out.println(user);
             System.out.println(pw);
-
-            if (!user.equals("") && !pw.equals("")) { // check for empty fields
+            homeControl.displayHome();
+            /*if (!user.equals("") && !pw.equals("")) { // check for empty fields
                 note.setVisible(false);
                 if (checkCredentials(user, pw)) {
 //		    move to home
@@ -87,7 +87,7 @@ public class LoginController {
                 System.out.println("Email/Password is left blank");
                 note.setVisible(true);
 
-            }
+            }*/
     }
     
 
