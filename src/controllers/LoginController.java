@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import main.Main;
 import views.LoginView;
@@ -50,8 +52,9 @@ public class LoginController {
     
     public void displayLogin(){
         LoginView lv = new LoginView();
-        Scene loginView = new Scene(lv.Login(), width, height);
-//        loginView.getStylesheets().add("css/MainCSS.css");
+        ScrollPane p = lv.Login();
+        Scene loginView = new Scene(p, width, height);
+        loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
         
         
@@ -65,8 +68,8 @@ public class LoginController {
             /* debug input values */
             System.out.println(user);
             System.out.println(pw);
-            homeControl.displayHome();
-            /*if (!user.equals("") && !pw.equals("")) { // check for empty fields
+
+            if (!user.equals("") && !pw.equals("")) { // check for empty fields
                 note.setVisible(false);
                 if (checkCredentials(user, pw)) {
 //		    move to home
@@ -87,7 +90,7 @@ public class LoginController {
                 System.out.println("Email/Password is left blank");
                 note.setVisible(true);
 
-            }*/
+            }
     }
     
 

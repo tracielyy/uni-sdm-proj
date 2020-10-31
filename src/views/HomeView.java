@@ -8,12 +8,9 @@ import main.Main;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
@@ -66,7 +63,6 @@ public class HomeView {
         });
 
         hb.getChildren().addAll(link);
-        hb.setAlignment(Pos.CENTER);
 
         //create icons for documentation, advanced search and submit new bug
         documentationIcon = new Image("icons/Documentation.jpg");
@@ -118,8 +114,8 @@ public class HomeView {
         search = new ImageView(searchIcon);
         search.setFitHeight(30);
         search.setPreserveRatio(true);
-//        searchBtn = new Button();
-//        searchBtn.setGraphic(search);
+        searchBtn = new Button();
+        searchBtn.setGraphic(search);
         searchBar = new TextField();
         searchBar.setPromptText("Search");
 
@@ -127,15 +123,6 @@ public class HomeView {
         EventHandler<ActionEvent> searchBarEventHandler = (ActionEvent e) -> {
         };
 
-        
-        
-        EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
-            if (k.getCode().equals(KeyCode.ENTER)) {
-
-            }
-        };
-        
-        
         //add
         gp.add(grpLogo, 0, 0); // grp icon at top left hand corner
         gp.add(hb, 4, 0);
@@ -147,9 +134,6 @@ public class HomeView {
         gp.add(submitBug, 4, 3);
         gp.add(searchBar, 2, 4, 2, 1);
         gp.add(searchBtn, 4, 4);
-        
-        gp.setAlignment(Pos.CENTER);
-        gp.setGridLinesVisible(true);
 
         return gp;
     }
