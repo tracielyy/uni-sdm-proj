@@ -23,11 +23,14 @@ public class HomeController {
     
     public void displayHome(){
         HomeView hv = new HomeView();
-        ScrollPane pane = hv.Home();
+        ScrollPane pane = hv.ReporterHome(); // reporter
+//        ScrollPane pane = hv.Home(); // other user home
         Scene homeView = new Scene(pane, width, height);
         homeView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(homeView); // get main stage and set homepage
     }
+    
+    
 
 
 }
