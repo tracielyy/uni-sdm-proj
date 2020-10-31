@@ -18,6 +18,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.input.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -93,39 +94,24 @@ public class LoginView {
         HBox row3 = new HBox();
         row3.getChildren().add(note);
         row3.setAlignment(Pos.CENTER);
+        
 
-        EventHandler<ActionEvent> signInHandler = (ActionEvent e) -> {
-            String user = uNameField.getText().trim();
-            String pw = passwordField.getText().trim();
-
-            /* debug input values */
-            System.out.println(user);
-            System.out.println(pw);
-
-            if (!user.equals("") && !pw.equals("")) { // check for empty fields
-                note.setVisible(false);
-                if (loginControl.checkCredentials(user, pw)) {
-//		    move to home
-                    System.out.println("Successfully logged in"); //debug txt
-                    hc.displayHome();
-//		    show bug reported by user list
-//		    show bug assigned to user list
-                } else {
-                    System.out.println("Wrong credential. Fail to login"); // debug txt
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Error");
-                    alert.setContentText("Wrong credential entered. Fail to login");
-                    alert.show();
-                    uNameField.setText("");
-                    passwordField.setText("");
-                }
-            } else {
-                System.out.println("Email/Password is left blank");
-                note.setVisible(true);
-
+        
+        EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
+            if(k.getCode().equals(KeyCode.ENTER)){
+                loginControl.signIn(uNameField,passwordField,note);
             }
         };
+
+        EventHandler<ActionEvent> signInHandler = (ActionEvent e) -> {
+                loginControl.signIn(uNameField, passwordField, note);
+        };
+        
+        // register eventfilters
         SignIn.addEventFilter(ActionEvent.ACTION, signInHandler);
+        SignIn.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
+        uNameField.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
+        passwordField.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
         
 
         gp.add(hLogo, 0, 0, 3, 1); // grp icon at top
