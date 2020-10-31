@@ -218,7 +218,8 @@ public class BugInfoView {
                 if(ke.getCode().equals(KeyCode.ENTER))
                 {
                     bugInfoControl.storeNewComment(newComment.getText());
-                    displayComments.setText(bugInfoControl.displayComments());
+                    displayComments.appendText(newComment.getText());
+                    displayComments.appendText("\n");
                     newComment.setText("");
                 }
             }

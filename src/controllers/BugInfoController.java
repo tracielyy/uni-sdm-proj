@@ -11,7 +11,7 @@ public class BugInfoController {
     int height = 500;
     Scene BugInfoScene;
     BugInfoView bugInfoView = new BugInfoView();
-    private ArrayList<String> allComments;
+    private ArrayList<String> allComments = new ArrayList<>();;
     
     public void displayBugInfo(){
         BugInfoScene = new Scene(bugInfoView.BugInfo(),width, height);
@@ -20,7 +20,6 @@ public class BugInfoController {
     }
     private void getComments()
     {
-        allComments = new ArrayList<>();
         allComments.add("Hi");
         allComments.add("Hello");
     }

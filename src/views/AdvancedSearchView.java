@@ -3,7 +3,6 @@ package views;
 // project library
 import main.Main;
 import controllers.*;
-
 // java library
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -22,6 +21,7 @@ public class AdvancedSearchView {
     HomeController homeControl = new HomeController();
     DashboardController dashControl = new DashboardController();
     LoginController loginControl = new LoginController();
+    BugInfoController bugInfoControl = new BugInfoController();
     GridPane gp;
     private Hyperlink link[];
     private Label advSearchLabel, searchLabel1, searchLabel2, searchLabel3;
@@ -62,7 +62,16 @@ public class AdvancedSearchView {
         ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugStatusCategory));
 
         Button search = new Button("Search");
-
+        EventHandler<ActionEvent> eventHandler = new EventHandler<ActionEvent>() 
+	{
+	    @Override
+	    public void handle(ActionEvent e)
+	    {
+		bugInfoControl.displayBugInfo();
+	    }
+	    
+	};
+        search.addEventFilter(ActionEvent.ACTION, eventHandler);
         // add to grid
         gp.add(advSearchLabel, 0, 0);
         gp.add(hb, 4, 0);
