@@ -8,3 +8,8 @@
     -fx-underline: true;
 
 }
+
+.text-field
+{
+    -fx-background-radius: 10;
+}

@@ -51,7 +51,7 @@ public class LoginController {
     public void displayLogin(){
         LoginView lv = new LoginView();
         Scene loginView = new Scene(lv.Login(), width, height);
-//        loginView.getStylesheets().add("css/MainCSS.css");
+        loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
         
         
