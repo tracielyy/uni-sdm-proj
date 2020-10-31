@@ -43,11 +43,13 @@ public class LoginView {
     // return Login UI
     public GridPane Login() {
         // create controller object
-            HomeController hc = new HomeController();
+        HomeController hc = new HomeController();
         LoginController loginControl = new LoginController(); 
         
         String checkUser, checkPassword;
+
         gp = Main.mainGrid(); // create default grid
+
 
         
 
@@ -66,8 +68,10 @@ public class LoginView {
         // Row 1: email
         Username = new Label("Email:");
         Username.setFont(Font.font("Comic Sans MS", 18));
+        Username.setMinSize(Label.USE_PREF_SIZE,  Label.USE_PREF_SIZE); // prevent txt bcome ellipsis
         uNameField = new TextField();
         uNameField.setPromptText("you@example.com"); // set placeholders
+        uNameField.setMinSize(TextField.USE_PREF_SIZE,  TextField.USE_PREF_SIZE); // prevent txt bcome ellipsis
         Username.setAlignment(Pos.CENTER_RIGHT);
         HBox row1 = new HBox(2);
         row1.getChildren().addAll(Username, uNameField);
@@ -76,9 +80,11 @@ public class LoginView {
 
         // Row 2: password
         Password = new Label("Password:");
+        Password.setMinSize(Label.USE_PREF_SIZE, Label.USE_PREF_SIZE); // prevent txt bcome ellipsis
         Password.setFont(Font.font("Comic Sans MS", 18));
         passwordField = new PasswordField();
         passwordField.setPromptText("Enter password"); // set placeholders        
+        passwordField.setMinSize(TextField.USE_PREF_SIZE,  TextField.USE_PREF_SIZE); // prevent txt bcome ellipsis
         HBox row2 = new HBox(2);
         row2.getChildren().addAll(Password, passwordField);
         row2.setAlignment(Pos.CENTER_RIGHT);
@@ -122,7 +128,20 @@ public class LoginView {
         gp.setAlignment(Pos.CENTER);
 //        gp.setGridLinesVisible(true);
 
-        return gp;
+
+
+        ScrollPane scroll = new ScrollPane();
+        scroll.setContent(gp);
+        scroll.setPrefSize(1000, 800);
+        scroll.setFitToWidth(true);
+        scroll.setFitToHeight(true);
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        
+        GridPane grid = new GridPane();
+        grid.add(scroll,0,1);
+
+        return grid;
     }
 
  
