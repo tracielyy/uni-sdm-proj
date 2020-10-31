@@ -96,7 +96,7 @@ public class LoginView {
         row3.setAlignment(Pos.CENTER);
         
 
-        
+        // event handlers
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if(k.getCode().equals(KeyCode.ENTER)){
                 loginControl.signIn(uNameField,passwordField,note);
