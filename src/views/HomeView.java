@@ -36,7 +36,7 @@ public class HomeView {
     
 
     //return Home Layout
-    public GridPane Home() {
+    public ScrollPane Home() {
         // controller objects
         LoginController loginControl = new LoginController();
         DashboardController dashboardControl = new DashboardController();
@@ -114,16 +114,16 @@ public class HomeView {
 
         submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);
 
-        searchIcon = new Image("icons/Search.jpg");
-        search = new ImageView(searchIcon);
-        search.setFitHeight(30);
-        search.setPreserveRatio(true);
+//        searchIcon = new Image("icons/Search.jpg");
+//        search = new ImageView(searchIcon);
+//        search.setFitHeight(30);
+//        search.setPreserveRatio(true);
 //        searchBtn = new Button();
 //        searchBtn.setGraphic(search);
         searchBar = new TextField();
         searchBar.setPromptText("Search");
 
-        // call Search View
+//         call Search View
         EventHandler<ActionEvent> searchBarEventHandler = (ActionEvent e) -> {
         };
 
@@ -146,11 +146,17 @@ public class HomeView {
         gp.add(advsearch, 3, 3);
         gp.add(submitBug, 4, 3);
         gp.add(searchBar, 2, 4, 2, 1);
-        gp.add(searchBtn, 4, 4);
         
         gp.setAlignment(Pos.CENTER);
         gp.setGridLinesVisible(true);
 
-        return gp;
+        ScrollPane scroll = new ScrollPane();
+        scroll.setContent(gp);
+        scroll.setFitToWidth(true);
+        scroll.setFitToHeight(true);
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
+        return scroll;
     }
 }

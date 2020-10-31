@@ -6,6 +6,8 @@
 package controllers;
 
 import javafx.scene.Scene;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import main.Main;
 import views.*;
@@ -17,10 +19,12 @@ import views.*;
 public class HomeController {
     int width = 850;
     int height = 500;
-    HomeView hv = new HomeView();
+    
     
     public void displayHome(){
-        Scene homeView = new Scene(hv.Home(), width, height);
+        HomeView hv = new HomeView();
+        ScrollPane pane = hv.Home();
+        Scene homeView = new Scene(pane, width, height);
         homeView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(homeView); // get main stage and set homepage
     }
