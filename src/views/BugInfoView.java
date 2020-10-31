@@ -4,11 +4,19 @@ import main.Main;
 import controllers.LoginController;
 import controllers.HomeController;
 import controllers.DashboardController;
+import controllers.BugInfoController;
+
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -21,12 +29,13 @@ public class BugInfoView {
     private Label titleLbl; 
     private Hyperlink link[];
     
-    public GridPane BugInfo()
+    public ScrollPane BugInfo()
     {
         gp = Main.mainGrid();
         LoginController loginControl = new LoginController();
         HomeController homeControl = new HomeController();
         DashboardController dashboardControl = new DashboardController();
+        BugInfoController bugInfoControl=  new BugInfoController();
         HBox hb = new HBox(4);
 	
         link = new Hyperlink[3];
@@ -175,15 +184,66 @@ public class BugInfoView {
         Button attachFile = new Button ("Add New File");
         vb5.getChildren().addAll(attachment, attachFile);        
         
+       Label comments = new Label("Comments");
+        comments.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+        
+        TextField newComment = new TextField();
+        newComment.setEditable(false);
+        newComment.setDisable(true);
+        
+        Button addComment = new Button("Add Comment");
+        addComment.setOnAction(new EventHandler<ActionEvent>()
+        {
+           @Override
+           public void handle(ActionEvent event)
+           {
+               newComment.setEditable(true);
+               newComment.setDisable(false);
+           }
+        });
+        
+        VBox vb = new VBox();
+        vb.getChildren().addAll(addComment, newComment);
+        
+        TextArea displayComments = new TextArea();
+        displayComments.setEditable(false);
+        displayComments.setDisable(true);
+        displayComments.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
+        displayComments.setPrefHeight(300);
+        newComment.setOnKeyPressed(new EventHandler<KeyEvent>()
+        {
+            @Override
+            public void handle(KeyEvent ke)
+            {
+                if(ke.getCode().equals(KeyCode.ENTER))
+                {
+                    bugInfoControl.storeNewComment(newComment.getText());
+                    displayComments.setText(bugInfoControl.displayComments());
+                    newComment.setText("");
+                }
+            }
+        });        
+        
+        displayComments.setText(bugInfoControl.displayComments());           
+               
         gp.add(titleLbl, 0, 0);
-        gp.add(hb1 ,0, 1);
+        gp.add(editBtn ,0, 1);
         gp.add(hb, 2, 0);
         gp.add(vb1,0, 2);
         gp.add(vb2, 0, 3);
         gp.add(vb3, 0, 4);
         gp.add(vb4, 0, 5);
         gp.add(vb5, 0, 6);
+        gp.add(comments, 0 ,7);
+        gp.add(vb, 0, 8);
+        gp.add(displayComments, 0 , 9);
+        
+        ScrollPane sp = new ScrollPane();
+        sp.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        sp.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        sp.setContent(gp);
+        
 	//used when searching for bug reports
-        return gp;
+        return sp;
     }
 }
