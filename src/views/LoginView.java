@@ -30,14 +30,13 @@ public class LoginView {
     private Label Password;
     private static TextField uNameField;
     private static PasswordField passwordField;
-    private Image icon;
     private ImageView grpLogo;
     private Label note;
     private Label login;
     private ScrollBar scroll;
     private Hyperlink[] nav;
 
-    GridPane gp;
+    private GridPane gp;
     
 
     // return Login UI
@@ -53,7 +52,6 @@ public class LoginView {
 
         // Icon and Logo
         String ic = "icons/BugAppLogo.PNG"; // change to group logo
-        icon = new Image(ic); // App Icon
         grpLogo = new ImageView(new Image(ic,
                 150, 80, false, false)); // place image in image view
         HBox hLogo = new HBox();
@@ -116,7 +114,7 @@ public class LoginView {
                     System.out.println("Wrong credential. Fail to login"); // debug txt
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setTitle("Error");
-                    alert.setContentText("Error logging in system");
+                    alert.setContentText("Wrong credential entered. Fail to login");
                     alert.show();
                     uNameField.setText("");
                     passwordField.setText("");
