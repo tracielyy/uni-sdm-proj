@@ -152,8 +152,7 @@ public class BugReportView {
         gp.add(titleField, 1, 1, 2,1);
         gp.add(description, 0, 2);
         gp.add(descriptionField, 1, 2, 2, 1);
-        gp.add(buttonBox, 1, 3,2,1);
-//        gp.add(submit, 2, 3);
+        gp.add(buttonBox, 1, 3,2,1);   
         return gp;
     }
 
