@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import main.Main;
 import views.LoginView;
@@ -50,7 +52,8 @@ public class LoginController {
     
     public void displayLogin(){
         LoginView lv = new LoginView();
-        Scene loginView = new Scene(lv.Login(), width, height);
+        ScrollPane p = lv.Login();
+        Scene loginView = new Scene(p, width, height);
         loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
         

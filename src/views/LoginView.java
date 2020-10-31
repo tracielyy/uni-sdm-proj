@@ -3,6 +3,7 @@ package views;
 // project library
 import controllers.*;
 import java.util.HashSet;
+import java.util.Set;
 import main.Main;
 
 // java library
@@ -41,7 +42,7 @@ public class LoginView {
     
 
     // return Login UI
-    public GridPane Login() {
+    public ScrollPane Login() {
         // create controller object
         HomeController hc = new HomeController();
         LoginController loginControl = new LoginController(); 
@@ -132,16 +133,13 @@ public class LoginView {
 
         ScrollPane scroll = new ScrollPane();
         scroll.setContent(gp);
-        scroll.setPrefSize(1000, 800);
         scroll.setFitToWidth(true);
         scroll.setFitToHeight(true);
         scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        
-        GridPane grid = new GridPane();
-        grid.add(scroll,0,1);
+       
 
-        return grid;
+        return scroll;
     }
 
  
