@@ -5,12 +5,7 @@ import main.Main;
 import controllers.*;
 
 // java library
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
@@ -70,8 +65,4 @@ public class DocumentationView {
         gp.add(reportLink[0], 3, 4);
         return gp;
     }
-    
-                                                                                                                            
-    
-    
 }

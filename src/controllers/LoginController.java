@@ -8,9 +8,7 @@ import java.util.ArrayList;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import main.Main;
 import views.LoginView;
@@ -18,7 +16,7 @@ import views.LoginView;
 public class LoginController {
     private int width = 500;
     private int height = 300;
-    public  String roleName = null;
+    public  Role roleName = null;
     private final User user = new User(); // create user object
     private ArrayList<User> userList;
     
@@ -32,7 +30,7 @@ public class LoginController {
             if(dataUser.equals(username) && dataPassword.equals(password))
             {
                 verify = true;
-                roleName = userList.get(i).getRole().name();
+                roleName = userList.get(i).getRole();
             }
         }
         if (verify)
@@ -41,20 +39,15 @@ public class LoginController {
         }
         return verify;
     }
-    public String getRoleName(String username){
-        for (User u: userList){
-            if(u.getUsername().equals(username)){
-                roleName =u.getRole().name();
-            }
-        }
+    public Role getRoleName(){
+        
         return roleName;
     }
     
     public void displayLogin(){
         LoginView lv = new LoginView();
-        ScrollPane p = lv.Login();
-        Scene loginView = new Scene(p, width, height);
-        loginView.getStylesheets().add("css/MainCSS.css");
+        Scene loginView = new Scene(lv.Login(), width, height);
+//        loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
         
         
@@ -68,7 +61,7 @@ public class LoginController {
             /* debug input values */
             System.out.println(user);
             System.out.println(pw);
-
+            homeControl.displayHome();
             if (!user.equals("") && !pw.equals("")) { // check for empty fields
                 note.setVisible(false);
                 if (checkCredentials(user, pw)) {

@@ -6,7 +6,7 @@ public class ConnectionUtil {
 
     /* change the names "HERE" to your own MYSQL relevant */
     /*from HERE*/
-    private static String sqlUser = "root", sqlPw = "Line@123";
+    private static String sqlUser = "root", sqlPw = "Shijie@1996";
     private static String dbName = "sdmdb";  // database name
     /* to HERE*/
     

@@ -25,6 +25,7 @@ public class Main extends Application {
     private static int width = 1000;
     private static int height = 500;
 
+    /* might change to anchorpane */
     public static GridPane mainGrid() // set default grid properties
     {
         GridPane gp = new GridPane();
