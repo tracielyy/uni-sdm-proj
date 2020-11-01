@@ -18,8 +18,6 @@ public class DashboardController
     {
         String role;
         Role userRole = user.getCurrentUser().getRole();
-
-        
         /* need to implement user role recognition */
         
         if (userRole == Role.Reporter)// Reporter

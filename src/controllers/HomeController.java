@@ -12,6 +12,7 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import main.Main;
 import views.*;
+import models.*;
 
 /**
  *
@@ -20,12 +21,25 @@ import views.*;
 public class HomeController {
     int width = 850;
     int height = 500;
-    
+    User user = new User();
     
     public void displayHome(){
         HomeView hv = new HomeView();
-//        ScrollPane pane = hv.ReporterHome(); // reporter
-        ScrollPane pane = hv.Home(); // other user home
+        Role userRole = user.getCurrentUser().getRole();
+        ScrollPane pane = new ScrollPane();
+        
+        switch(userRole){
+            
+            case Reporter:
+                pane = hv.ReporterHome(); // reporter
+                break;
+            case Developer:
+            case Reviewer:
+            case Triager:
+                pane = hv.Home(); // other user home
+                break;
+        }
+        
         Scene homeView = new Scene(pane, width, height);
         homeView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(homeView); // get main stage and set homepage
