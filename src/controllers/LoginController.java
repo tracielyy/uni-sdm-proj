@@ -1,7 +1,7 @@
 package controllers;
 
 import models.User;
-import models.User.Role;
+import enums.Role;
 
 
 import java.util.ArrayList;
@@ -19,6 +19,7 @@ public class LoginController {
     public  Role roleName = null;
     private final User user = new User(); // create user object
     private ArrayList<User> userList;
+
     
     public boolean checkCredentials(String username, String password) {
         boolean verify = false;
@@ -31,6 +32,7 @@ public class LoginController {
             {
                 verify = true;
                 roleName = userList.get(i).getRole();
+                user.setCurrentUser(new User(dataUser, roleName));
             }
         }
         if (verify)
@@ -47,7 +49,7 @@ public class LoginController {
     public void displayLogin(){
         LoginView lv = new LoginView();
         Scene loginView = new Scene(lv.Login(), width, height);
-//        loginView.getStylesheets().add("css/MainCSS.css");
+        loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
         
         

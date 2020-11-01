@@ -5,6 +5,7 @@
  */
 package controllers;
 
+import enums.Role;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.GridPane;
@@ -23,8 +24,8 @@ public class HomeController {
     
     public void displayHome(){
         HomeView hv = new HomeView();
-        ScrollPane pane = hv.ReporterHome(); // reporter
-//        ScrollPane pane = hv.Home(); // other user home
+//        ScrollPane pane = hv.ReporterHome(); // reporter
+        ScrollPane pane = hv.Home(); // other user home
         Scene homeView = new Scene(pane, width, height);
         homeView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(homeView); // get main stage and set homepage
