@@ -61,7 +61,7 @@ public class LoginController {
             /* debug input values */
             System.out.println(user);
             System.out.println(pw);
-            homeControl.displayHome();
+
             if (!user.equals("") && !pw.equals("")) { // check for empty fields
                 note.setVisible(false);
                 if (checkCredentials(user, pw)) {

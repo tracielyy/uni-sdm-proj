@@ -27,11 +27,11 @@ public class HomeView {
     private Hyperlink link[];
     private Image icon;
     private ImageView grpLogo;
-    private Button documentationBtn, advancedSearchBtn, submitNewBugBtn, searchBtn;
+    private Button documentationBtn, advancedSearchBtn, submitNewBugBtn;
     private Label document, advsearch, submitBug;
     private TextField searchBar;
-    private Image documentationIcon, advSearchIcon, submitIcon, searchIcon;
-    private ImageView documentation, advancedSearch, submitNewBug, search;
+    private Image documentationIcon, advSearchIcon, submitIcon;
+    private ImageView documentation, advancedSearch, submitNewBug;
     GridPane gp;
 
     
@@ -116,12 +116,6 @@ public class HomeView {
 
         submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);
 
-//        searchIcon = new Image("icons/Search.jpg");
-//        search = new ImageView(searchIcon);
-//        search.setFitHeight(30);
-//        search.setPreserveRatio(true);
-//        searchBtn = new Button();
-//        searchBtn.setGraphic(search);
         searchBar = new TextField();
         searchBar.setPromptText("Search");
         searchBar.setMinWidth(300);
@@ -139,13 +133,13 @@ public class HomeView {
             }
         };
         
-        HBox naviBox = new HBox(2);
-        VBox documentBox = new VBox(2);
-        VBox advancedSearchBox = new VBox(2);
+        HBox naviBox = new HBox(2); // logo and navi
+        VBox documentBox = new VBox(2); 
+        VBox advancedSearchBox = new VBox(2); 
         VBox submitBugBox = new VBox(2);
         
         HBox homeBox = new HBox(3);
-        HBox searchBox = new HBox();
+        HBox searchBox = new HBox(); // used for alignment
         naviBox.getChildren().addAll(grpLogo, hb);
         naviBox.setSpacing(500.0);
         naviBox.setAlignment(Pos.CENTER);
@@ -164,19 +158,7 @@ public class HomeView {
         
         gp.add(naviBox, 0, 0);
         gp.add(homeBox, 0, 1);
-        
-        
-        //add
-//        gp.add(grpLogo, 0, 0); // grp icon at top left hand corner
-//        gp.add(hb, 4, 0);
-//        gp.add(documentationBtn, 2, 2);
-//        gp.add(advancedSearchBtn, 3, 2);
-//        gp.add(submitNewBugBtn, 4, 2);
-//        gp.add(document, 2, 3);
-//        gp.add(advsearch, 3, 3);
-//        gp.add(submitBug, 4, 3);
         gp.add(searchBox, 0, 3);
-        
         gp.setAlignment(Pos.TOP_CENTER);
 //        gp.setGridLinesVisible(true);
 
