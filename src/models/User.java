@@ -1,5 +1,7 @@
 package models;
 
+
+import enums.Role;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -9,22 +11,19 @@ import utils.ConnectionUtil;
 
 public class User
 {
-
-    public enum Role
-    {
-        Reporter,
-        Developer,
-        Triager,
-        Reviewer;
-
-    }
-    String username; // email
-    String password;
-    Role role;
-
+    private String username; // email
+    private String password;
+    private Role role;
+    
+    private static User currentUser;
+    //default constructor
     public User()
     {
 
+    }
+    public User(String username, Role role){
+        this.username = username;
+        this.role = role;
     }
 
     public User(String username, String password, Role role)
@@ -62,6 +61,12 @@ public class User
     public Role getRole()
     {
         return role;
+    }
+    public void setCurrentUser(User user){
+        currentUser = user;
+    }
+    public User getCurrentUser(){
+        return currentUser;
     }
 
     public ArrayList<User> retrieveUser()
