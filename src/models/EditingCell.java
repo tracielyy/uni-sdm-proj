@@ -1,8 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package models;
 
 import javafx.event.EventHandler;
@@ -13,12 +9,10 @@ import javafx.scene.input.KeyEvent;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 
-/**
- *
- * @author shiji
- */
 public class EditingCell extends TableCell<BugReport, String>
 {
+	//class to enable tableview editing for triager to 
+	//assign bug to developer by editing from the table itself
     private TextField textfield;
     
     public EditingCell()

@@ -51,6 +51,7 @@ public class DashboardController
         Main.getStage().setScene(dashboardScene);
     }
     
+	//get all information from database and display according to user name and role
     public ArrayList<BugReport> retrieveUserBugReports(String username)
     {
         ArrayList<BugReport> bugReports = bugReport.retrieveBugReport();

@@ -39,6 +39,7 @@ public class BugReport
         
     }
     
+	//constructor for dashboard display
     public BugReport(String bugId, String title,String priority, String status, String assignee, String dateReported)
     {
         this.bugId = new SimpleStringProperty(bugId);
@@ -48,7 +49,8 @@ public class BugReport
         this.assignee = new SimpleStringProperty(assignee);
         this.dateReported = new SimpleStringProperty(dateReported);
     }
-    
+	
+	//constructor for bug info display
     public BugReport(String bugId, String title,String priority, String status, String assignee, String dateReported, 
             String dateClosed, String product, String type, String reporter, String triager, String description, String comments)
     {
@@ -173,6 +175,7 @@ public class BugReport
         this.comments.set(comments);
     }
     
+	//get all bug reports from database and store in arraylist
     public ArrayList<BugReport> retrieveBugReport()
     {
         Connection dbCon = null;

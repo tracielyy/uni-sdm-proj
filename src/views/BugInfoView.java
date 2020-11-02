@@ -179,6 +179,7 @@ public class BugInfoView {
         
         Label bugStatusLbl = new Label ("Bug Status:");
         TextField bugStatus = new TextField(bugReport.getStatus());
+		//only allow reviewer to change bug status
         if (user.getCurrentUser().getRole() == Role.Reviewer)
         {
             bugStatus.setEditable(true);

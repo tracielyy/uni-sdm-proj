@@ -53,6 +53,7 @@ public class AdvancedSearchView {
         searchLabel3 = new Label("Bug Status");
         searchLabel3.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
 
+		//will need to change to categories obtained from database
         String[] classificationCategory = {"Client Software", "Developer Infrastructure", "Components", "Server Software", "Other"};
         String[] productsCategory = {"Internet", "Mozilla", "Chrome"};
         String[] bugStatusCategory = {"Opened", "Unassigned", "Solved", "Closed"};
@@ -67,6 +68,7 @@ public class AdvancedSearchView {
 	    @Override
 	    public void handle(ActionEvent e)
 	    {
+		// for combo box to work with values selected by user
 		if (classification.getValue() != null && !classification.getValue().toString().isEmpty())
                 {
                     if (products.getValue() != null && !products.getValue().toString().isEmpty())

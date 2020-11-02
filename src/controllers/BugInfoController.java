@@ -20,6 +20,8 @@ public class BugInfoController {
         BugInfoScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(BugInfoScene);
     }
+	//not sure how the database will store multiple values for a single column
+	//online says is better to have another table for comments and linked to bug report table
     private void getComments(String comments)
     {
         String[] split = comments.split(",");

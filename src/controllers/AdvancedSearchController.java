@@ -29,7 +29,7 @@ public class AdvancedSearchController {
         Main.getStage().setScene(advancedSearchScene);
     }
 
-    //have a method that searches the database using what was selected
+    //method that searches the database using what was selected
     public BugReport searchResult(String classification, String status, String products)
     {
         int i = 0;

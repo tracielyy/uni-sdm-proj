@@ -219,7 +219,6 @@ public class DashboardView{
         return gp;
     }
     
-    //button to move user to bug info page
     public GridPane reviewerDashboard(String username)
     {
         BugReport bugReport = new BugReport();
@@ -261,7 +260,8 @@ public class DashboardView{
         assignedToCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("assignee"));
         TableColumn dateReportedCol = new TableColumn("Date Reported");
         dateReportedCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("dateReported"));
-        //hyperlink
+        
+		//button to move user to bug info page
         TableColumn viewBugCol = new TableColumn("View Bug");
         Callback<TableColumn<BugReport, String>, TableCell<BugReport, String>> cellFactory
                 = new Callback<TableColumn<BugReport, String>, TableCell<BugReport, String>>() {
