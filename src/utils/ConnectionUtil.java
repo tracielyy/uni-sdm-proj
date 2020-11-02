@@ -10,7 +10,7 @@ public class ConnectionUtil {
     private static String dbName = "sdmdb";  // database name
     /* to HERE*/
     
-    private static String dbURL = "jdbc:mysql://34.87.3.7:3306/" + dbName + "?serverTimeZone=UTC&useSSL=false";
+    private static String dbURL = "jdbc:mysql://34.123.0.48:3306/" + dbName + "?serverTimeZone=UTC&useSSL=false";
     private static String driverName = "com.mysql.jdbc.Driver";
     private static Connection dbCon = null;
     Connection conn = null;
