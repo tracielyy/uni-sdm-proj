@@ -1,0 +1,217 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package models;
+
+import enums.Role;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import javafx.beans.property.SimpleStringProperty;
+import utils.ConnectionUtil;
+
+/**
+ *
+ * @author shiji
+ */
+public class BugReport
+{
+    private SimpleStringProperty bugId;
+    private SimpleStringProperty title;
+    private SimpleStringProperty priority;
+    private SimpleStringProperty status;
+    private SimpleStringProperty assignee;
+    private SimpleStringProperty dateReported;
+    private SimpleStringProperty dateClosed;
+    private SimpleStringProperty product;
+    private SimpleStringProperty type;
+    private SimpleStringProperty reporter;
+    private SimpleStringProperty triager;
+    private SimpleStringProperty description;
+    private SimpleStringProperty comments;
+    
+    public BugReport()
+    {
+        
+    }
+    
+    public BugReport(String bugId, String title,String priority, String status, String assignee, String dateReported)
+    {
+        this.bugId = new SimpleStringProperty(bugId);
+        this.status = new SimpleStringProperty(status);
+        this.priority = new SimpleStringProperty(priority);
+        this.title = new SimpleStringProperty(title);
+        this.assignee = new SimpleStringProperty(assignee);
+        this.dateReported = new SimpleStringProperty(dateReported);
+    }
+    
+    public BugReport(String bugId, String title,String priority, String status, String assignee, String dateReported, 
+            String dateClosed, String product, String type, String reporter, String triager, String description, String comments)
+    {
+        this.bugId = new SimpleStringProperty(bugId);
+        this.status = new SimpleStringProperty(status);
+        this.priority = new SimpleStringProperty(priority);
+        this.title = new SimpleStringProperty(title);
+        this.assignee = new SimpleStringProperty(assignee);
+        this.dateReported = new SimpleStringProperty(dateReported);
+        this.dateClosed = new SimpleStringProperty(dateClosed);
+        this.product = new SimpleStringProperty(product);
+        this.type = new SimpleStringProperty(type);
+        this.reporter = new SimpleStringProperty(reporter);
+        this.triager = new SimpleStringProperty(triager);
+        this.description = new SimpleStringProperty(description);
+        this.comments = new SimpleStringProperty(comments);
+    }
+    
+    public String getBugId()
+    {
+        return bugId.get();
+    }    
+    public String getTitle()
+    {
+        return title.get();
+    }    
+    public String getPriority()
+    {
+        return priority.get();
+    }
+    public String getStatus()
+    {
+        return status.get();
+    }    
+    public String getAssignee()
+    {
+        return assignee.get();
+    }    
+    public String getDateReported()
+    {
+        return dateReported.get();
+    }
+    public String getDateClosed()
+    {
+        return dateClosed.get();
+    }    
+    public String getProduct()
+    {
+        return product.get();
+    }    
+    public String getType()
+    {
+        return type.get();
+    }
+    public String getReporter()
+    {
+        return reporter.get();
+    }    
+    public String getTriager()
+    {
+        return triager.get();
+    }    
+    public String getDescription()
+    {
+        return description.get();
+    }
+    public String getComments()
+    {
+        return comments.get();
+    }
+    
+    private void setBugId(String bugid)
+    {
+        bugId.set(bugid);
+    }
+    private void setTitle(String title)
+    {
+        this.title.set(title);
+    }
+    private void setPriority(String priority)
+    {
+        this.priority.set(priority);
+    }
+    private void setStatus(String status)
+    {
+        this.status.set(status);
+    }
+    public void setAssignee(String assignee)
+    {
+        this.assignee.set(assignee);
+    }
+    private void setDateReported(String dateReported)
+    {
+        this.dateReported.set(dateReported);
+    }
+    private void setDateClosed(String dateClosed)
+    {
+        this.dateClosed.set(dateClosed);
+    }
+    private void setProduct(String product)
+    {
+        this.product.set(product);
+    }
+    private void setType(String type)
+    {
+        this.type.set(type);
+    }
+    private void setReporter(String reporter)
+    {
+        this.reporter.set(reporter);
+    }
+    public void setTriager(String triager)
+    {
+        this.triager.set(triager);
+    }
+    private void setDescription(String description)
+    {
+        this.description.set(description);
+    }
+    private void setComments(String comments)
+    {
+        this.comments.set(comments);
+    }
+    
+    public ArrayList<BugReport> retrieveBugReport()
+    {
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        ArrayList<BugReport> bugReportArrayList = new ArrayList<>();
+        String query = "SELECT * FROM BugReport";
+
+        //try connecting to database
+        try
+        {
+            dbCon = ConnectionUtil.connectdb();
+            stm = dbCon.prepareStatement(query);
+            rs = stm.executeQuery();
+            while(rs.next()) // cursor points to the first row
+            {
+                BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), rs.getString ("priority"), rs.getString ("bugStatus"), 
+                        rs.getString("assignee"), rs.getString("dateReported"), rs.getString("dateClosed"), rs.getString("product"), rs.getString("classification"), 
+                                rs.getString("reporter") , rs.getString("triager") , rs.getString ("descriptions"), rs.getString("comments"));
+                bugReportArrayList.add(bugReport);
+            }
+        }
+        catch(SQLException ex)
+        {
+            ex.printStackTrace();
+        }
+        finally
+        {
+            try
+            {
+                rs.close();
+                stm.close();
+                dbCon.close();
+            }
+            catch(SQLException ex)
+            {
+                ex.printStackTrace();
+            }
+        }
+        return bugReportArrayList;
+    }
+}

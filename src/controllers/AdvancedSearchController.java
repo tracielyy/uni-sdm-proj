@@ -5,10 +5,12 @@
  */
 package controllers;
 
-import views.*;
 
-import javafx.scene.Scene;
+import views.*;
 import main.Main;
+import models.BugReport;
+import javafx.scene.Scene;
+import java.util.ArrayList;
 
 /**
  *
@@ -18,11 +20,45 @@ public class AdvancedSearchController {
 
     Scene advancedSearchScene;
     AdvancedSearchView advancedSearchView = new AdvancedSearchView();
-
+    private final BugReport bugReport = new BugReport();
+    private ArrayList<BugReport> reports;
+    
     public void displayAdvancedSearch() {
         advancedSearchScene = new Scene(advancedSearchView.advSearch(), 1000, 500);
         advancedSearchScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(advancedSearchScene);
     }
 
+    //have a method that searches the database using what was selected
+    public BugReport searchResult(String classification, String status, String products)
+    {
+        int i = 0;
+        reports = bugReport.retrieveBugReport();
+        String bugId="", title="", priority="", state="", assignee=""; 
+        String dateReported="", dateClosed="", product="", type=""; 
+        String reporter="", triager="", description="", comments="";
+        while (i < reports.size())
+        {
+            if (reports.get(i).getType().equals(classification) && reports.get(i).getStatus().equals(status) && reports.get(i).getProduct().equals(products))
+            {
+                bugId = reports.get(i).getBugId(); 
+                title = reports.get(i).getTitle();
+                priority = reports.get(i).getPriority(); 
+                state = reports.get(i).getStatus(); 
+                assignee = reports.get(i).getAssignee(); 
+                dateReported = reports.get(i).getDateReported();
+                dateClosed = reports.get(i).getDateClosed(); 
+                product = reports.get(i).getProduct(); 
+                type = reports.get(i).getType(); 
+                reporter = reports.get(i).getReporter(); 
+                triager = reports.get(i).getTriager(); 
+                description = reports.get(i).getDescription();
+                comments = reports.get(i).getComments();
+                break;
+            }
+            else
+                i++;
+        }
+        return new BugReport(bugId, title, priority, state, assignee, dateReported, dateClosed, product, type, reporter, triager, description, comments);
+    }
 }

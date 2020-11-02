@@ -1,10 +1,9 @@
 package views;
 
 import main.Main;
-import controllers.LoginController;
-import controllers.HomeController;
-import controllers.DashboardController;
-import controllers.BugInfoController;
+import models.*;
+import controllers.*;
+import enums.Role;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -24,18 +23,21 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 
+
 public class BugInfoView {
     GridPane gp;
     private Label titleLbl; 
     private Hyperlink link[];
     
-    public ScrollPane BugInfo()
+    public ScrollPane BugInfo(BugReport bugReport)
     {
         gp = Main.mainGrid();
         LoginController loginControl = new LoginController();
         HomeController homeControl = new HomeController();
         DashboardController dashboardControl = new DashboardController();
         BugInfoController bugInfoControl=  new BugInfoController();
+        User user = new User();
+        
         HBox hb = new HBox(4);
 	
         link = new Hyperlink[3];
@@ -72,18 +74,20 @@ public class BugInfoView {
         idBox.setAlignment(Pos.CENTER);
         titleBox.setSpacing(10);
         
-        Label openDateLbl = new Label ("Opened " +  " day(s) ago");
-        Label closeDateLbl = new Label ("Closed " + " day(s) ago");
+        Label openDateLbl = new Label ("Opened " + bugReport.getDateReported() + " day(s) ago");
+        Label closeDateLbl = new Label ("Closed " + bugReport.getDateClosed() + " day(s) ago");
         
         Label idLbl = new Label ("Bug ID:");
-        TextField id = new TextField();
+        TextField id = new TextField(bugReport.getBugId());
         id.setEditable(false);//the id should be taken from the database
+        id.setDisable(true);
         idBox.getChildren().addAll(idLbl, id);
         hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
         
         Label bugTitleLbl = new Label("Bug Title:");
-        TextField bugTitle = new TextField();
+        TextField bugTitle = new TextField(bugReport.getTitle());
         bugTitle.setEditable(false);
+        bugTitle.setDisable(true);
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
         
         vb1.getChildren().addAll (hb2, titleBox);
@@ -105,18 +109,21 @@ public class BugInfoView {
         category.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         
         Label productLbl = new Label ("Product:");        
-        TextField product = new TextField();
+        TextField product = new TextField(bugReport.getProduct());
         product.setEditable(false);
+        product.setDisable(true);
         productBox.getChildren().addAll(productLbl, product);
         
         Label typeLbl = new Label ("Type:");
-        TextField type = new TextField();
+        TextField type = new TextField(bugReport.getType());
         type.setEditable(false);
+        type.setDisable(true);
         typeBox.getChildren().addAll(typeLbl, type);
         
         Label priorityLbl = new Label ("Priority:");
-        TextField priority = new TextField ();
+        TextField priority = new TextField (bugReport.getPriority());
         priority.setEditable(false);
+        priority.setDisable(true);
         priorityBox.getChildren().addAll(priorityLbl, priority);
         
         hb3.getChildren().addAll (productBox, typeBox);        
@@ -140,18 +147,21 @@ public class BugInfoView {
         people.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         
         Label assigneeLbl = new Label ("Assignee:");
-        TextField assignee = new TextField();
+        TextField assignee = new TextField(bugReport.getAssignee());
         assignee.setEditable(false);
+        assignee.setDisable(true);
         assigneeBox.getChildren().addAll(assigneeLbl, assignee);
         
         Label triagerLbl = new Label ("Triage Owner:");
-        TextField triager = new TextField();
+        TextField triager = new TextField(bugReport.getTriager());
         triager.setEditable(false);
+        triager.setDisable(true);
         triagerBox.getChildren().addAll(triagerLbl, triager);
         
         Label reporterLbl = new Label ("Reporter:");
-        TextField reporter = new TextField();
+        TextField reporter = new TextField(bugReport.getReporter());
         reporter.setEditable(false);
+        reporter.setDisable(true);
         reporterBox.getChildren().addAll(reporterLbl, reporter);
         
         hb4.getChildren().addAll (assigneeBox, triagerBox);
@@ -168,13 +178,23 @@ public class BugInfoView {
         detail.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         
         Label bugStatusLbl = new Label ("Bug Status:");
-        TextField bugStatus = new TextField();
-        bugStatus.setEditable(false);
+        TextField bugStatus = new TextField(bugReport.getStatus());
+        if (user.getCurrentUser().getRole() == Role.Reviewer)
+        {
+            bugStatus.setEditable(true);
+            bugStatus.setDisable(false);
+        }
+        else
+        {
+            bugStatus.setEditable(false);
+            bugStatus.setDisable(true);
+        }
         bugStatusBox.getChildren().addAll(bugStatusLbl, bugStatus);
         
         Label descriptionLbl = new Label ("Description:");
-        TextField description = new TextField();
+        TextField description = new TextField(bugReport.getDescription());
         description.setEditable(false);
+        description.setDisable(true);
         descriptionBox.getChildren().addAll(descriptionLbl, description);
         vb4.getChildren().addAll(detail, bugStatusBox, descriptionBox);
         
@@ -225,8 +245,11 @@ public class BugInfoView {
             }
         });        
         
-        displayComments.setText(bugInfoControl.displayComments());           
-               
+        if (!bugReport.getComments().isEmpty())
+            displayComments.setText(bugInfoControl.displayComments(bugReport.getComments()));           
+        else
+            displayComments.setText("");
+        
         gp.add(titleLbl, 0, 0);
         gp.add(editBtn ,0, 1);
         gp.add(hb, 2, 0);

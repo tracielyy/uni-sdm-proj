@@ -1,10 +1,12 @@
 
 package controllers;
 
+import views.*;
+import models.*;
 import java.util.ArrayList;
 import javafx.scene.Scene;
 import main.Main;
-import views.*;
+
 
 public class BugInfoController {
     int width = 850;
@@ -13,23 +15,24 @@ public class BugInfoController {
     BugInfoView bugInfoView = new BugInfoView();
     private ArrayList<String> allComments = new ArrayList<>();;
     
-    public void displayBugInfo(){
-        BugInfoScene = new Scene(bugInfoView.BugInfo(),width, height);
+    public void displayBugInfo(BugReport bugReport){
+        BugInfoScene = new Scene(bugInfoView.BugInfo(bugReport),width, height);
         BugInfoScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(BugInfoScene);
     }
-    private void getComments()
+    private void getComments(String comments)
     {
-        allComments.add("Hi");
-        allComments.add("Hello");
+        String[] split = comments.split(",");
+        for (int i = 0; i < split.length; i++)
+            allComments.add(split[i]);
     }
     public void storeNewComment(String s)
     {
         allComments.add(s);
     }    
-    public String displayComments()
+    public String displayComments(String comments)
     {
-        getComments();
+        getComments(comments);
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < allComments.size(); i++)
         {

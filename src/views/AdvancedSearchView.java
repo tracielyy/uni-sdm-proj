@@ -2,6 +2,7 @@ package views;
 
 // project library
 import main.Main;
+import models.BugReport;
 import controllers.*;
 // java library
 import javafx.event.ActionEvent;
@@ -15,15 +16,17 @@ import javafx.scene.text.FontWeight;
 import javafx.collections.*;
 
 public class AdvancedSearchView {
-    HomeController homeControl = new HomeController();
-    DashboardController dashControl = new DashboardController();
-    LoginController loginControl = new LoginController();
-    BugInfoController bugInfoControl = new BugInfoController();
+    
     GridPane gp;
     private Hyperlink link[];
     private Label advSearchLabel, searchLabel1, searchLabel2, searchLabel3;
 
     public GridPane advSearch() {
+        HomeController homeControl = new HomeController();
+        DashboardController dashControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+        BugInfoController bugInfoControl = new BugInfoController();
+        AdvancedSearchController advSearchControl = new AdvancedSearchController();
         gp = Main.mainGrid(); // create default grid
         HBox hb = new HBox(4);
 
@@ -64,9 +67,15 @@ public class AdvancedSearchView {
 	    @Override
 	    public void handle(ActionEvent e)
 	    {
-		bugInfoControl.displayBugInfo();
-	    }
-	    
+		if (classification.getValue() != null && !classification.getValue().toString().isEmpty())
+                {
+                    if (products.getValue() != null && !products.getValue().toString().isEmpty())
+                    {
+                        if (bugStatus.getValue() != null && !bugStatus.getValue().toString().isEmpty())
+                            bugInfoControl.displayBugInfo(advSearchControl.searchResult(classification.getValue().toString(), bugStatus.getValue().toString(), products.getValue().toString()));
+                    }
+                }
+	    }	    
 	};
         search.addEventFilter(ActionEvent.ACTION, eventHandler);
         // add to grid

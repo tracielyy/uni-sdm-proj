@@ -1,32 +1,38 @@
 package views;
 
 import controllers.*;
+import models.*;
 import main.Main;
+
+import javafx.event.EventHandler;
 import javafx.scene.layout.*;
 import javafx.scene.control.*;
+import javafx.scene.control.TableColumn.CellEditEvent;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.util.Callback;
 
 public class DashboardView{
     
-    GridPane gp;
-    private Hyperlink link[];
-    private Label dashboardLabel;
-    private final TableView table = new TableView();
-    private final TableColumn bugIdCol = new TableColumn("Bug ID");
-    private final TableColumn titleCol = new TableColumn("Title");
-    private final TableColumn priorityCol = new TableColumn("Priority");
-    private final TableColumn statusCol = new TableColumn("Status");
-    private final TableColumn assignedToCol = new TableColumn("Assigned To");
-    private final TableColumn dateReportedCol = new TableColumn("Date Reported");    
-    private final HBox hb = new HBox(4);
+    GridPane gp;   
     
-    HomeController homeControl = new HomeController();
-    LoginController loginControl = new LoginController();
 //dashboard for bug reporters
-    public GridPane reporterDashboard()
-    {        
+    public GridPane reporterDashboard(String username)
+    {   
+        BugReport bugReport = new BugReport();
+        HomeController homeControl = new HomeController();
+        LoginController loginControl = new LoginController();
+        BugReportController bugReportControl = new BugReportController();
+        DashboardController dashboardControl = new DashboardController();
+        Hyperlink link[];
+        Label dashboardLabel;        
+        HBox hb = new HBox(4);
+        
+        ObservableList<BugReport> data = FXCollections.observableArrayList(dashboardControl.retrieveUserBugReports(username));
         gp = Main.mainGrid();		
         hb.setSpacing(20);
 	
@@ -42,8 +48,25 @@ public class DashboardView{
 	hb.getChildren().add(dashboardLabel);        
         hb.getChildren().addAll(link);        
         
+        TableView<BugReport> table = new TableView<BugReport>();
+        TableColumn bugIdCol = new TableColumn("Bug ID");
+        bugIdCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("bugId"));
+        TableColumn titleCol = new TableColumn("Title");
+        titleCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("title"));
+        TableColumn priorityCol = new TableColumn("Priority");
+        priorityCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("priority"));
+        TableColumn statusCol = new TableColumn("Status");
+        statusCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("status"));
+        TableColumn assignedToCol = new TableColumn("Assigned To");
+        assignedToCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("assignee"));
+        TableColumn dateReportedCol = new TableColumn("Date Reported");
+        dateReportedCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("dateReported"));       
+        
+        table.setItems(data);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
+        
         Button reportBug = new Button ("Report bug");
+        reportBug.setOnAction(e -> bugReportControl.displayBugReportPage1());
         VBox vbox = new VBox();
         vbox.setSpacing(10);
         vbox.getChildren().addAll(reportBug, table);
@@ -54,8 +77,19 @@ public class DashboardView{
     }
     
     //dashboard for developers
-    public GridPane developerDashboard()
+    public GridPane developerDashboard(String username)
     {
+        BugReport bugReport = new BugReport();
+        HomeController homeControl = new HomeController();
+        LoginController loginControl = new LoginController();
+        BugReportController bugReportControl = new BugReportController();
+        DashboardController dashboardControl = new DashboardController();
+        BugInfoController bugInfoControl = new BugInfoController();
+        Hyperlink link[];
+        Label dashboardLabel;        
+        HBox hb = new HBox(4);
+        ObservableList<BugReport> data = FXCollections.observableArrayList(dashboardControl.retrieveUserBugReports(username));
+        
         gp = Main.mainGrid();
         hb.setSpacing(20);
 
@@ -70,20 +104,74 @@ public class DashboardView{
         dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         hb.getChildren().add(dashboardLabel);
         hb.getChildren().addAll(link);
-
+        
+        TableView<BugReport> table = new TableView<BugReport>();
+        TableColumn bugIdCol = new TableColumn("Bug ID");
+        bugIdCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("bugId"));
+        TableColumn titleCol = new TableColumn("Title");
+        titleCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("title"));
+        TableColumn priorityCol = new TableColumn("Priority");
+        priorityCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("priority"));
+        TableColumn statusCol = new TableColumn("Status");
+        statusCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("status"));
+        TableColumn assignedToCol = new TableColumn("Assigned To");
+        assignedToCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("assignee"));
+        TableColumn dateReportedCol = new TableColumn("Date Reported");
+        dateReportedCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("dateReported"));
+        
+        //button to move user to bug info page
         TableColumn submitSolutionCol = new TableColumn("Submit Solution");
-        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol, submitSolutionCol);
+        Callback<TableColumn<BugReport, String>, TableCell<BugReport, String>> cellFactory
+                = new Callback<TableColumn<BugReport, String>, TableCell<BugReport, String>>() {
+            @Override
+            public TableCell call(final TableColumn<BugReport, String> param) {
+                final TableCell<BugReport, String> cell = new TableCell<BugReport, String>() {
 
+                    final Button btn = new Button("Click here");
+
+                    @Override
+                    public void updateItem(String item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty) {
+                            setGraphic(null);
+                            setText(null);
+                        } else {
+                            btn.setOnAction(event -> {
+                                BugReport bugReport = getTableView().getItems().get(getIndex());
+                                bugInfoControl.displayBugInfo(bugReport);
+                            });
+                            setGraphic(btn);
+                            setText(null);
+                        }
+                    }
+                };
+                return cell;
+            }
+        };
+        submitSolutionCol.setCellFactory(cellFactory);
+        table.setItems(data);
+        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol, submitSolutionCol);
+        
         gp.add(hb, 0, 0);
         gp.add(table, 0, 1);
         return gp;
     }
 
     //dashboard for triagers
-    public GridPane triagerDashboard()
+    public GridPane triagerDashboard(String username)
     {
+        BugReport bugReport = new BugReport();
+        HomeController homeControl = new HomeController();
+        LoginController loginControl = new LoginController();
+        BugReportController bugReportControl = new BugReportController();
+        DashboardController dashboardControl = new DashboardController();
+        Hyperlink link[];
+        Label dashboardLabel;        
+        HBox hb = new HBox(4);
+        ObservableList<BugReport> data = FXCollections.observableArrayList(dashboardControl.retrieveUserBugReports(username));
+        
 	gp = Main.mainGrid();
-        table.setEditable(true);
+        
         hb.setSpacing(20);
 
         link = new Hyperlink[2];
@@ -97,17 +185,54 @@ public class DashboardView{
         dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         hb.getChildren().add(dashboardLabel);
         hb.getChildren().addAll(link);
-
+        
+        TableView<BugReport> table = new TableView<BugReport>();
+        table.setEditable(true);
+        TableColumn bugIdCol = new TableColumn("Bug ID");
+        bugIdCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("bugId"));
+        TableColumn titleCol = new TableColumn("Title");
+        titleCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("title"));
+        TableColumn priorityCol = new TableColumn("Priority");
+        priorityCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("priority"));
+        TableColumn statusCol = new TableColumn("Status");
+        statusCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("status"));
+        TableColumn assignedToCol = new TableColumn("Assigned To");
+        assignedToCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("assignee"));
+        TableColumn dateReportedCol = new TableColumn("Date Reported");
+        dateReportedCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("dateReported"));
+        
+        assignedToCol.setOnEditCommit(new EventHandler<CellEditEvent<BugReport, String>>()
+        {
+            @Override
+            public void handle(CellEditEvent<BugReport, String> t)
+            {
+                ((BugReport) t.getTableView().getItems().get(t.getTablePosition().getRow())).setAssignee(t.getNewValue());
+            }
+        }
+        );
+        
+        table.setItems(data);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
-
+        
         gp.add(hb, 0, 0);
         gp.add(table, 0, 1);
         return gp;
     }
     
-    //dashboard for reviewers
-    public GridPane reviewerDashboard()
+    //button to move user to bug info page
+    public GridPane reviewerDashboard(String username)
     {
+        BugReport bugReport = new BugReport();
+        HomeController homeControl = new HomeController();
+        LoginController loginControl = new LoginController();
+        BugReportController bugReportControl = new BugReportController();
+        DashboardController dashboardControl = new DashboardController();
+        BugInfoController bugInfoControl = new BugInfoController();
+        Hyperlink link[];
+        Label dashboardLabel;        
+        HBox hb = new HBox(4);
+        ObservableList<BugReport> data = FXCollections.observableArrayList(dashboardControl.retrieveUserBugReports(username));
+       
         gp = Main.mainGrid();
         hb.setSpacing(20);
 
@@ -122,10 +247,53 @@ public class DashboardView{
         dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         hb.getChildren().add(dashboardLabel);
         hb.getChildren().addAll(link);
-
+        
+        TableView<BugReport> table = new TableView<BugReport>();
+        TableColumn bugIdCol = new TableColumn("Bug ID");
+        bugIdCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("bugId"));
+        TableColumn titleCol = new TableColumn("Title");
+        titleCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("title"));
+        TableColumn priorityCol = new TableColumn("Priority");
+        priorityCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("priority"));
+        TableColumn statusCol = new TableColumn("Status");
+        statusCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("status"));
+        TableColumn assignedToCol = new TableColumn("Assigned To");
+        assignedToCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("assignee"));
+        TableColumn dateReportedCol = new TableColumn("Date Reported");
+        dateReportedCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("dateReported"));
+        //hyperlink
         TableColumn viewBugCol = new TableColumn("View Bug");
-        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol, viewBugCol);
+        Callback<TableColumn<BugReport, String>, TableCell<BugReport, String>> cellFactory
+                = new Callback<TableColumn<BugReport, String>, TableCell<BugReport, String>>() {
+            @Override
+            public TableCell call(final TableColumn<BugReport, String> param) {
+                final TableCell<BugReport, String> cell = new TableCell<BugReport, String>() {
 
+                    final Button btn = new Button("Click here");
+
+                    @Override
+                    public void updateItem(String item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty) {
+                            setGraphic(null);
+                            setText(null);
+                        } else {
+                            btn.setOnAction(event -> {
+                                BugReport bugReport = getTableView().getItems().get(getIndex());
+                                bugInfoControl.displayBugInfo(bugReport);
+                            });
+                            setGraphic(btn);
+                            setText(null);
+                        }
+                    }
+                };
+                return cell;
+            }
+        };
+        viewBugCol.setCellFactory(cellFactory);
+        table.setItems(data);
+        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol, viewBugCol);
+        
         gp.add(hb, 0, 0);
         gp.add(table, 0, 1);
         return gp;
