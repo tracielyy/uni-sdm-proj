@@ -75,7 +75,7 @@ public class User
         PreparedStatement stm = null;
         ResultSet rs = null;
         ArrayList<User> uArrayList = new ArrayList<>();
-        String query = "SELECT * FROM user";
+        String query = "SELECT * FROM User";
 
         //try connecting to database
         try
