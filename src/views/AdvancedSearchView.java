@@ -2,7 +2,6 @@ package views;
 
 // project library
 import main.Main;
-import models.BugReport;
 import controllers.*;
 // java library
 import javafx.event.ActionEvent;
@@ -14,6 +13,8 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.collections.*;
+import javafx.geometry.Pos;
+import javafx.scene.paint.Color;
 
 public class AdvancedSearchView {
     
@@ -53,29 +54,55 @@ public class AdvancedSearchView {
         searchLabel3 = new Label("Bug Status");
         searchLabel3.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
 
-		//will need to change to categories obtained from database
         String[] classificationCategory = {"Client Software", "Developer Infrastructure", "Components", "Server Software", "Other"};
         String[] productsCategory = {"Internet", "Mozilla", "Chrome"};
         String[] bugStatusCategory = {"Opened", "Unassigned", "Solved", "Closed"};
 
-        ComboBox classification = new ComboBox(FXCollections.observableArrayList(classificationCategory));
-        ComboBox products = new ComboBox(FXCollections.observableArrayList(productsCategory));
-        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugStatusCategory));
+        ComboBox classification = new ComboBox(FXCollections.observableArrayList(advSearchControl.getClassificationCategory()));
+        ComboBox products = new ComboBox(FXCollections.observableArrayList(advSearchControl.getStatusCategory()));
+        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(advSearchControl.getProductCategory()));
 
+        HBox row3 = new HBox();
         Button search = new Button("Search");
         EventHandler<ActionEvent> eventHandler = new EventHandler<ActionEvent>() 
-	{
+	{            
 	    @Override
 	    public void handle(ActionEvent e)
 	    {
-		// for combo box to work with values selected by user
 		if (classification.getValue() != null && !classification.getValue().toString().isEmpty())
                 {
                     if (products.getValue() != null && !products.getValue().toString().isEmpty())
                     {
                         if (bugStatus.getValue() != null && !bugStatus.getValue().toString().isEmpty())
                             bugInfoControl.displayBugInfo(advSearchControl.searchResult(classification.getValue().toString(), bugStatus.getValue().toString(), products.getValue().toString()));
+                        else
+                        {
+                            Label note = new Label("Please select Bug Status category");
+                            note.setTextFill(Color.RED);
+                            note.setVisible(true);
+                            
+                            row3.getChildren().add(note);
+                            row3.setAlignment(Pos.CENTER);
+                        }
                     }
+                    else
+                    {
+                        Label note = new Label("Please select Product category");
+                        note.setTextFill(Color.RED);
+                        note.setVisible(true);
+                        
+                        row3.getChildren().add(note);
+                        row3.setAlignment(Pos.CENTER);
+                    }
+                }
+                else
+                {
+                    Label note = new Label("Please select Classification category");
+                    note.setTextFill(Color.RED);
+                    note.setVisible(true);
+                      
+                    row3.getChildren().add(note);
+                    row3.setAlignment(Pos.CENTER);
                 }
 	    }	    
 	};
@@ -90,6 +117,7 @@ public class AdvancedSearchView {
         gp.add(products, 3, 2);
         gp.add(bugStatus, 4, 2);
         gp.add(search, 3, 3);
+        gp.add(row3, 0, 4, 3, 1);
         return gp;
     }
 }

@@ -11,6 +11,7 @@ import main.Main;
 import models.BugReport;
 import javafx.scene.Scene;
 import java.util.ArrayList;
+import java.util.HashSet;
 
 /**
  *
@@ -21,7 +22,7 @@ public class AdvancedSearchController {
     Scene advancedSearchScene;
     AdvancedSearchView advancedSearchView = new AdvancedSearchView();
     private final BugReport bugReport = new BugReport();
-    private ArrayList<BugReport> reports;
+    private ArrayList<BugReport> reports = bugReport.retrieveBugReport();
     
     public void displayAdvancedSearch() {
         advancedSearchScene = new Scene(advancedSearchView.advSearch(), 1000, 500);
@@ -29,11 +30,10 @@ public class AdvancedSearchController {
         Main.getStage().setScene(advancedSearchScene);
     }
 
-    //method that searches the database using what was selected
+    //have a method that searches the database using what was selected
     public BugReport searchResult(String classification, String status, String products)
     {
         int i = 0;
-        reports = bugReport.retrieveBugReport();
         String bugId="", title="", priority="", state="", assignee=""; 
         String dateReported="", dateClosed="", product="", type=""; 
         String reporter="", triager="", description="", comments="";
@@ -60,5 +60,35 @@ public class AdvancedSearchController {
                 i++;
         }
         return new BugReport(bugId, title, priority, state, assignee, dateReported, dateClosed, product, type, reporter, triager, description, comments);
+    }
+    
+    //get catagories of bugs from database
+    public HashSet getClassificationCategory()
+    {
+        HashSet<String> classificationSet = new HashSet();
+        
+        for (int i=0; i < reports.size(); i++)
+        {
+            classificationSet.add(reports.get(i).getType());
+        }        
+        return classificationSet;
+    }
+    public HashSet getStatusCategory()
+    {
+        HashSet<String> statusSet = new HashSet();
+        for (int i=0; i < reports.size(); i++)
+        {
+            statusSet.add(reports.get(i).getStatus());
+        }        
+        return statusSet;
+    }
+    public HashSet getProductCategory()
+    {
+        HashSet<String> productSet = new HashSet();
+        for (int i=0; i < reports.size(); i++)
+        {
+            productSet.add(reports.get(i).getProduct());
+        }        
+        return productSet;
     }
 }
