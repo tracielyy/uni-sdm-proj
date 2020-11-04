@@ -25,9 +25,24 @@ public class DocumentationController {
     }
     
     // display about documentation
-    
+    public void displayDocumentGuide()
+    {
+        documentScene = new Scene(documentView.documentation(),1000,500);
+        documentScene.getStylesheets().add("css/MainCSS.css");
+        Main.getStage().setScene(documentScene);
+    }
     // display user guide
-    
+    public void displayUserGuide()
+    {
+        documentScene = new Scene(documentView.userGuide(), 1000, 500);
+        documentScene.getStylesheets().add("css/MainCSS.css");
+        Main.getStage().setScene(documentScene);
+    }
     // display admin guide
-    
+    public void displayAdminGuide()
+    {
+        documentScene = new Scene(documentView.adminGuide(), 1000, 500);
+        documentScene.getStylesheets().add("css/MainCSS.css");
+        Main.getStage().setScene(documentScene);
+    }
 }
