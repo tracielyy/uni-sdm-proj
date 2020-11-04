@@ -13,16 +13,17 @@ import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 
 public class DocumentationView {
-    HomeController homeControl = new HomeController();
-    DashboardController dashControl = new DashboardController();
-    LoginController loginControl = new LoginController();
-    BugReportController bugReportControl = new BugReportController();
-    DocumentationController documentControl = new DocumentationController();
+    
     private Hyperlink link[], documentLink[], reportLink[];
     private Label document, report;
     GridPane gp;
 
     public GridPane document() {
+        HomeController homeControl = new HomeController();
+        DashboardController dashControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+        BugReportController bugReportControl = new BugReportController();
+        DocumentationController documentControl = new DocumentationController();
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("Documentation");
@@ -72,6 +73,11 @@ public class DocumentationView {
     
     public GridPane documentation()
     {
+        HomeController homeControl = new HomeController();
+        DashboardController dashControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+
+        
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("About Us");
@@ -96,6 +102,11 @@ public class DocumentationView {
     
     public GridPane userGuide()
     {
+        HomeController homeControl = new HomeController();
+        DashboardController dashControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+
+        
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("User Guide");
@@ -140,6 +151,11 @@ public class DocumentationView {
     
     public GridPane adminGuide()
     {
+        HomeController homeControl = new HomeController();
+        DashboardController dashControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+
+        
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("Administration Guide");
