@@ -1,20 +1,18 @@
-image: kaiwinter/docker-java8-maven
+image: java:latest
 
 stages:
-    - install
-    - package
+    - build
+    - test
 
-install:
-    stage: install
-    script:
-        - "mvn clean install -B"
-
-compile:
-    stage: package
-    script:
-        - "mvn package -e"
-        - echo ”buildVersion = $CI_PIPELINE_IID” > application.properties
+build:
+  stage: build
+  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar *.java
     artifacts:
-        name: "demo_integration_javafx_scell_$CI_PIPELINE_IID"
         paths:
-            - demo_integration_javafx_scell/
+            - GuiRunner.*
+            - LoginTest.*
+
+test:
+  stage: test
+  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar LoginTest
+
