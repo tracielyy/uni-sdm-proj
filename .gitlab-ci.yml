@@ -11,12 +11,6 @@ build:
         - "cat target/site/jacoco/index.html"
     artifacts:
         paths:
-            - LoginController.*
-            - LoginView.*
-            - GuiTestRunner.*
-            - LoginTest.*
-            - ConnectionUtil.*
-            - User.*
 test:
     stage: test
     script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar GuiTestRunner
