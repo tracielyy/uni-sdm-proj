@@ -7,7 +7,7 @@ stages:
 build:
   stage: build
   script:
-    - mkdir build
+    - ant build
   artifacts:
     paths:
       - build/
