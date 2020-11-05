@@ -6,7 +6,8 @@ stages:
 
 build:
   stage: build
-  script: "mvn install -B"
+  script: 
+    - ant
   artifacts:
     paths:
       - GuiRunner.*
