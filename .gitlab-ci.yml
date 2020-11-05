@@ -1,8 +1,7 @@
 image: java:8
 
 before_script:
-  - apt-get update
-  - apt-get -y install ant
+  - install ant
 
 stages:
   - build
