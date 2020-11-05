@@ -6,7 +6,8 @@ stages:
 
 build:
   stage: build
-  script: javac src/main/Main.java
+  script:
+    - ant
   artifacts:
     paths:
       - GuiRunner.*
@@ -15,3 +16,7 @@ build:
 test:
   stage: test
   script: GuiRunnner
+
+  
+  
+  
