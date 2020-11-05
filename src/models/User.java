@@ -11,11 +11,12 @@ import utils.ConnectionUtil;
 
 public class User
 {
+    private static User currentUser; // current login user
     private String username; // email
     private String password;
     private Role role;
-    
-    private static User currentUser;
+
+
     //default constructor
     public User()
     {
@@ -63,14 +64,17 @@ public class User
         return role;
     }
     public void setCurrentUser(User user){
+        System.out.println("Setting current user"); // debug
         currentUser = user;
     }
     public User getCurrentUser(){
+        System.out.println("Getting current user"); // debug
         return currentUser;
     }
 
     public ArrayList<User> retrieveUser()
     {
+        System.out.println("Retrieve user");
         Connection dbCon = null;
         PreparedStatement stm = null;
         ResultSet rs = null;
