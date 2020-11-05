@@ -7,10 +7,10 @@ stages:
 build:
   stage: build
   script:
-    - ant build
+    - ant
   artifacts:
     paths:
-      - src/
+      - build/
 
 test:
   stage: test
