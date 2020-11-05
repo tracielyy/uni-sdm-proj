@@ -1,4 +1,4 @@
-image: java:latest
+image: maven:3-jdk-11
 
 stages:
   - build
@@ -6,7 +6,7 @@ stages:
 
 build:
   stage: build
-  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar *.java
+  script: "mvn install -B"
   artifacts:
     paths:
       - GuiRunner.*
@@ -14,4 +14,4 @@ build:
 
 test:
   stage: test
-  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar GuiRunner
+  script: "mvn install -B"
