@@ -14,4 +14,4 @@ build:
 
 test:
   stage: test
-  script: "mvn install -B"
+  script: GuiRunnner
