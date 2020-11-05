@@ -1,4 +1,4 @@
-image: maven:3-jdk-11
+image: "frekele/ant:1.10.3-jdk8"
 
 stages:
   - build
@@ -6,7 +6,8 @@ stages:
 
 build:
   stage: build
-  script: "mvn install -B"
+  script:
+    - ant
   artifacts:
     paths:
       - GuiRunner.*
