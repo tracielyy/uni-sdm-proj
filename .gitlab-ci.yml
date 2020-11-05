@@ -10,7 +10,7 @@ build:
     - ant build
   artifacts:
     paths:
-      - build/
+      - src/
 
 test:
   stage: test
