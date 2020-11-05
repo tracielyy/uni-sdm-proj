@@ -7,15 +7,14 @@ stages:
 build:
   stage: build
   script:
-    - ant
+    - mkdir build
   artifacts:
     paths:
       - build/
 
 test:
   stage: test
-  script: 
-    - echo "Testing"
+  script: GuiRunner
 
   
   
