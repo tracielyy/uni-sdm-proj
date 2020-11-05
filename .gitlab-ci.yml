@@ -1,8 +1,5 @@
 image: java:8
 
-before_script:
-  - install ant
-
 stages:
   - build
   - test
