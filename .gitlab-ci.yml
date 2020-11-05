@@ -6,8 +6,7 @@ stages:
 
 build:
   stage: build
-  script:
-    - ant
+  script: javac src/main/Main.java
   artifacts:
     paths:
       - GuiRunner.*
