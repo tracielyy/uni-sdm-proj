@@ -10,7 +10,7 @@ build:
     - ant
   artifacts:
     paths:
-      - Main.*
+      - build/
 
 test:
   stage: test
