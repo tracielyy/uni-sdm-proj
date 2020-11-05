@@ -33,6 +33,7 @@ public class LoginController {
                 verify = true;
                 roleName = userList.get(i).getRole();
                 user.setCurrentUser(new User(dataUser, roleName));
+                
             }
         }
         if (verify)

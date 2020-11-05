@@ -28,8 +28,7 @@ public class HomeController {
         Role userRole = user.getCurrentUser().getRole();
         ScrollPane pane = new ScrollPane();
         
-        switch(userRole){
-            
+        switch(userRole){     
             case Reporter:
                 pane = hv.ReporterHome(); // reporter
                 break;
