@@ -10,8 +10,7 @@ build:
     - ant
   artifacts:
     paths:
-      - GuiRunner.*
-      - LoginTest.*
+      - Main.*
 
 test:
   stage: test
