@@ -7,15 +7,15 @@ stages:
 build:
     stage: build
     script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar *.java
-        - echo "Building"
-        - mkdir build
-        - touch build/info.txt
     artifacts:
         paths:
-            - build/
+            - LoginController.*
+            - LoginView.*
+            - GuiTestRunner.*
+            - LoginTest.*
+            - ConnectionUtil.*
+            - User.*
 test:
     stage: test
-    script:
-        - echo "Testing"
-        - test -f "build/info.txt"
+    script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar GuiTestRunner
     
