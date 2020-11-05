@@ -6,7 +6,7 @@ stages:
 
 build:
   stage: build
-  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar *.java
+  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.12.jar *.java
     artifacts:
         paths:
             - GuiRunner.*
@@ -14,5 +14,5 @@ build:
 
 test:
   stage: test
-  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar LoginTest
+  script: /usr/lib/jvm/java-8-openjdk-amd64/bin/javac -cp .:lib/junit-4.10.jar GuiRunner
 
