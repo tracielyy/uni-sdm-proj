@@ -1,4 +1,8 @@
-image: maven:3-jdk-11
+image: java:8
+
+before_script:
+  - apt-get update
+  - apt-get -y install ant
 
 stages:
   - build
@@ -6,7 +10,8 @@ stages:
 
 build:
   stage: build
-  script: "mvn install -B"
+  script:
+    - ant
   artifacts:
     paths:
       - GuiRunner.*
