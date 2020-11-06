@@ -15,12 +15,13 @@ build:
 
 test:
   stage: test
-  script: ant test
+  script: 
+    - ant test
   artifacts:
     paths: 
       - build/test
     reports:
-      junit: build/test/TEST-*.xml
+      junit: build/test
 
 
 
