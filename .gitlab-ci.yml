@@ -15,7 +15,7 @@ build:
 
 test:
   stage: test
-  variables:
+  cache:
     paths: 
       - junit.jar
       - hamcrest-core.jar 
