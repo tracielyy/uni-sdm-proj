@@ -23,7 +23,7 @@ test:
     paths: 
       - build/test
     reports:
-      junit: build/test
+      junit: ./test
 
 
 
