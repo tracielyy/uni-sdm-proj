@@ -17,6 +17,7 @@ test:
   stage: test
   script:
     - ant compile
+    - ant test
   artifacts:
     paths: 
       - build/test/
