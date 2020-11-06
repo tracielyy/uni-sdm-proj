@@ -64,7 +64,7 @@
 
 
   <target name="test" description="Running JUnit test" depends="test-compile">
-    <junit printsummary="no" haltonfailure="no" failureproperty="test.failed">
+    <junit printsummary="true" showoutput="yes" haltonfailure="no" failureproperty="test.failed">
       <classpath>
         <path refid="testlib"/>
         <pathelement location="${src.dir}"/>
