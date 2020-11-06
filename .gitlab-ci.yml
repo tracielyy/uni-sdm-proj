@@ -16,7 +16,7 @@ build:
 test:
   stage: test
   script:
-    - java -classpath ./lib/junit-4.12.jar;hamcrest-core-1.3.jar
+    - java -classpath lib/junit-4.12.jar;hamcrest-core-1.3.jar
   artifacts:
     paths: 
       - testResult/result.xml
