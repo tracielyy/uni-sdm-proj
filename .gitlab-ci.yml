@@ -15,7 +15,7 @@ build:
 
 test:
   stage: test
-  script: ant verify
+  script: test
   artifacts:
     paths: 
       - build/test
