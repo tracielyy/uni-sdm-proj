@@ -17,8 +17,10 @@ test:
   stage: test
   script: ant test
   artifacts:
+    paths: 
+      - build/test
     reports:
-      junit: build/test
+      junit: report.xml
 
 
 
