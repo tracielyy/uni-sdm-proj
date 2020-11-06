@@ -7,14 +7,19 @@ stages:
 build:
   stage: build
   script:
-    - ant
+    - mkdir build
   artifacts:
+    name: "$CI_JOB_NAME"
     paths:
-      - main.*
+      - build/
 
 test:
   stage: test
-  script: test
+  script: mkdir test
+  artifacts:
+    paths:
+      - tests/
+
 
   
   
