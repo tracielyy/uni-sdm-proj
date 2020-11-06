@@ -17,7 +17,7 @@ test:
   stage: test
   script: ant test
   artifacts:
-    report:
+    reports:
       junit: build/test
 
 
