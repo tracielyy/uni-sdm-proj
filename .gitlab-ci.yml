@@ -7,7 +7,7 @@ stages:
 build:
   stage: build
   script:
-    - ant -d build
+    - ant
   artifacts:
     name: "$CI_JOB_NAME"
     paths:
