@@ -28,7 +28,6 @@
         description="compile the source">
     <!-- Compile the Java code from ${src} into ${build} -->
     <javac includeantruntime="false" srcdir="${main.dir}" destdir="${classes.dir}" classpathref="lib"/>
-	<copy todir="${classes.dir}">
   </target>
 
   <target name="dist" depends="compile"
