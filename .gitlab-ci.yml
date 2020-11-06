@@ -20,9 +20,9 @@ test:
     - ant test
   artifacts:
     paths: 
-      - build/test/
+      - ./test
     reports:
-      junit: build/test/
+      junit: ./test
 
 
 
