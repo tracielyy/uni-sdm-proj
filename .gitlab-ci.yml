@@ -16,7 +16,8 @@ build:
 test:
   stage: test
   script:
-    - ant test lib/
+    - ant test
+    - java -classpath junit.jar;hamcrest-core.jar GuiTestRunner
   artifacts:
     paths: 
       - build/test
