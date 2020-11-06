@@ -21,7 +21,7 @@ test:
     paths: 
       - ./test
     reports:
-      junit: ./test
+      junit: ./**/TEST-*.xml
 
 
 
