@@ -16,7 +16,7 @@ build:
 test:
   stage: test
   script:
-    - javac GuiTestRunner.java
+    - ant -lib test/lib/junit.jar -Dtest=AllTests testall
   artifacts:
     paths: 
       - testResult/result.xml
