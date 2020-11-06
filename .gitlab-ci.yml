@@ -7,10 +7,10 @@ stages:
 build:
   stage: build
   script:
-    - javac src/main/Main.java
+    - ant
   artifacts:
     paths:
-      - build/
+      - main.*
 
 test:
   stage: test
