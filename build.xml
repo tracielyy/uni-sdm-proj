@@ -4,9 +4,12 @@
   </description>
   <!-- set global properties for this build -->
   <property name="src.dir" location="src"/>
+  <property name="main.dir" location="${src.dir}/main"/>
   <property name="build.dir" location="build"/>
   <property name="dist.dir" location="dist"/>
   <property name="lib.dir"     value="lib/"/>
+  <property name="classes.dir" value="${build.dir}/classes"/>
+  <property name="test-classes.dir" value="${build.dir}/test-classes"/>
 
    <path id="lib">
         <fileset dir="${lib.dir}" includes="**/*.jar"/>
@@ -24,7 +27,8 @@
   <target name="compile" depends="init"
         description="compile the source">
     <!-- Compile the Java code from ${src} into ${build} -->
-    <javac srcdir="${src}" destdir="${build}" classpathref="lib"/>
+    <javac includeantruntime="false" srcdir="${main.dir}" destdir="${classes.dir}" classpathref="lib"/>
+	<copy todir="${classes.dir}">
   </target>
 
   <target name="dist" depends="compile"
