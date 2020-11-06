@@ -16,12 +16,12 @@ build:
 test:
   stage: test
   script:
-    - java -classpath ./lib/junit-4.12.jar;hamcrest-core-1.3.jar GuiTestRunner
+    - java -classpath ./lib/junit-4.12.jar;hamcrest-core-1.3.jar
   artifacts:
     paths: 
-      - ./result.xml
+      - testResult/result.xml
     reports:
-      junit: ./result.xml
+      junit: testResult/result.xml
 
 
 
