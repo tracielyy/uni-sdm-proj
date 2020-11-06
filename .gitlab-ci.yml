@@ -19,9 +19,9 @@ test:
     - ant compile
   artifacts:
     paths: 
-      - build/test
+      - build/test/
     reports:
-      junit: ./test
+      junit: build/test/
 
 
 
