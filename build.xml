@@ -64,7 +64,7 @@
   </target>
 
 
-  <target name="test" depends="test-compile">
+  <target name="test" description="Running JUnit test" depends="test-compile">
     <junit printsummary="no" haltonfailure="no" failureproperty="test.failed">
       <classpath>
         <path refid="lib"/>
@@ -72,7 +72,7 @@
       </classpath>
       <formatter type="brief" usefile="false"/>
       <batchtest fork="yes">
-        <fileset dir="${test.dir}" includes="**/*Test.java"/>
+        <fileset dir="${test-classes.dir}" includes="**/*Test.java"/>
       </batchtest>
     </junit>
     <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
