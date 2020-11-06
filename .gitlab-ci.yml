@@ -16,7 +16,7 @@ build:
 test:
   stage: test
   script:
-    - ant test-single
+    - ant compile-test
   artifacts:
     paths: 
       - testResult/result.xml
