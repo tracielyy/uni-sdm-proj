@@ -2,7 +2,7 @@ image: "frekele/ant:1.10.3-jdk8"
 
 stages:
   - build
-  - test
+  - buildandtest
 
 build:
   stage: build
@@ -14,9 +14,9 @@ build:
       - build/
 
 test:
-  stage: test
+  stage: buildandtest
   script:
-    - ant -lib test/lib/junit.jar -Dtest=AllTests testall
+    - ant test
   artifacts:
     paths: 
       - testResult/result.xml
