@@ -16,7 +16,7 @@ build:
 test:
   stage: test
   script:
-    - ant compile-test
+    - javac GuiTestRunner.java
   artifacts:
     paths: 
       - testResult/result.xml
