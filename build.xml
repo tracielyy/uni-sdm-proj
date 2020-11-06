@@ -4,12 +4,14 @@
   </description>
   <!-- set global properties for this build -->
   <property name="src.dir" location="src"/>
+  <property name="test.dir" location="test"/>
   <property name="main.dir" location="${src.dir}/main"/>
   <property name="build.dir" location="build"/>
   <property name="dist.dir" location="dist"/>
   <property name="lib.dir" value="lib/"/>
   <property name="classes.dir" value="${build.dir}/classes"/>
   <property name="test-classes.dir" value="${build.dir}/test-classes"/>
+
 
   <path id="lib">
     <fileset dir="${lib.dir}">
