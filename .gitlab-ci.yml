@@ -15,7 +15,7 @@ build:
 
 test:
   stage: test
-  script: mkdir test
+  script: echo 'test'
   artifacts:
     paths:
       - runtest/
