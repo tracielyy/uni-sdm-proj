@@ -56,7 +56,7 @@
   <target name="test-compile" depends="compile">
     <mkdir dir="${test-classes.dir}"/>
     <javac includeantruntime="false" srcdir="${test.dir}" destdir="${test-classes.dir}">
-      <classpath refid="testlib"/>
+      <classpath refid="lib"/>
     </javac>
     <copy todir="${test.dir}">
       <fileset dir="${test.dir}" excludes="**/*.java"/>
@@ -67,8 +67,8 @@
   <target name="test" depends="test-compile">
     <junit printsummary="no" haltonfailure="no" failureproperty="test.failed">
       <classpath>
-        <path refid="testlib"/>
-        <pathelement location="${test-classes.dir}"/>
+        <path refid="lib"/>
+        <pathelement location="${src.dir}"/>
       </classpath>
       <formatter type="brief" usefile="false"/>
       <batchtest fork="yes">
