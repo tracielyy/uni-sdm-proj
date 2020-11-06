@@ -41,10 +41,21 @@
     <jar jarfile="${dist.dir}/lib/SDM_Project-${DSTAMP}.jar" basedir="${build.dir}"/>
   </target>
 
+  <target name="test-compile" depends="compile">
+    <mkdir dir="${test-classes.dir}"/>
+    <javac includeantruntime="false" srcdir="${test.dir}" destdir="${test-classes.dir}">
+      <classpath refid="lib"/>
+    </javac>
+    <copy todir="${test.dir}">
+      <fileset dir="${test.dir}" excludes="**/*.java"/>
+    </copy>
+  </target>
+
+
   <target name="test" depends="test-compile">
     <junit printsummary="no" haltonfailure="no" failureproperty="test.failed">
       <classpath>
-        <path refid="test-libs"/>
+        <path refid="lib"/>
         <pathelement location="${test-classes.dir}"/>
       </classpath>
       <formatter type="brief" usefile="false"/>
