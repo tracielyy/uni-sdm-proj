@@ -3,6 +3,7 @@
     SDM App build file
   </description>
   <!-- set global properties for this build -->
+  <property name="bin.dir" value="${basedir}/target"/>
   <property name="src.dir" location="src"/>
   <property name="test.dir" location="test"/>
   <property name="main.dir" location="${src.dir}/main"/>
@@ -12,8 +13,8 @@
   <property name="classes.dir" value="${build.dir}/classes"/>
   <property name="test-classes.dir" value="${build.dir}/test-classes"/>
 
-  <property name="report.dir" location="$junit-reports"/>
-  <property name="report.data.dir" location="${report.dir}/data"/>
+  <property name="report.dir" location="${bin.dir}/junit-reports"/>
+  <property name="report.data.dir" location="${bin.dir}/junit-reports/data"/>
 
 
   <path id="lib">
