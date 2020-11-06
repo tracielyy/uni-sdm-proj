@@ -16,7 +16,7 @@ build:
 test:
   stage: test
   script:
-    - ant clean build GuiTestRunner
+    - ant test-compile
   artifacts:
     paths: 
       - ./test
