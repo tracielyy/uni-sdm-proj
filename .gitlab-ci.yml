@@ -7,7 +7,7 @@ stages:
 build:
   stage: build
   script:
-    - ant
+    - ant build
   artifacts:
     name: "$CI_JOB_NAME"
     paths:
@@ -15,10 +15,11 @@ build:
 
 test:
   stage: test
-  script: make test
+  script: ant test
   artifacts:
-    paths:
-      - test/
+    report:
+      junit: build/test
+
 
 
   
