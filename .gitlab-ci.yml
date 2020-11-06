@@ -16,12 +16,13 @@ build:
 test:
   stage: test
   script:
-    - ant test-compile
+    - ant compile
+    - ant test
   artifacts:
     paths: 
       - ./test
     reports:
-      junit: ./**/TEST-*.xml
+      junit: report.xml
 
 
 
