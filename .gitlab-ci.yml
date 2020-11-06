@@ -16,7 +16,7 @@ build:
 test:
   stage: test
   script:
-    - ant test junit.jar;hamcrest-core.jar
+    - ant lib/test 
   artifacts:
     paths: 
       - build/test
