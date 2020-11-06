@@ -12,6 +12,9 @@
   <property name="classes.dir" value="${build.dir}/classes"/>
   <property name="test-classes.dir" value="${build.dir}/test-classes"/>
 
+  <property name="report.dir" location="$junit-reports"/>
+  <property name="report.data.dir" location="${report.dir}/data"/>
+
 
   <path id="lib">
     <fileset dir="${lib.dir}">
@@ -64,16 +67,25 @@
 
 
   <target name="test" description="Running JUnit test" depends="test-compile">
+    <mkdir dir="${report.data.dir}"/>
+    <mkdir dir="${report.dir}"/>
     <junit printsummary="true" showoutput="yes" haltonfailure="no" failureproperty="test.failed">
       <classpath>
         <path refid="testlib"/>
         <pathelement location="${src.dir}"/>
       </classpath>
       <formatter type="brief" usefile="false"/>
+      <formatter type="xml"/>
       <batchtest fork="yes">
         <fileset dir="${test-classes.dir}" includes="**/*Test.java"/>
       </batchtest>
     </junit>
+    <junitreport todir="${report.dir}">
+      <fileset dir="${report.data.dir}">
+        <include name="TEST-*.xml"/>
+      </fileset>
+      <report format="frames" todir="${report.dir}"/>
+    </junitreport>
     <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
   </target>
 
