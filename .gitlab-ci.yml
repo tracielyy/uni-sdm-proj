@@ -1,12 +1,9 @@
-image: ruby:2.6
-  
-
+image: docker:latest  
 
 services:
   - mysql:8.0.22
   - docker:dind
     
-
 
 variables:
   DATABASE_URL: "winter-agility-294403:us-central1:sdm-project"
@@ -40,8 +37,6 @@ test:
   tags:
     - sdm
   stage: test
-  before_script:
-    - echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
   script:
     - ant test
   artifacts:
