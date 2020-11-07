@@ -1,4 +1,5 @@
-image: "frekele/ant:1.10.3-jdk8"
+image: ruby:2.6
+  
 
 
 services:
@@ -20,6 +21,7 @@ stages:
   - test
 
 build:
+  image: "frekele/ant:1.10.3-jdk8"
   tags:
     - sdm
   stage: build
@@ -31,6 +33,7 @@ build:
       - build/
 
 test:
+  image: "frekele/ant:1.10.3-jdk8"
   tags:
     - sdm
   stage: test
