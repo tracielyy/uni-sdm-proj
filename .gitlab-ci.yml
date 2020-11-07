@@ -42,9 +42,9 @@ test:
     - ant test
   artifacts:
     paths: 
-      - junit-reports/data/
+      - target/junit-reports/data/
     reports:
-      junit: junit-reports/data/
+      junit: target/junit-reports/data/
 
 
 
