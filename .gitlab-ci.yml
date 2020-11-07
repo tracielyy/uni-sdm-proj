@@ -1,5 +1,12 @@
 image: "frekele/ant:1.10.3-jdk8"
 
+services:
+  - mysql:8.0.22
+
+variables:
+  DATABASE_URL: "winter-agility-294403:us-central1:sdm-project"
+  MYSQL_DATABASE: sdmdb
+  MYSQL_ROOT_PASSWORD: Line@123
 
 stages:
   - build
@@ -16,8 +23,6 @@ build:
 
 test:
   stage: test
-  variables:
-    DATABASE_URL: "winter-agility-294403:us-central1:sdm-project/sdmdb"
   script:
     - ant test
   artifacts:
