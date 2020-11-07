@@ -77,17 +77,15 @@
         <path refid="testlib"/>
         <pathelement location="${src.dir}"/>
       </classpath>
-      <test name = "${junit.class.name}" todir="${report.data.dir}"/>
+      <test name = "${junit.class.name}" todir="${report.data.dir}" haltonfailure="yes"/>
       <formatter type="brief" usefile="false"/>
       <formatter type="xml"/>
     </junit>
-    <junitreport todir="${report.dir}">
-      <fileset dir="${report.data.dir}">
-        <include name="TEST-*.xml"/>
-      </fileset>
-      <report format="frames" todir="${report.dir}"/>
-    </junitreport>
     <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
+  </target>
+
+  <target name="run">
+    <java jar="build/jar/SDM_Project.jar" fork="true"/>
   </target>
 
 
