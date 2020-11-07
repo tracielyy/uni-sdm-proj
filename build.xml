@@ -17,7 +17,7 @@
 
   <property name="report.dir" location="${bin.dir}/junit-reports"/>
   <property name="report.data.dir" location="${bin.dir}/junit-reports/data"/>
-
+  <property name="report.html.dir" location="${bin.dir}/junit-reports/html"/>
 
   <path id="lib">
     <fileset dir="${lib.dir}">
@@ -70,8 +70,10 @@
 
 
   <target name="test" description="Running JUnit test" depends="test-compile">
-    <mkdir dir="${report.data.dir}"/>
     <mkdir dir="${report.dir}"/>
+    <mkdir dir="${report.data.dir}"/>
+    <mkdir dir="${report.html.dir}"/>
+
     <junit fork="no" printsummary="true" showoutput="yes" haltonfailure="yes" failureproperty="test.failed">
       <classpath>
         <path refid="testlib"/>
@@ -80,12 +82,23 @@
       <formatter type="brief" usefile="false"/>
       <formatter type="xml"/>
       <!-- Running a batch of unit test -->
-      <batchtest fork="yes" todir="${report.data.dir}" >
+      <batchtest fork="yes" todir="${report.data.dir}">
         <fileset dir="${test.dir}" includes="**/*Test.java"/>
       </batchtest>
     </junit>
     <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
   </target>
+
+  <target name="testreport" description="Running junit test report" depend="test">
+    <junitreport todir="${report.dir}">
+      <fileset dir="${report.data.dir}">
+        <include name="TEST-*.xml"/>
+      </fileset>
+      <report format="frames" todir="${report.html.dir}"/>
+    </junitreport>
+
+  </target>
+
 
   <target name="run">
     <java jar="build/jar/SDM_Project.jar" fork="true"/>
