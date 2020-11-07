@@ -39,7 +39,7 @@ test:
     - sdm
   stage: test
   script:
-    - ant test
+    - ant test testreport
   artifacts:
     paths: 
       - target/junit-reports/data/
