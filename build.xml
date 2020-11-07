@@ -17,7 +17,7 @@
 
   <property name="report.dir" location="${bin.dir}/junit-reports"/>
   <property name="report.data.dir" location="${bin.dir}/junit-reports/data"/>
-  <property name="report.html.dir" location="${bin.dir}/junit-reports/html"/>
+  <property name="report.html.dir" location="${bin.dir}/junit-reports/html/"/>
 
   <path id="lib">
     <fileset dir="${lib.dir}">
