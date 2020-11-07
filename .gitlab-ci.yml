@@ -16,6 +16,8 @@ build:
 
 test:
   stage: test
+  variables:
+    - DATABASE_URL: "winter-agility-294403:us-central1:sdm-project/sdmdb"
   script:
     - ant test
   artifacts:
