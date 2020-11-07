@@ -40,12 +40,11 @@ test:
   stage: test
   script:
     - ant test
-    - rspec --format RspecJunitFormatter --out rspec.xml
   artifacts:
     paths: 
-      - rspec.xml
+      - /junit-reports/data
     reports:
-      junit: rspec.xml
+      junit: /junit-reports/data
 
 
 
