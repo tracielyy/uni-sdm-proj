@@ -1,7 +1,6 @@
 image: "frekele/ant:1.10.3-jdk8"
 
-trigger:  
-  tags: sdm
+
 services:
   - mysql:8.0.22
 
@@ -21,6 +20,8 @@ stages:
   - test
 
 build:
+  tags:
+    - sdm
   stage: build
   script:
     - ant compile
@@ -30,6 +31,8 @@ build:
       - build/
 
 test:
+  tags:
+    - sdm
   stage: test
   before_script:
     - echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
