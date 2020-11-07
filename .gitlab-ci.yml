@@ -1,8 +1,7 @@
-image: docker:latest  
+image: ruby:2.6
 
 services:
   - mysql:8.0.22
-  - docker:dind
     
 
 variables:
@@ -11,6 +10,8 @@ variables:
   MYSQL_ROOT_PASSWORD: Line@123
 
 connect:
+  tags:
+    - sdm
   image: mysql
   script:
     - echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
