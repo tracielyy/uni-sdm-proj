@@ -63,7 +63,7 @@
     <javac includeantruntime="false" srcdir="${test.dir}" destdir="${test-classes.dir}">
       <classpath refid="testlib"/>
     </javac>
-    <copy todir="${test.dir}">
+    <copy todir="${test-classes.dir}">
       <fileset dir="${test.dir}" excludes="**/*.java"/>
     </copy>
   </target>
@@ -75,12 +75,13 @@
     <junit fork="no" printsummary="true" showoutput="yes" haltonfailure="yes" failureproperty="test.failed">
       <classpath>
         <path refid="testlib"/>
-        <pathelement location="${src.dir}"/>
+        <pathelement location="${test.dir}"/>
       </classpath>
       <formatter type="brief" usefile="false"/>
       <formatter type="xml"/>
+      <!-- Running a batch of unit test -->
       <batchtest fork="yes" todir="${report.data.dir}" >
-        <fileset dir="${test-classes.dir}" includes="**/*Test.java"/>
+        <fileset dir="${test.dir}" includes="**/*Test.java"/>
       </batchtest>
     </junit>
     <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
