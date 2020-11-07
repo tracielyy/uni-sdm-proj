@@ -8,10 +8,7 @@ variables:
   MYSQL_DATABASE: sdmdb
   MYSQL_ROOT_PASSWORD: Line@123
 
-connect:
-  image: mysql
-  script:
-  - echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
+
 
 
 stages:
@@ -29,6 +26,10 @@ build:
 
 test:
   stage: test
+  connect:
+    image: mysql
+    script:
+      echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
   script:
     - ant test
   artifacts:
