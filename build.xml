@@ -72,14 +72,16 @@
   <target name="test" description="Running JUnit test" depends="test-compile">
     <mkdir dir="${report.data.dir}"/>
     <mkdir dir="${report.dir}"/>
-    <junit fork="no" printsummary="true" showoutput="yes" haltonfailure="no" failureproperty="test.failed">
+    <junit fork="no" printsummary="true" showoutput="yes" haltonfailure="yes" failureproperty="test.failed">
       <classpath>
         <path refid="testlib"/>
         <pathelement location="${src.dir}"/>
       </classpath>
-      <test name = "${junit.class.name}" todir="${report.data.dir}" haltonfailure="yes"/>
       <formatter type="brief" usefile="false"/>
       <formatter type="xml"/>
+      <batchtest fork="yes" todir="${report.data.dir}" >
+        <fileset dir="${test-classes.dir}" includes="**/*Test.java"/>
+      </batchtest>
     </junit>
     <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
   </target>
