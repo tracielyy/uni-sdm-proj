@@ -19,9 +19,9 @@ test:
     - ant test
   artifacts:
     paths: 
-      - /target/junit-reports/data/**/TEST-*.xml
+      - /**/TEST-*.xml
     reports:
-      junit: /target/junit-reports/data/**/TEST-*.xml
+      junit: /**/TEST-*.xml
 
 
 
