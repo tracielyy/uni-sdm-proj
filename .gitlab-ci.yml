@@ -4,6 +4,9 @@ image: ruby:2.6
 
 services:
   - mysql:8.0.22
+  - docker:dind
+    
+
 
 variables:
   DATABASE_URL: "winter-agility-294403:us-central1:sdm-project"
