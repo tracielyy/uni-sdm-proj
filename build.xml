@@ -3,7 +3,7 @@
     SDM App build file
   </description>
   <!-- main test class -->
-  <property name="junit.class.name" value="sample.SuitTest"/>
+  <property name="junit.class.name" value="test.Test"/>
   <!-- set global properties for this build -->
   <property name="bin.dir" value="target"/>
   <property name="src.dir" location="src"/>
