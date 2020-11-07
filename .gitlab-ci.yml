@@ -1,6 +1,7 @@
 image: "frekele/ant:1.10.3-jdk8"
 
-tags: sdm
+trigger:  
+  tags: sdm
 services:
   - mysql:8.0.22
 
