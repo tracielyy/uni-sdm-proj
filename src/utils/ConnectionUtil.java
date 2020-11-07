@@ -11,7 +11,7 @@ public class ConnectionUtil {
     /* to HERE*/
     
     private static String dbURL = "jdbc:mysql://34.123.0.48:3306/" + dbName + "?serverTimeZone=UTC&useSSL=false";
-    private static String driverName = "com.mysql.jdbc.Driver";
+    private static String driverName = "com.mysql.cj.jdbc.Driver";
     private static Connection dbCon = null;
     Connection conn = null;
 
