@@ -41,8 +41,6 @@ test:
   script:
     - ant test
   artifacts:
-    paths: 
-      - target/junit-reports/data/
     reports:
       junit: target/junit-reports/data/
 
