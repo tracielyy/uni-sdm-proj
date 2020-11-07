@@ -94,7 +94,7 @@
       <fileset dir="${report.data.dir}">
         <include name="TEST-*.xml"/>
       </fileset>
-      <report format="frames" todir="${report.html.dir}"/>
+      <report format="noframes" todir="${report.html.dir}"/>
     </junitreport>
 
   </target>
