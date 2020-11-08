@@ -54,10 +54,12 @@
     <!-- Create the distribution directory -->
     <mkdir dir="${dist.dir}/lib"/>
     <!-- Put everything in ${build} into the SDM_Project-${DSTAMP}.jar file -->
-    <jar jarfile="${dist.dir}/lib/SDM_Project.jar" basedir="${build.dir}"/>
-    <manifest>
-      <attribute name="Main-Class" value="main.Main"/>
-    </manifest>
+    <jar jarfile="${dist.dir}/lib/SDM_Project.jar" basedir="${build.dir}">
+      <manifest>
+        <attribute name="Main-Class" value="main.Main"/>
+      </manifest>
+    </jar>
+
   </target>
 
 
