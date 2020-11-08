@@ -43,9 +43,9 @@ test:
   artifacts:
     when: always
     paths: 
-      - target/junit-reports/data/
+      - target/junit-reports/data/TEST-*.xml
     reports:
-      junit: target/junit-reports/data/
+      junit: target/junit-reports/data/TEST-*.xml
 
 
 
