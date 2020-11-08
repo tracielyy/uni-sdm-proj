@@ -1,18 +1,54 @@
-image: "frekele/ant:1.10.3-jdk8"
+image: ruby:2.6
+
+services:
+  - mysql:8.0.22
+    
+
+variables:
+  DATABASE_URL: "winter-agility-294403:us-central1:sdm-project"
+  MYSQL_DATABASE: sdmdb
+  MYSQL_ROOT_PASSWORD: Line@123
+
+connect:
+  tags:
+    - sdm
+  image: mysql
+  script:
+    - echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
+
 
 stages:
   - build
   - test
 
 build:
+  image: "frekele/ant:1.10.3-jdk8"
+  tags:
+    - sdm
   stage: build
   script:
-    - ant
+    - ant -buildfile gitlabbuild.xml compile
   artifacts:
+    name: "$CI_JOB_NAME"
     paths:
-      - GuiRunner.*
-      - LoginTest.*
+      - build/
 
 test:
+  image: "frekele/ant:1.10.3-jdk8"
+  tags:
+    - sdm
   stage: test
-  script: GuiRunnner
+  script:
+    - ant -buildfile gitlabbuild.xml test
+  artifacts:
+    when: always
+    paths: 
+      - target/junit-reports/data/TEST-*.xml
+    reports:
+      junit: target/junit-reports/data/TEST-*.xml
+
+
+
+  
+  
+  
