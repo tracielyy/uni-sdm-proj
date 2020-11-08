@@ -92,7 +92,7 @@
   <target name="testreport" description="Running junit test report" depends="test">
     <junitreport todir="${report.dir}">
       <fileset dir="${report.data.dir}">
-        <include name="**/*.xml"/>
+        <include name="TEST-*.xml"/>
       </fileset>
       <report format="noframes" todir="${report.html.dir}"/>
     </junitreport>
