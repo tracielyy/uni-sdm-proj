@@ -89,17 +89,7 @@
     <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
   </target>
 
-  <target name="testreport" description="Running junit test report" depends="test">
-    <junitreport todir="${report.dir}">
-      <fileset dir="${report.data.dir}">
-        <include name="TEST-*.xml"/>
-      </fileset>
-      <report format="noframes" todir="${report.html.dir}"/>
-    </junitreport>
-
-  </target>
-
-
+  <!-- Run Program not working -->
   <target name="run">
     <java jar="build/jar/SDM_Project.jar" fork="true"/>
   </target>
