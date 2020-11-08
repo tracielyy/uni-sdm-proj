@@ -39,7 +39,7 @@ test:
     - sdm
   stage: test
   script:
-    - ant test testreport
+    - ant test
   artifacts:
     when: always
     paths: 
