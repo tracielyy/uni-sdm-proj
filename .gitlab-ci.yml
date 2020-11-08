@@ -41,10 +41,11 @@ test:
   script:
     - ant test testreport
   artifacts:
+    when: always
     paths: 
       - target/junit-reports/data/
     reports:
-      junit: target/junit-reports/html/
+      junit: target/junit-reports/data/
 
 
 
