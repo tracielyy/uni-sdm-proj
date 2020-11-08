@@ -92,7 +92,7 @@
 
   <!-- Run Program -->
   <target name="run" depends="dist">
-    <java jar="build/lib/SDM_Project.jar" fork="true"/>
+    <java jar="dist/lib/SDM_Project.jar" fork="true"/>
   </target>
 
 
