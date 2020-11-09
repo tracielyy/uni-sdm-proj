@@ -1,7 +1,4 @@
-image: openjdk:8
 
-before_script:
-  - apt-get -y install openjfx
 
 services:
   - mysql:8.0.22
@@ -17,7 +14,7 @@ stages:
   - test
 
 build:
-  image: "frekele/ant:1.10.3-jdk8"
+  image: "frekele/ant:1.10.5-jdk8"
 
   tags:
     - sdm
@@ -30,7 +27,7 @@ build:
       - build/
 
 test:
-  image: "frekele/ant:1.10.3-jdk8"
+  image: "frekele/ant:1.10.5-jdk8"
   tags:
     - sdm
   stage: test
