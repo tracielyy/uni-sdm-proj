@@ -1,110 +1,119 @@
-<project name="SDM_Project" default="dist" basedir=".">
-  <description>
-    SDM App build file
-  </description>
-  <!-- main test class -->
-  <property name="junit.class.name" value="Test.GuiTestRunner"/>
-  <!-- set global properties for this build -->
-  <property name="bin.dir" value="target"/>
-  <property name="src.dir" location="src"/>
-  <property name="test.dir" location="test"/>
-  <property name="main.dir" location="${src.dir}/main"/>
-  <property name="build.dir" location="build"/>
-  <property name="dist.dir" location="dist"/>
-  <property name="lib.dir" value="lib/"/>
-  <property name="classes.dir" value="${build.dir}/classes"/>
-  <property name="test-classes.dir" value="${build.dir}/test-classes"/>
-  <property name="mainClass.dir" location="${classes}/main/Main"/>
+<project name="SDM_App" default="init" basedir=".">
+    <description>
+        SDM App build file
+    </description>
+    <!-- main test class -->
+    <property name="junit.class.name" value="Test.GuiTestRunner"/>
+    <!-- set global properties for this build -->
+    <property name="bin.dir" value="target"/>
+    <property name="src.dir" location="src"/>
+    <property name="test.dir" location="test"/>
+    <property name="main.dir" location="${src.dir}/main"/>
+    <property name="build.dir" location="build"/>
+    <property name="jar.dir"     value="${build.dir}/jar"/>
+    <property name="lib.dir" value="lib/"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="test-classes.dir" value="${build.dir}/test-classes"/>
+    <property name="main-class"  value="main.Main"/>
 
-  <!-- report directory -->
-  <property name="report.dir" location="${bin.dir}/junit-reports"/>
-  <property name="report.data.dir" location="${bin.dir}/junit-reports/data"/>
+    <!-- report directory -->
+    <property name="report.dir" location="${bin.dir}/junit-reports"/>
+    <property name="report.data.dir" location="${bin.dir}/junit-reports/data"/>
 
-  <!-- library for src file compile -->
-  <path id="lib">
-    <fileset dir="${lib.dir}">
-      <include name="**/*.jar"/>
-      <include name="**/*.zip"/>
-    </fileset>
-  </path>
+    <!-- library for src file compile -->
+    <path id="lib">
+        <fileset dir="${lib.dir}">
+            <include name="**/*.jar"/>
+            <include name="**/*.zip"/>
+        </fileset>
+    </path>
 
-  <!-- library and files for test compile -->
-  <path id="testlib">
-    <fileset dir="${lib.dir}">
-      <include name="**/*.jar"/>
-      <include name="**/*.zip"/>
-    </fileset>
-    <pathelement location="${classes.dir}" />
-    <pathelement location="${test-classes.dir}" />
-  </path>
+    <!-- library and files for test compile -->
+    <path id="testlib">
+        <fileset dir="${lib.dir}">
+            <include name="**/*.jar"/>
+            <include name="**/*.zip"/>
+        </fileset>
+        <pathelement location="${classes.dir}" />
+        <pathelement location="${test-classes.dir}" />
+    </path>
+    
+    <path id="application" location="${jar.dir}/${ant.project.name}.jar"/>
 
-  <target name="init">
-    <!-- Create the time stamp -->
-    <tstamp/>
-    <!-- Create the build directory structure used by compile -->
-    <mkdir dir="${build.dir}"/>
-  </target>
+    <target name="init">
+        <!-- Create the time stamp -->
+        <tstamp/>
+        <!-- Create the build directory structure used by compile -->
+        <mkdir dir="${build.dir}"/>
+    </target>
 
-  <target name="compile" depends="init" description="compile the source">
-    <mkdir dir="${classes.dir}"/>
-    <!-- Compile the Java code from ${src} into ${build} -->
-    <javac includeantruntime="false" srcdir="${src.dir}" destdir="${classes.dir}" classpathref="lib"/>
-  </target>
+    <target name="compile" depends="init" description="compile the source">
+        <mkdir dir="${classes.dir}"/>
+        <!-- Compile the Java code from ${src} into ${build} -->
+        <javac includeantruntime="false" srcdir="${src.dir}" destdir="${classes.dir}" classpathref="lib"/>
+        <copy todir="${classes.dir}">
+            <fileset dir="${src.dir}" excludes="**/*.java"/>
+        </copy>
+    </target>
 
-  <target name="dist" depends="compile" description="generate the distribution">
-    <!-- Create the distribution directory -->
-    <mkdir dir="${dist.dir}/lib"/>
-    <!-- Put everything in ${build} into the SDM_Project-${DSTAMP}.jar file -->
-    <jar jarfile="${dist.dir}/lib/SDM_Project.jar" basedir="${classes.dir}">
-      <manifest>
-        <attribute name="Main-Class" value="${mainClass.dir}"/>
-      </manifest>
-    </jar>
-
-  </target>
-
-
-  <target name="test-compile" depends="compile">
-    <mkdir dir="${test-classes.dir}"/>
-    <!-- compile the test folder -->
-    <javac includeantruntime="false" srcdir="${test.dir}" destdir="${test-classes.dir}">
-      <classpath refid="testlib"/>
-    </javac>
-    <copy todir="${test-classes.dir}">
-      <fileset dir="${test.dir}" excludes="**/*.java"/>
-    </copy>
-  </target>
+    <target name="jar" depends="compile">
+        <!-- Create jar directory -->
+        <mkdir dir="${jar.dir}"/>
+        <!-- Put everything in the {classes.dir} to jar directory -->
+        <jar destfile="${jar.dir}/${ant.project.name}.jar" basedir="${classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main-class}"/>
+            </manifest>
+        </jar>
+    </target>
 
 
-  <target name="test" description="Running JUnit test" depends="test-compile">
-    <mkdir dir="${report.dir}"/>
-    <mkdir dir="${report.data.dir}"/>
-    <!-- Junit testing -->
-    <junit fork="no" printsummary="true" showoutput="yes" haltonfailure="yes" failureproperty="test.failed">
-      <classpath>
-        <path refid="testlib"/>
-        <pathelement location="${test.dir}"/>
-      </classpath>
-      <formatter type="brief" usefile="false"/>
-      <formatter type="xml"/>
-      <!-- Running a batch of unit test -->
-      <batchtest fork="yes" todir="${report.data.dir}">
-        <fileset dir="${test.dir}" includes="**/*Test.java"/>
-      </batchtest>
-    </junit>
-    <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
-  </target>
+    <target name="test-compile" depends="compile">
+        <mkdir dir="${test-classes.dir}"/>
+        <!-- compile the test folder -->
+        <javac includeantruntime="false" srcdir="${test.dir}" destdir="${test-classes.dir}">
+            <classpath refid="testlib"/>
+        </javac>
+        <copy todir="${test-classes.dir}">
+            <fileset dir="${test.dir}" excludes="**/*.java"/>
+        </copy>
+    </target>
 
 
-  <!-- Run Program -->
-  <target name="run" depends="dist">
-    <java jar="dist/lib/SDM_Project.jar" fork="true"/>
-  </target>
+    <target name="test" description="Running JUnit test" depends="test-compile">
+        <mkdir dir="${report.dir}"/>
+        <mkdir dir="${report.data.dir}"/>
+        <!-- Junit testing -->
+        <junit fork="no" printsummary="true" showoutput="yes" haltonfailure="yes" failureproperty="test.failed">
+            <classpath>
+                <path refid="testlib"/>
+                <pathelement location="${test.dir}"/>
+            </classpath>
+            <formatter type="brief" usefile="false"/>
+            <formatter type="xml"/>
+            <!-- Running a batch of unit test -->
+            <batchtest fork="yes" todir="${report.data.dir}">
+                <fileset dir="${test.dir}" includes="**/*Test.java"/>
+            </batchtest>
+        </junit>
+        <fail message="Unit tests failing. Fix and try to build again" if="test.failed"/>
+    </target>
 
 
-  <target name="clean" description="clean up">
-    <!-- Delete the ${build.dir} and ${dist.dir} directory trees -->
-    <delete dir="${build.dir}"/>
-    <delete dir="${dist.dir}"/>
-  </target>
+    <!-- Run Program -->
+    <target name="run" depends="jar">
+        <java fork="true" classname="${main-class}">
+            <classpath>
+                <path refid="lib"/>
+                <path refid="application"/>     
+            </classpath>
+        </java>
+    </target>
+
+
+    <target name="clean" description="clean up">
+        <!-- Delete the ${build.dir} and ${dist.dir} directory trees -->
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
 </project>
