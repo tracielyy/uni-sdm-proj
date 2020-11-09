@@ -19,7 +19,7 @@ build:
     - sdm
   stage: build
   script:
-    - ant -f gitlabbuild.xml compile
+    - ant -f gitlabbuild.xml compile run
   artifacts:
     name: "$CI_JOB_NAME"
     paths:
