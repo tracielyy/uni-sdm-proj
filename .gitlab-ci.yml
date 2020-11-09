@@ -1,7 +1,9 @@
-image: openjdk:11-jre-slim
+default:
+  image: openjdk:11-jre-slim
 
-before_script:
-  - apt-get update && apt-get install libgtk-3-0 libglu1-mesa -y && apt-get update
+  before_script:
+    - apt-get update && apt-get install libgtk-3-0 libglu1-mesa -y && apt-get update
+    - apt-get -y install ant
 
 services:
   - mysql:8.0.22
@@ -17,8 +19,6 @@ stages:
   - test
 
 build:
-  image: "frekele/ant:1.10.5-jdk8"
-
   tags:
     - sdm
   stage: build
@@ -30,7 +30,6 @@ build:
       - build/
 
 test:
-  image: "frekele/ant:1.10.5-jdk8"
   tags:
     - sdm
   stage: test
