@@ -9,7 +9,7 @@ variables:
   MYSQL_ROOT_PASSWORD: Line@123
 
 before_script:
-  - apt-get install openjfx
+  - apt-get install -y --no-install-recommends openjfx && rm -rf /var/lib/apt/lists/*
 
 stages:
   - build
