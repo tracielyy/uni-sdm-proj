@@ -18,6 +18,7 @@ connect:
 stages:
   - build
   - test
+  - deploy
 
 build:
   image: "frekele/ant:1.10.3-jdk8"
