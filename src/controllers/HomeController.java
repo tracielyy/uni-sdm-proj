@@ -22,12 +22,15 @@ public class HomeController {
     int width = 850;
     int height = 500;
     User user = new User();
+    Role userRole;
     
     public void displayHome(){
         HomeView hv = new HomeView();
-        Role userRole = user.getCurrentUser().getRole();
+        if (userRole == null){
+            userRole =user.getCurrentUser().getRole();
+        }
         ScrollPane pane = new ScrollPane();
-        
+//        pane = hv.ReporterHome(); // debug    
         switch(userRole){     
             case Reporter:
                 pane = hv.ReporterHome(); // reporter

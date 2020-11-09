@@ -5,6 +5,7 @@ import enums.Role;
 
 
 import java.util.ArrayList;
+import java.util.Set;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -20,7 +21,7 @@ public class LoginController {
     private final User user = new User(); // create user object
     private ArrayList<User> userList;
 
-    
+    /* Validate User Via Entity Class*/
     public boolean checkCredentials(String username, String password) {
         boolean verify = false;
         userList =user.retrieveUser();
@@ -32,31 +33,26 @@ public class LoginController {
             {
                 verify = true;
                 roleName = userList.get(i).getRole();
-                user.setCurrentUser(new User(dataUser, roleName));
-                
+                user.setCurrentUser(new User(dataUser, roleName));         
             }
         }
+        /* debug */
         if (verify)
         {
             System.out.println("Your role is "+ roleName);
         }
         return verify;
     }
-    public Role getRoleName(){
-        
-        return roleName;
-    }
     
+    /* Login Page Display */
     public void displayLogin(){
         LoginView lv = new LoginView();
         Scene loginView = new Scene(lv.Login(), width, height);
         loginView.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(loginView);
-        
-        
     }
     
-    
+    /*  Validate and Route User to Home Page */
     public void signIn(TextField uNameField, TextField passwordField, Label note){
         String user = uNameField.getText().trim();
         String pw = passwordField.getText().trim();
@@ -68,12 +64,9 @@ public class LoginController {
             if (!user.equals("") && !pw.equals("")) { // check for empty fields
                 note.setVisible(false);
                 if (checkCredentials(user, pw)) {
-//		    move to home
                     System.out.println("Successfully logged in"); //debug txt
                     homeControl.displayHome();
-//		    show bug reported by user list
-//		    show bug assigned to user list
-                } else {
+                } else { /* Show error msg */
                     System.out.println("Wrong credential. Fail to login"); // debug txt
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setTitle("Error");
@@ -92,6 +85,7 @@ public class LoginController {
 
     public  void LogOut() {
         displayLogin();
+        System.out.println("User logged out");
     }
 
 

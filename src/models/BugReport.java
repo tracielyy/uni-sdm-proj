@@ -14,12 +14,8 @@ import java.util.ArrayList;
 import javafx.beans.property.SimpleStringProperty;
 import utils.ConnectionUtil;
 
-/**
- *
- * @author shiji
- */
-public class BugReport
-{
+public class BugReport {
+
     private SimpleStringProperty bugId;
     private SimpleStringProperty title;
     private SimpleStringProperty priority;
@@ -33,15 +29,13 @@ public class BugReport
     private SimpleStringProperty triager;
     private SimpleStringProperty description;
     private SimpleStringProperty comments;
-    
-    public BugReport()
-    {
-        
+
+    public BugReport() {
+
     }
-    
-	//constructor for dashboard display
-    public BugReport(String bugId, String title,String priority, String status, String assignee, String dateReported)
-    {
+
+    //constructor for dashboard display
+    public BugReport(String bugId, String title, String priority, String status, String assignee, String dateReported) {
         this.bugId = new SimpleStringProperty(bugId);
         this.status = new SimpleStringProperty(status);
         this.priority = new SimpleStringProperty(priority);
@@ -49,11 +43,10 @@ public class BugReport
         this.assignee = new SimpleStringProperty(assignee);
         this.dateReported = new SimpleStringProperty(dateReported);
     }
-	
-	//constructor for bug info display
-    public BugReport(String bugId, String title,String priority, String status, String assignee, String dateReported, 
-            String dateClosed, String product, String type, String reporter, String triager, String description, String comments)
-    {
+
+    //constructor for bug info display
+    public BugReport(String bugId, String title, String priority, String status, String assignee, String dateReported,
+            String dateClosed, String product, String type, String reporter, String triager, String description, String comments) {
         this.bugId = new SimpleStringProperty(bugId);
         this.status = new SimpleStringProperty(status);
         this.priority = new SimpleStringProperty(priority);
@@ -68,116 +61,113 @@ public class BugReport
         this.description = new SimpleStringProperty(description);
         this.comments = new SimpleStringProperty(comments);
     }
-    
-    public String getBugId()
-    {
+
+    public String getBugId() {
         return bugId.get();
-    }    
-    public String getTitle()
-    {
+    }
+
+    public String getTitle() {
         return title.get();
-    }    
-    public String getPriority()
-    {
+    }
+
+    public String getPriority() {
         return priority.get();
     }
-    public String getStatus()
-    {
+
+    public String getStatus() {
         return status.get();
-    }    
-    public String getAssignee()
-    {
+    }
+
+    public String getAssignee() {
         return assignee.get();
-    }    
-    public String getDateReported()
-    {
+    }
+
+    public String getDateReported() {
         return dateReported.get();
     }
-    public String getDateClosed()
-    {
+
+    public String getDateClosed() {
         return dateClosed.get();
-    }    
-    public String getProduct()
-    {
+    }
+
+    public String getProduct() {
         return product.get();
-    }    
-    public String getType()
-    {
+    }
+
+    public String getType() {
         return type.get();
     }
-    public String getReporter()
-    {
+
+    public String getReporter() {
         return reporter.get();
-    }    
-    public String getTriager()
-    {
+    }
+
+    public String getTriager() {
         return triager.get();
-    }    
-    public String getDescription()
-    {
+    }
+
+    public String getDescription() {
         return description.get();
     }
-    public String getComments()
-    {
+
+    public String getComments() {
         return comments.get();
     }
-    
-    private void setBugId(String bugid)
-    {
+
+    private void setBugId(String bugid) {
         bugId.set(bugid);
     }
-    private void setTitle(String title)
-    {
+
+    private void setTitle(String title) {
         this.title.set(title);
     }
-    private void setPriority(String priority)
-    {
+
+    private void setPriority(String priority) {
         this.priority.set(priority);
     }
-    private void setStatus(String status)
-    {
+
+    private void setStatus(String status) {
         this.status.set(status);
     }
-    public void setAssignee(String assignee)
-    {
+
+    public void setAssignee(String assignee) {
         this.assignee.set(assignee);
     }
-    private void setDateReported(String dateReported)
-    {
+
+    private void setDateReported(String dateReported) {
         this.dateReported.set(dateReported);
     }
-    private void setDateClosed(String dateClosed)
-    {
+
+    private void setDateClosed(String dateClosed) {
         this.dateClosed.set(dateClosed);
     }
-    private void setProduct(String product)
-    {
+
+    private void setProduct(String product) {
         this.product.set(product);
     }
-    private void setType(String type)
-    {
+
+    private void setType(String type) {
         this.type.set(type);
     }
-    private void setReporter(String reporter)
-    {
+
+    private void setReporter(String reporter) {
         this.reporter.set(reporter);
     }
-    public void setTriager(String triager)
-    {
+
+    public void setTriager(String triager) {
         this.triager.set(triager);
     }
-    private void setDescription(String description)
-    {
+
+    private void setDescription(String description) {
         this.description.set(description);
     }
-    private void setComments(String comments)
-    {
+
+    private void setComments(String comments) {
         this.comments.set(comments);
     }
-    
-	//get all bug reports from database and store in arraylist
-    public ArrayList<BugReport> retrieveBugReport()
-    {
+
+    /* get all bug reports from database and store in arraylist */
+    public ArrayList<BugReport> retrieveBugReport() {
         Connection dbCon = null;
         PreparedStatement stm = null;
         ResultSet rs = null;
@@ -185,36 +175,54 @@ public class BugReport
         String query = "SELECT * FROM BugReport";
 
         //try connecting to database
-        try
-        {
+        try {
             dbCon = ConnectionUtil.connectdb();
             stm = dbCon.prepareStatement(query);
             rs = stm.executeQuery();
-            while(rs.next()) // cursor points to the first row
+            while (rs.next()) // cursor points to the first row
             {
-                BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), rs.getString ("priority"), rs.getString ("bugStatus"), 
-                        rs.getString("assignee"), rs.getString("dateReported"), rs.getString("dateClosed"), rs.getString("product"), rs.getString("classification"), 
-                                rs.getString("reporter") , rs.getString("triager") , rs.getString ("descriptions"), rs.getString("comments"));
+                BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), rs.getString("priority"), rs.getString("bugStatus"),
+                        rs.getString("assignee"), rs.getString("dateReported"), rs.getString("dateClosed"), rs.getString("product"), rs.getString("classification"),
+                        rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"), rs.getString("comments"));
                 bugReportArrayList.add(bugReport);
             }
-        }
-        catch(SQLException ex)
-        {
+        } catch (SQLException ex) {
             ex.printStackTrace();
-        }
-        finally
-        {
-            try
-            {
+        } finally {
+            try {
                 rs.close();
                 stm.close();
                 dbCon.close();
-            }
-            catch(SQLException ex)
-            {
+            } catch (SQLException ex) {
                 ex.printStackTrace();
             }
         }
         return bugReportArrayList;
     }
+
+    /* insert submitted bug report to database */
+    public void insertBugReport(String title, String priority, String bugStatus, String assignee, 
+           String dateReported, String reporter, String triager, String descriptions) {
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        String query = "INSERT INTO BugReport(name,capacity) VALUES(?,?)";
+
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            stm = dbCon.prepareStatement(query);
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
 }

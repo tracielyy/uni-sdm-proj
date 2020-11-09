@@ -297,7 +297,7 @@ public class HomeView {
         gp.add(searchBox, 0, 3);
         gp.setAlignment(Pos.TOP_CENTER);
 
-//        gp.setGridLinesVisible(true);
+//        gp.setGridLinesVisible(true); // for debugging
 
         ScrollPane scroll = new ScrollPane();
         scroll.setContent(gp);

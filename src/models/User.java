@@ -17,6 +17,7 @@ public class User
     private Role role;
 
 
+
     //default constructor
     public User()
     {
@@ -61,6 +62,7 @@ public class User
 
     public Role getRole()
     {
+        System.out.println("Get Role: " + role);
         return role;
     }
     public void setCurrentUser(User user){
@@ -71,6 +73,9 @@ public class User
         System.out.println("Getting current user"); // debug
         return currentUser;
     }
+    
+    
+ 
 
     public ArrayList<User> retrieveUser()
     {
