@@ -40,7 +40,6 @@ test:
       junit: target/junit-reports/data/TEST-*.xml
 
 connect:
-  image: "frekele/ant:1.10.3-jdk8"
   stage: test
   tags:
     - sdm
