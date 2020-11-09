@@ -1,4 +1,4 @@
-image: openjdk:8-jdk-alpine
+image: ruby:2.6
 
 services:
   - mysql:8.0.22
@@ -8,8 +8,6 @@ variables:
   MYSQL_DATABASE: sdmdb
   MYSQL_ROOT_PASSWORD: Line@123
 
-before_script:
-  - apt-get install -y --no-install-recommends openjfx && rm -rf /var/lib/apt/lists/*
 
 stages:
   - build
