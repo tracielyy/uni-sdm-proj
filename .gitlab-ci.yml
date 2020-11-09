@@ -15,6 +15,9 @@ stages:
 
 build:
   image: "frekele/ant:1.10.3-jdk8"
+  before_script:
+    - apt-get update
+    - apt-get -y install openjfx
   tags:
     - sdm
   stage: build
