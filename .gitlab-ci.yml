@@ -8,6 +8,8 @@ variables:
   MYSQL_DATABASE: sdmdb
   MYSQL_ROOT_PASSWORD: Line@123
 
+before_script:
+  - apt-get install openjfx
 
 stages:
   - build
