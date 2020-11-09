@@ -10,12 +10,15 @@ import static org.junit.Assert.assertEquals;
 import org.junit.Before;
 import org.junit.Test;
 import controllers.LoginController;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 /**
  *
  * @author tracy
  */
-
 public class LoginTest {
 
     private LoginController testLogin;
@@ -32,17 +35,21 @@ public class LoginTest {
     }
 
     @Test
-    public void testLogin() {
-        assertEquals("Verfied", true, testLogin.checkCredentials("ice@ice.com", "Line@123"));
-        assertEquals("Fail", false, testLogin.checkCredentials("tom@ice.com", "Line@123"));
-        assertEquals("Fail", false, testLogin.checkCredentials("ice@ice.com", "2@123"));
-        assertEquals("Verfied", true, testLogin.checkCredentials("quinn@ice.com", "Line@123"));
-    }
-    
-//    @Test
-//    public void testGetRole(){
-//        assertEquals("Developer", testLogin.getRoleName("ice@ice.com"));
-//        assertEquals("Reporter", testLogin.getRoleName("quinn@ice.com"));
-//    }
-}
+    public void testValidCredential() {
+        assertTrue("Valid Credential", testLogin.checkCredentials("ice@ice.com", "Line@123"));
+        assertTrue("Valid Credential", testLogin.checkCredentials("quinn@ice.com", "Line@123"));
 
+    }
+
+    @Test
+    public void testInvalidCredential() {
+        assertFalse("Invalid Credential", testLogin.checkCredentials("tom@ice.com", "Line@123"));
+        assertFalse("Invalid Credential", testLogin.checkCredentials("ice@ice.com", "2@123"));
+    }
+
+    //    @Test
+    //    public void testGetRole(){
+    //        assertEquals("Developer", testLogin.getRoleName("ice@ice.com"));
+    //        assertEquals("Reporter", testLogin.getRoleName("quinn@ice.com"));
+    //    }
+}

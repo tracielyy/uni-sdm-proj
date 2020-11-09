@@ -201,11 +201,11 @@ public class BugReport {
     }
 
     /* insert submitted bug report to database */
-    public void insertBugReport(String title, String priority, String bugStatus, String assignee, 
+    public void insertBugReport(String title, String bugStatus, String assignee, 
            String dateReported, String reporter, String triager, String descriptions) {
         Connection dbCon = null;
         PreparedStatement stm = null;
-        String query = "INSERT INTO BugReport(name,capacity) VALUES(?,?)";
+        String query = "INSERT INTO BugReport(title, bugStatus, dateReported, reporter, triager, descriptions) VALUES(?,?)";
 
         //try connecting to database
         try {
