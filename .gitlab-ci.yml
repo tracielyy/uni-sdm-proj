@@ -8,17 +8,10 @@ variables:
   MYSQL_DATABASE: sdmdb
   MYSQL_ROOT_PASSWORD: Line@123
 
-connect:
-  tags:
-    - sdm
-  image: mysql
-  script:
-    - echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
 
 stages:
   - build
   - test
-  - deploy
 
 build:
   image: "frekele/ant:1.10.3-jdk8"
@@ -46,3 +39,11 @@ test:
     reports:
       junit: target/junit-reports/data/TEST-*.xml
 
+connect:
+  image: "frekele/ant:1.10.3-jdk8"
+  stage: test
+  tags:
+    - sdm
+  image: mysql
+  script:
+    - echo "SELECT 'OK';" | mysql --user=root --password="$MYSQL_ROOT_PASSWORD" --host=mysql "$MYSQL_DATABASE"
