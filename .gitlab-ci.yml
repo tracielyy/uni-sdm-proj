@@ -1,4 +1,7 @@
+image: openjdk:11-jre-slim
 
+before_script:
+  - apt-get update && apt-get install libgtk-3-0 libglu1-mesa -y && apt-get update
 
 services:
   - mysql:8.0.22
