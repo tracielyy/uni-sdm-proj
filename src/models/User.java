@@ -72,7 +72,7 @@ public class User {
         PreparedStatement stm = null;
         ResultSet rs = null;
         ArrayList<User> uArrayList = new ArrayList<>();
-        String query = "SELECT * FROM User WHERE role = 'Triager' ";
+        String query = "SELECT * FROM Users WHERE role = 'Triager' ";
 
         //try connecting to database
         try {
@@ -104,7 +104,7 @@ public class User {
         PreparedStatement stm = null;
         ResultSet rs = null;
         ArrayList<User> uArrayList = new ArrayList<>();
-        String query = "SELECT * FROM User";
+        String query = "SELECT * FROM Users";
 
         //try connecting to database
         try {

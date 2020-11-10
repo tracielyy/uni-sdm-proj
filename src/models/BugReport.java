@@ -173,7 +173,7 @@ public class BugReport {
         PreparedStatement stm = null;
         ResultSet rs = null;
         ArrayList<BugReport> bugReportArrayList = new ArrayList<>();
-        String query = "SELECT * FROM BugReport";
+        String query = "SELECT * FROM BugReports";
 
         //try connecting to database
         try {
@@ -211,7 +211,7 @@ public class BugReport {
         try {
             dbCon = ConnectionUtil.connectdb();
             /* 6 insert elements */
-            stm= dbCon.prepareStatement("INSERT INTO BugReport(title, bugStatus, dateReported, reporter, triager, assignee, descriptions, product, classification) "
+            stm= dbCon.prepareStatement("INSERT INTO BugReports(title, bugStatus, dateReported, reporter, triager, assignee, descriptions, product, classification) "
                     + "VALUES(?,?,?,?,?,?,?,?,?)"  );
             stm.setString(1,title);
             stm.setString(2,bugStatus);
@@ -222,7 +222,7 @@ public class BugReport {
             stm.setString(7,descriptions);
             stm.setString(8, product);
             stm.setString(9, type.name());
-            stm.executeUpdate();
+            stm.executeUpdate(); // insert value to database
 
         } catch (SQLException ex) {
             ex.printStackTrace();
