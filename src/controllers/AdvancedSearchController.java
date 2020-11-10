@@ -36,7 +36,7 @@ public class AdvancedSearchController {
         int i = 0;
         String bugId="", title="", priority="", state="", assignee=""; 
         String dateReported="", dateClosed="", product="", type=""; 
-        String reporter="", triager="", description="", comments="";
+        String reporter="", triager="", description="";
         while (i < reports.size())
         {
             if (reports.get(i).getType().equals(classification) && reports.get(i).getStatus().equals(status) && reports.get(i).getProduct().equals(products))
@@ -53,13 +53,12 @@ public class AdvancedSearchController {
                 reporter = reports.get(i).getReporter(); 
                 triager = reports.get(i).getTriager(); 
                 description = reports.get(i).getDescription();
-                comments = reports.get(i).getComments();
                 break;
             }
             else
                 i++;
         }
-        return new BugReport(bugId, title, priority, state, assignee, dateReported, dateClosed, product, type, reporter, triager, description, comments);
+        return new BugReport(bugId, title, priority, state, assignee, dateReported, dateClosed, product, type, reporter, triager, description);
     }
     
     //get catagories of bugs from database
