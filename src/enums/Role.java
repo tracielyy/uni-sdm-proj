@@ -9,11 +9,10 @@ package enums;
  *
  * @author yanyi
  */
-    public enum Role
-    {
-        Reporter,
-        Developer,
-        Triager,
-        Reviewer;
+public enum Role {
+    Reporter,
+    Developer,
+    Triager,
+    Reviewer;
 
-    }
+}
