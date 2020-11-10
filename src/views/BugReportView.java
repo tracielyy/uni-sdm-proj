@@ -1,8 +1,11 @@
 package views;
 
-import  main.Main;
+import main.Main;
 import controllers.*;
 
+import enums.Category;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.*;
@@ -17,16 +20,17 @@ import javafx.geometry.Pos;
 
 public class BugReportView {
 
-    
     GridPane gp;
     private Hyperlink link[];
     private Label submitBugLabel, bugCategoryLabel, categoryLabel1, categoryLabel2, categoryLabel3;
     private TextField titleField;
     private TextArea descriptionField;
-    private Label newBug, title, description;
+    private Label newBug, classification, title, description;
     private Button google, firefox, ie, back, submit;
     private Image chrome, ff, IE;
     private ImageView chromeIcon, ffIcon, IEIcon;
+    private RadioButton defect, enhance, task;
+
 
     // page 1
     public GridPane bugReport() {
@@ -69,7 +73,7 @@ public class BugReportView {
         ffIcon = new ImageView(ff);
         ffIcon.setFitHeight(80);
         ffIcon.setPreserveRatio(true);
-        firefox = new Button("Mozilla FireFox");
+        firefox = new Button("Mozilla Firefox");
         firefox.setGraphic(ffIcon);
         categoryLabel2 = new Label("Bugs only found in Firefox");
         categoryLabel2.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
@@ -83,12 +87,10 @@ public class BugReportView {
         categoryLabel3 = new Label("Bugs only found in Internet Explorer");
         categoryLabel3.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
 
-        EventHandler<ActionEvent> categoryHandler = (ActionEvent e) -> {
-            bugReportControl.displayBugReportPage2();
-        };
-        google.addEventFilter(ActionEvent.ACTION, categoryHandler);
-        firefox.addEventFilter(ActionEvent.ACTION, categoryHandler);
-        ie.addEventFilter(ActionEvent.ACTION, categoryHandler);
+        /* Category use enum for input control */
+        google.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.Chrome));
+        firefox.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.Mozilla));
+        ie.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.IE));
 
         gp.add(submitBugLabel, 0, 0);
         gp.add(hb, 4, 0);
@@ -103,7 +105,7 @@ public class BugReportView {
     }
 
     // page 2
-    public GridPane bugReport2() {
+    public GridPane bugReport2(Category product) {
         HomeController homeControl = new HomeController();
         DashboardController dashboardControl = new DashboardController();
         LoginController loginControl = new LoginController();
@@ -112,6 +114,7 @@ public class BugReportView {
         HBox hb = new HBox(4);
         HBox buttonBox = new HBox(2);
 
+        /* Navigation */
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -123,33 +126,75 @@ public class BugReportView {
 
         hb.getChildren().addAll(link);
 
-        newBug = new Label("New Bug");
+        /* Header */
+        newBug = new Label("Submit New Bug");
         newBug.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
 
+        /* Title */
         title = new Label("Title: ");
         title.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
-
         titleField = new TextField();
 
+        /* Classification Type */
+        classification = new Label("Classification Type: ");
+        classification.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
+        HBox typeRadioBtn = new HBox(3);
+        ToggleGroup classGrp = new ToggleGroup();
+        defect = new RadioButton("Defect");
+        enhance = new RadioButton("Enhancement");
+        task = new RadioButton("Task");
+        defect.setToggleGroup(classGrp);
+        enhance.setToggleGroup(classGrp);
+        task.setToggleGroup(classGrp);
+        typeRadioBtn.getChildren().addAll(defect, enhance, task);
+        typeRadioBtn.setSpacing(15);
+        Label type = new Label(); /* Use label to get radiobutton value */
+        classGrp.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+            @Override
+            public void changed(ObservableValue<? extends Toggle> observable, Toggle oldValue,
+                     Toggle newValue) {
+                RadioButton selectedRB = (RadioButton) classGrp.getSelectedToggle();
+                if (selectedRB != null) {
+                    String s = selectedRB.getText();
+                    type.setText(s);
+                }
+            }
+            
+        });
+
+
+        /* Descriptions */
         description = new Label("Description: ");
-        title.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
+        description.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
         descriptionField = new TextArea();
 
+        /* Buttons */
         back = new Button("Back");
         submit = new Button("Submit");
         back.setOnAction(e -> bugReportControl.displayBugReportPage1());
-        
+        submit.setOnAction(e -> {
+            if (type.getText() != null) {
+                bugReportControl.submitBug(titleField, descriptionField, product, type.getText());
+            } else {
+                System.out.println("Radio button not selected");
+            }
+        });
+
+        /* Contain the buttons */
         buttonBox.getChildren().addAll(back, submit);
         buttonBox.setSpacing(400);
         buttonBox.setAlignment(Pos.CENTER);
-        
+
+        /* Add to gridpane */
         gp.add(newBug, 0, 0);
-        gp.add(hb, 4, 0);
         gp.add(title, 0, 1);
-        gp.add(titleField, 1, 1, 2,1);
-        gp.add(description, 0, 2);
-        gp.add(descriptionField, 1, 2, 2, 1);
-        gp.add(buttonBox, 1, 3,2,1);   
+        gp.add(classification, 0, 2);
+        gp.add(typeRadioBtn, 1, 2);
+        gp.add(titleField, 1, 1, 2, 1);
+        gp.add(description, 0, 3);
+        gp.add(descriptionField, 1, 3, 2, 1);
+        gp.add(hb, 4, 0);
+        gp.add(buttonBox, 1, 4, 2, 1);
         return gp;
     }
 

@@ -5,11 +5,12 @@
  */
 package models;
 
-import enums.Role;
+import enums.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import javafx.beans.property.SimpleStringProperty;
 import utils.ConnectionUtil;
@@ -201,22 +202,32 @@ public class BugReport {
     }
 
     /* insert submitted bug report to database */
-    public void insertBugReport(String title, String bugStatus, String assignee, 
-           String dateReported, String reporter, String triager, String descriptions) {
+    public void insertBugReport(String title, String bugStatus, String assignee,
+            String dateReported, String reporter, String triager, String descriptions, String product, Classification type) {
         Connection dbCon = null;
         PreparedStatement stm = null;
-        String query = "INSERT INTO BugReport(title, bugStatus, dateReported, reporter, triager, descriptions) VALUES(?,?)";
 
         //try connecting to database
         try {
             dbCon = ConnectionUtil.connectdb();
-            stm = dbCon.prepareStatement(query);
+            /* 6 insert elements */
+            stm= dbCon.prepareStatement("INSERT INTO BugReport(title, bugStatus, dateReported, reporter, triager, assignee, descriptions, product, classification) "
+                    + "VALUES(?,?,?,?,?,?,?,?,?)"  );
+            stm.setString(1,title);
+            stm.setString(2,bugStatus);
+            stm.setString(3, dateReported);
+            stm.setString(4, reporter);
+            stm.setString(5,triager);
+            stm.setString(6, assignee);
+            stm.setString(7,descriptions);
+            stm.setString(8, product);
+            stm.setString(9, type.name());
+            stm.executeUpdate();
 
         } catch (SQLException ex) {
             ex.printStackTrace();
         } finally {
             try {
-
                 stm.close();
                 dbCon.close();
             } catch (SQLException ex) {

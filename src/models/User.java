@@ -1,6 +1,5 @@
 package models;
 
-
 import enums.Role;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,76 +8,97 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import utils.ConnectionUtil;
 
-public class User
-{
+public class User {
+
     private static User currentUser; // current login user
     private String username; // email
     private String password;
     private Role role;
 
-
-
     //default constructor
-    public User()
-    {
+    public User() {
 
     }
-    public User(String username, Role role){
+
+    public User(String username, Role role) {
         this.username = username;
         this.role = role;
     }
 
-    public User(String username, String password, Role role)
-    {
+    public User(String username, String password, Role role) {
         this.username = username;
         this.password = password;
         this.role = role;
     }
 
-    public void setUsername(String username)
-    {
+    public void setUsername(String username) {
         this.username = username;
     }
 
-    public void setPassword(String password)
-    {
+    public void setPassword(String password) {
         this.password = password;
     }
 
-    public void setRole(Role role)
-    {
+    public void setRole(Role role) {
         this.role = role;
     }
 
-    public String getUsername()
-    {
+    public String getUsername() {
         return username;
     }
 
-    public String getPassword()
-    {
+    public String getPassword() {
         return password;
     }
 
-    public Role getRole()
-    {
+    public Role getRole() {
         System.out.println("Get Role: " + role);
         return role;
     }
-    public void setCurrentUser(User user){
+
+    public void setCurrentUser(User user) {
         System.out.println("Setting current user"); // debug
         currentUser = user;
     }
-    public User getCurrentUser(){
+
+    public User getCurrentUser() {
         System.out.println("Getting current user"); // debug
         return currentUser;
     }
-    
-    
- 
 
-    public ArrayList<User> retrieveUser()
-    {
+    public ArrayList<User> retrieveTriager() {
+        System.out.print("Retrieving Triager");
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        ArrayList<User> uArrayList = new ArrayList<>();
+        String query = "SELECT * FROM User WHERE role = 'Triager' ";
+
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            stm = dbCon.prepareStatement(query);
+            rs = stm.executeQuery();
+            while (rs.next()) // cursor points to the first row
+            {
+                User user = new User(rs.getString("email"), Role.valueOf(rs.getString("role")));
+                uArrayList.add(user);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                rs.close();
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            return uArrayList;
+        }
+    }
+
+    public ArrayList<User> retrieveUser() {
         System.out.println("Retrieve user");
         Connection dbCon = null;
         PreparedStatement stm = null;
@@ -87,31 +107,23 @@ public class User
         String query = "SELECT * FROM User";
 
         //try connecting to database
-        try
-        {
+        try {
             dbCon = ConnectionUtil.connectdb();
             stm = dbCon.prepareStatement(query);
             rs = stm.executeQuery();
-            while(rs.next()) // cursor points to the first row
+            while (rs.next()) // cursor points to the first row
             {
                 User user = new User(rs.getString("email"), rs.getString("password"), Role.valueOf(rs.getString("role")));
                 uArrayList.add(user);
             }
-        }
-        catch(SQLException ex)
-        {
+        } catch (SQLException ex) {
             ex.printStackTrace();
-        }
-        finally
-        {
-            try
-            {
+        } finally {
+            try {
                 rs.close();
                 stm.close();
                 dbCon.close();
-            }
-            catch(SQLException ex)
-            {
+            } catch (SQLException ex) {
                 ex.printStackTrace();
             }
         }

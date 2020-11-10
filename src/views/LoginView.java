@@ -120,6 +120,7 @@ public class LoginView {
     public ScrollPane Login() {
         gp = Main.mainGrid(); // create default grid
 
+        displayIconLogo();
         displayRow1(); // username
         displayRow2(); // password and signin btn
         displayRow3(); // label
