@@ -1,16 +1,15 @@
 package controllers;
 
 import enums.*;
-import java.util.ArrayList;
-import javafx.scene.Scene;
-import main.Main;
-import models.User;
+import models.*;
 import views.*;
-import java.util.Random;
+import main.Main;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
-import models.BugReport;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Random;
+import java.util.ArrayList;
 
 public class BugReportController {
 
@@ -49,6 +48,7 @@ public class BugReportController {
 
     }
 
+    /* Compare and return enum classification */
     public Classification getClassification(String radioBtn) {
         if (radioBtn.equals(Classification.Defect.name())) {
             return Classification.Defect;
@@ -63,17 +63,18 @@ public class BugReportController {
     /* Choose Triager */
     public User chooseTriager() {
         ArrayList<User> triList = user.retrieveTriager();
-        int pick = rand.nextInt(triList.size()); // pick developer within the range
-
-        return triList.get(pick);
-
+        if (!triList.isEmpty()) {
+            int pick = rand.nextInt(triList.size()); // pick developer within the range
+            return triList.get(pick);
+        }
+        return null;
     }
 
     /* Get Current Date */
     public String getDate() {
         SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
         Date date = new Date();
-        System.out.println(formatter.format(date));
+        System.out.println(formatter.format(date)); // debug
         return formatter.format(date);
     }
 

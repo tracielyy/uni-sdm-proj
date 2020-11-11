@@ -85,7 +85,7 @@ public class BugInfoView {
         hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
         
         Label bugTitleLbl = new Label("Bug Title:");
-        TextField bugTitle = new TextField(bugReport.getTitle());
+        TextField bugTitle = new TextField(bugReport.getTitle().getText());
         bugTitle.setEditable(false);
         bugTitle.setDisable(true);
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
@@ -238,18 +238,18 @@ public class BugInfoView {
             {
                 if(ke.getCode().equals(KeyCode.ENTER))
                 {
-                    bugInfoControl.storeNewComment(newComment.getText());
-                    displayComments.appendText(newComment.getText());
-                    displayComments.appendText("\n");
-                    newComment.setText("");
+//                    bugInfoControl.storeNewComment(newComment.getText());
+//                    displayComments.appendText(newComment.getText());
+//                    displayComments.appendText("\n");
+//                    newComment.setText("");
                 }
             }
         });        
         
-        if (!bugReport.getComments().isEmpty())
-            displayComments.setText(bugInfoControl.displayComments(bugReport.getComments()));           
-        else
-            displayComments.setText("");
+//        if (!bugReport.getComments().isEmpty())
+//            displayComments.setText(bugInfoControl.displayComments(bugReport.getComments()));           
+//        else
+//            displayComments.setText("");
         
         gp.add(titleLbl, 0, 0);
         gp.add(editBtn ,0, 1);

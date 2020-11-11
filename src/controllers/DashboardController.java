@@ -10,10 +10,11 @@ import java.util.ArrayList;
 
 public class DashboardController {
 
-    // view objects    
+    /* Controller Objects */
     LoginController loginControl = new LoginController();
     User user = new User();
     BugReport bugReport = new BugReport();
+
     Role userRole = user.getCurrentUser().getRole();
     Scene dashboardScene;
 
@@ -21,7 +22,6 @@ public class DashboardController {
     public void displayDashboard() {
         String username = user.getCurrentUser().getUsername();
         DashboardView dashboardView = new DashboardView();
-
         switch (userRole) {
             case Reporter:
                 dashboardScene = new Scene(dashboardView.reporterDashboard(username));

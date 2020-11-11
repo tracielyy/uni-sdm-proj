@@ -22,25 +22,26 @@ public class BugInfoController {
     }
 	//not sure how the database will store multiple values for a single column
 	//online says is better to have another table for comments and linked to bug report table
-    private void getComments(String comments)
-    {
-        String[] split = comments.split(",");
-        for (int i = 0; i < split.length; i++)
-            allComments.add(split[i]);
-    }
-    public void storeNewComment(String s)
-    {
-        allComments.add(s);
-    }    
-    public String displayComments(String comments)
-    {
-        getComments(comments);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < allComments.size(); i++)
-        {
-            sb.append(allComments.get(i));
-            sb.append("\n");
-        }
-        return sb.toString();
-    }
+    /* not working at the moment */
+//    private void getComments(String comments)
+//    {
+//        String[] split = comments.split(",");
+//        for (int i = 0; i < split.length; i++)
+//            allComments.add(split[i]);
+//    }
+//    public void storeNewComment(String s)
+//    {
+//        allComments.add(s);
+//    }    
+//    public String displayComments(String comments)
+//    {
+//        getComments(comments);
+//        StringBuilder sb = new StringBuilder();
+//        for (int i = 0; i < allComments.size(); i++)
+//        {
+//            sb.append(allComments.get(i));
+//            sb.append("\n");
+//        }
+//        return sb.toString();
+//    }
 }

@@ -42,7 +42,7 @@ public class AdvancedSearchController {
             if (reports.get(i).getType().equals(classification) && reports.get(i).getStatus().equals(status) && reports.get(i).getProduct().equals(products))
             {
                 bugId = reports.get(i).getBugId(); 
-                title = reports.get(i).getTitle();
+                title = reports.get(i).getTitle().getText();
                 priority = reports.get(i).getPriority(); 
                 state = reports.get(i).getStatus(); 
                 assignee = reports.get(i).getAssignee(); 

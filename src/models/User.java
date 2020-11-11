@@ -94,8 +94,8 @@ public class User {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            return uArrayList;
         }
+        return uArrayList;
     }
 
     public ArrayList<User> retrieveUser() {

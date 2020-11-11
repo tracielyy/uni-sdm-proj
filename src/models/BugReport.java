@@ -10,9 +10,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.control.Hyperlink;
 import utils.ConnectionUtil;
 
 public class BugReport {
@@ -30,6 +30,7 @@ public class BugReport {
     private SimpleStringProperty triager;
     private SimpleStringProperty description;
     private SimpleStringProperty comments;
+    private Hyperlink titleLink;
 
     public BugReport() {
 
@@ -40,18 +41,20 @@ public class BugReport {
         this.bugId = new SimpleStringProperty(bugId);
         this.status = new SimpleStringProperty(status);
         this.priority = new SimpleStringProperty(priority);
-        this.title = new SimpleStringProperty(title);
+//        this.title = new SimpleStringProperty(title);
+        this.titleLink = new Hyperlink(title);
         this.assignee = new SimpleStringProperty(assignee);
         this.dateReported = new SimpleStringProperty(dateReported);
     }
 
     //constructor for bug info display
     public BugReport(String bugId, String title, String priority, String status, String assignee, String dateReported,
-            String dateClosed, String product, String type, String reporter, String triager, String description, String comments) {
+            String dateClosed, String product, String type, String reporter, String triager, String description) {
         this.bugId = new SimpleStringProperty(bugId);
         this.status = new SimpleStringProperty(status);
         this.priority = new SimpleStringProperty(priority);
-        this.title = new SimpleStringProperty(title);
+//        this.title = new SimpleStringProperty(title);
+        this.titleLink = new Hyperlink(title);
         this.assignee = new SimpleStringProperty(assignee);
         this.dateReported = new SimpleStringProperty(dateReported);
         this.dateClosed = new SimpleStringProperty(dateClosed);
@@ -60,15 +63,34 @@ public class BugReport {
         this.reporter = new SimpleStringProperty(reporter);
         this.triager = new SimpleStringProperty(triager);
         this.description = new SimpleStringProperty(description);
+    }
+
+    /* Bug Info Display Copy Constructor with additional args */
+    public BugReport(BugReport br, String comments) {
+        this.bugId = br.bugId;
+        this.status = br.status;
+        this.priority = br.priority;
+//        this.title = br.title;
+        this.titleLink = br.titleLink;
+        this.assignee = br.assignee;
+        this.dateReported = br.dateReported;
+        this.dateClosed = br.dateClosed;
+        this.product = br.product;
+        this.type = br.type;
+        this.reporter = br.reporter;
+        this.triager = br.triager;
+        this.description = br.description;
         this.comments = new SimpleStringProperty(comments);
+
     }
 
     public String getBugId() {
         return bugId.get();
     }
 
-    public String getTitle() {
-        return title.get();
+    public Hyperlink getTitle() {
+//        return title.get();
+        return titleLink;
     }
 
     public String getPriority() {
@@ -120,7 +142,8 @@ public class BugReport {
     }
 
     private void setTitle(String title) {
-        this.title.set(title);
+//        this.title.set(title);
+        this.titleLink = new Hyperlink(title);
     }
 
     private void setPriority(String priority) {
@@ -184,7 +207,7 @@ public class BugReport {
             {
                 BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), rs.getString("priority"), rs.getString("bugStatus"),
                         rs.getString("assignee"), rs.getString("dateReported"), rs.getString("dateClosed"), rs.getString("product"), rs.getString("classification"),
-                        rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"), rs.getString("comments"));
+                        rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
                 bugReportArrayList.add(bugReport);
             }
         } catch (SQLException ex) {
@@ -211,15 +234,15 @@ public class BugReport {
         try {
             dbCon = ConnectionUtil.connectdb();
             /* 6 insert elements */
-            stm= dbCon.prepareStatement("INSERT INTO BugReports(title, bugStatus, dateReported, reporter, triager, assignee, descriptions, product, classification) "
-                    + "VALUES(?,?,?,?,?,?,?,?,?)"  );
-            stm.setString(1,title);
-            stm.setString(2,bugStatus);
+            stm = dbCon.prepareStatement("INSERT INTO BugReports(title, bugStatus, dateReported, reporter, triager, assignee, descriptions, product, classification) "
+                    + "VALUES(?,?,?,?,?,?,?,?,?)");
+            stm.setString(1, title);
+            stm.setString(2, bugStatus);
             stm.setString(3, dateReported);
             stm.setString(4, reporter);
-            stm.setString(5,triager);
+            stm.setString(5, triager);
             stm.setString(6, assignee);
-            stm.setString(7,descriptions);
+            stm.setString(7, descriptions);
             stm.setString(8, product);
             stm.setString(9, type.name());
             stm.executeUpdate(); // insert value to database
