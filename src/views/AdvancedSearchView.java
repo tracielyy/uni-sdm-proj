@@ -59,8 +59,8 @@ public class AdvancedSearchView {
         String[] bugStatusCategory = {"Opened", "Unassigned", "Solved", "Closed"};
 
         ComboBox classification = new ComboBox(FXCollections.observableArrayList(advSearchControl.getClassificationCategory()));
-        ComboBox products = new ComboBox(FXCollections.observableArrayList(advSearchControl.getStatusCategory()));
-        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(advSearchControl.getProductCategory()));
+        ComboBox products = new ComboBox(FXCollections.observableArrayList(advSearchControl.getProductCategory()));
+        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(advSearchControl.getStatusCategory()));
 
         HBox row3 = new HBox();
         Button search = new Button("Search");
