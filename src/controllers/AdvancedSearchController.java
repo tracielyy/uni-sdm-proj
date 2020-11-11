@@ -66,7 +66,7 @@ public class AdvancedSearchController {
     {
         HashSet<String> classificationSet = new HashSet();
         
-        for (int i=0; i < reports.size(); i++)
+        for (int i=1; i < reports.size(); i++)
         {
             classificationSet.add(reports.get(i).getType());
         }        
