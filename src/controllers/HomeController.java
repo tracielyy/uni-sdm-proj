@@ -21,24 +21,22 @@ import models.*;
 public class HomeController {
     int width = 850;
     int height = 500;
-    User user = new User();
-    Role userRole;
+
     
-    public void displayHome(){
+    public void displayHome(User user){
         HomeView hv = new HomeView();
-        if (userRole == null){
-            userRole =user.getCurrentUser().getRole();
-        }
+        Role userRole = user.getRole();
+        System.out.println("Home role: " + userRole);
         ScrollPane pane = new ScrollPane();
 //        pane = hv.ReporterHome(); // debug    
         switch(userRole){     
             case Reporter:
-                pane = hv.ReporterHome(); // reporter
+                pane = hv.ReporterHome(user); // reporter
                 break;
             case Developer:
             case Reviewer:
             case Triager:
-                pane = hv.Home(); // other user home
+                pane = hv.Home(user); // other user home
                 break;
         }
         

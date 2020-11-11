@@ -1,27 +1,28 @@
-
 package controllers;
 
+import enums.Role;
 import views.*;
 import models.*;
 import java.util.ArrayList;
 import javafx.scene.Scene;
 import main.Main;
 
-
 public class BugInfoController {
+
     int width = 850;
     int height = 500;
     Scene BugInfoScene;
-    BugInfoView bugInfoView = new BugInfoView();
-    private ArrayList<String> allComments = new ArrayList<>();;
+
+    private ArrayList<String> allComments = new ArrayList<>();
     
-    public void displayBugInfo(BugReport bugReport){
-        BugInfoScene = new Scene(bugInfoView.BugInfo(bugReport),width, height);
+    public void displayBugInfo(BugReport bugReport, User user) {
+        BugInfoView bugInfoView = new BugInfoView();
+        BugInfoScene = new Scene(bugInfoView.BugInfo(bugReport, user), width, height);
         BugInfoScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(BugInfoScene);
     }
-	//not sure how the database will store multiple values for a single column
-	//online says is better to have another table for comments and linked to bug report table
+    //not sure how the database will store multiple values for a single column
+    //online says is better to have another table for comments and linked to bug report table
     /* not working at the moment */
 //    private void getComments(String comments)
 //    {

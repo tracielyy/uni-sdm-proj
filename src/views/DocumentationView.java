@@ -11,6 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
+import models.User;
 
 public class DocumentationView {
     
@@ -18,7 +19,7 @@ public class DocumentationView {
     private Label document, report;
     GridPane gp;
 
-    public GridPane document() {
+    public GridPane document(User user) {
         HomeController homeControl = new HomeController();
         DashboardController dashControl = new DashboardController();
         LoginController loginControl = new LoginController();
@@ -36,8 +37,8 @@ public class DocumentationView {
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> homeControl.displayHome());
-        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashControl.displayDashboard(user));
         link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
@@ -50,16 +51,16 @@ public class DocumentationView {
         documentLink[2] = new Hyperlink("3. Admin Guide");
         documentLink[2].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 20));
 
-        documentLink[0].setOnAction(e -> documentControl.displayDocumentGuide());
-        documentLink[1].setOnAction(e -> documentControl.displayUserGuide());
-        documentLink[2].setOnAction(e -> documentControl.displayAdminGuide());
+        documentLink[0].setOnAction(e -> documentControl.displayDocumentGuide(user));
+        documentLink[1].setOnAction(e -> documentControl.displayUserGuide(user));
+        documentLink[2].setOnAction(e -> documentControl.displayAdminGuide(user));
         
         report = new Label("This documentation undoubtly has bugs. If you find a bug, please file them ");
         report.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
         reportLink = new Hyperlink[1];
         reportLink[0] = new Hyperlink("here");
         reportLink[0].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
-        reportLink[0].setOnAction(e -> bugReportControl.displayBugReportPage1());
+        reportLink[0].setOnAction(e -> bugReportControl.displayBugReportPage1(user));
 
         gp.add(document, 0, 0);
         gp.add(hb, 4, 0);
@@ -71,7 +72,7 @@ public class DocumentationView {
         return gp;
     }
     
-    public GridPane documentation()
+    public GridPane documentation(User user)
     {
         HomeController homeControl = new HomeController();
         DashboardController dashControl = new DashboardController();
@@ -90,8 +91,8 @@ public class DocumentationView {
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> homeControl.displayHome());
-        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashControl.displayDashboard(user));
         link[2].setOnAction(e -> loginControl.LogOut());
         hb.getChildren().addAll(link);
         
@@ -100,7 +101,7 @@ public class DocumentationView {
         return gp;
     }
     
-    public GridPane userGuide()
+    public GridPane userGuide(User user)
     {
         HomeController homeControl = new HomeController();
         DashboardController dashControl = new DashboardController();
@@ -119,8 +120,8 @@ public class DocumentationView {
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> homeControl.displayHome());
-        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashControl.displayDashboard(user));
         link[2].setOnAction(e -> loginControl.LogOut());
         hb.getChildren().addAll(link);
         
@@ -149,7 +150,7 @@ public class DocumentationView {
         return gp;
     }
     
-    public GridPane adminGuide()
+    public GridPane adminGuide(User user)
     {
         HomeController homeControl = new HomeController();
         DashboardController dashControl = new DashboardController();
@@ -168,8 +169,8 @@ public class DocumentationView {
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> homeControl.displayHome());
-        link[1].setOnAction(e -> dashControl.displayDashboard());
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashControl.displayDashboard(user));
         link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);

@@ -20,6 +20,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
+import models.User;
 
 // Home Page UI
 public class HomeView {
@@ -37,7 +38,7 @@ public class HomeView {
     
 
     //return Home Layout
-    public ScrollPane ReporterHome() {
+    public ScrollPane ReporterHome(User user) {
         // controller objects
         LoginController loginControl = new LoginController();
         DashboardController dashboardControl = new DashboardController();
@@ -60,7 +61,7 @@ public class HomeView {
         link[1] = new Hyperlink("Logout");
 
         link[0].setOnAction(e -> {
-            dashboardControl.displayDashboard();
+            dashboardControl.displayDashboard(user);
         });
         link[1].setOnAction(e -> {
             loginControl.LogOut();
@@ -81,7 +82,7 @@ public class HomeView {
         document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
         EventHandler<ActionEvent> documentationEventHandler = (ActionEvent e) -> {
-            documentControl.displayDocumentation();
+            documentControl.displayDocumentation(user);
         };
         documentationBtn.addEventFilter(ActionEvent.ACTION, documentationEventHandler);
 
@@ -111,7 +112,7 @@ public class HomeView {
 
         // call Bug Reporting Page 1
         EventHandler<ActionEvent> submitNewBugEventHandler = (ActionEvent e) -> {
-            bugReportControl.displayBugReportPage1();
+            bugReportControl.displayBugReportPage1(user);
         };
 
         submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);
@@ -174,7 +175,7 @@ public class HomeView {
 
 
     //return Home Layout
-    public ScrollPane Home() {
+    public ScrollPane Home(User user) {
         // controller objects
         LoginController loginControl = new LoginController();
         DashboardController dashboardControl = new DashboardController();
@@ -197,7 +198,7 @@ public class HomeView {
         link[1] = new Hyperlink("Logout");
 
         link[0].setOnAction(e -> {
-            dashboardControl.displayDashboard();
+            dashboardControl.displayDashboard(user);
         });
         link[1].setOnAction(e -> {
             loginControl.LogOut();
@@ -218,7 +219,7 @@ public class HomeView {
         document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
         EventHandler<ActionEvent> documentationEventHandler = (ActionEvent e) -> {
-            documentControl.displayDocumentation();
+            documentControl.displayDocumentation(user);
         };
         documentationBtn.addEventFilter(ActionEvent.ACTION, documentationEventHandler);
 
@@ -248,7 +249,7 @@ public class HomeView {
 
         // call Bug Reporting Page 1
         EventHandler<ActionEvent> submitNewBugEventHandler = (ActionEvent e) -> {
-            bugReportControl.displayBugReportPage1();
+            bugReportControl.displayBugReportPage1(user);
         };
 
         submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);

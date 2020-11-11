@@ -17,6 +17,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.geometry.Pos;
+import models.User;
 
 public class BugReportView {
 
@@ -33,7 +34,7 @@ public class BugReportView {
 
 
     // page 1
-    public GridPane bugReport() {
+    public GridPane bugReport(User user) {
         // controller object
         HomeController homeControl = new HomeController();
         DashboardController dashboardControl = new DashboardController();
@@ -47,8 +48,8 @@ public class BugReportView {
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> homeControl.displayHome());
-        link[1].setOnAction(e -> dashboardControl.displayDashboard());
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
         link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
@@ -88,9 +89,9 @@ public class BugReportView {
         categoryLabel3.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
 
         /* Category use enum for input control */
-        google.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.Chrome));
-        firefox.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.Mozilla));
-        ie.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.IE));
+        google.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.Chrome, user));
+        firefox.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.Mozilla, user));
+        ie.setOnAction(e -> bugReportControl.displayBugReportPage2(Category.IE, user));
 
         gp.add(submitBugLabel, 0, 0);
         gp.add(hb, 4, 0);
@@ -105,7 +106,7 @@ public class BugReportView {
     }
 
     // page 2
-    public GridPane bugReport2(Category product) {
+    public GridPane bugReport2(Category product, User user) {
         HomeController homeControl = new HomeController();
         DashboardController dashboardControl = new DashboardController();
         LoginController loginControl = new LoginController();
@@ -120,8 +121,8 @@ public class BugReportView {
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> homeControl.displayHome());
-        link[1].setOnAction(e -> dashboardControl.displayDashboard());
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
         link[2].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
@@ -171,10 +172,10 @@ public class BugReportView {
         /* Buttons */
         back = new Button("Back");
         submit = new Button("Submit");
-        back.setOnAction(e -> bugReportControl.displayBugReportPage1());
+        back.setOnAction(e -> bugReportControl.displayBugReportPage1(user));
         submit.setOnAction(e -> {
             if (type.getText() != null) {
-                bugReportControl.submitBug(titleField, descriptionField, product, type.getText());
+                bugReportControl.submitBug(titleField, descriptionField, product, type.getText(), user);
             } else {
                 System.out.println("Radio button not selected");
             }

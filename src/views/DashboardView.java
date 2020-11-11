@@ -1,6 +1,7 @@
 package views;
 
 import controllers.*;
+import enums.Role;
 import models.*;
 import main.Main;
 
@@ -39,7 +40,7 @@ public class DashboardView {
     TableColumn assignedToCol;
     TableColumn dateReportedCol = new TableColumn("Date Reported");
 
-    public void displayDefault(String username) {
+    public void displayDefault(User user) {
         gp = Main.mainGrid();  // default main gridpane
         linkBox.setSpacing(20); // set link container gap
 
@@ -47,7 +48,7 @@ public class DashboardView {
         dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Logout");
-        link[0].setOnAction(e -> homeControl.displayHome());
+        link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> loginControl.LogOut());
         linkBox.getChildren().addAll(link);
         topBox.getChildren().addAll(dashboardLabel, linkBox);
@@ -73,7 +74,7 @@ public class DashboardView {
                         } else {
                             link.setOnAction(event -> {
                                 BugReport bugReport = getTableView().getItems().get(getIndex());
-                                bugInfoControl.displayBugInfo(bugReport);
+                                bugInfoControl.displayBugInfo(bugReport, user);
                             });
                             setGraphic(link);
                             setText(null);
@@ -85,24 +86,24 @@ public class DashboardView {
         };
         titleCol.setCellValueFactory(new PropertyValueFactory<BugReport, Hyperlink>("title"));
         titleCol.setCellFactory(hlinkFactory);
-        ObservableList<BugReport> data = FXCollections.observableArrayList(dashboardControl.retrieveUserBugReports(username));
+        ObservableList<BugReport> data = FXCollections.observableArrayList(dashboardControl.retrieveUserBugReports(user));
         table.setItems(data);
 
     }
 
     /* Reporter's Dashboard */
-    public GridPane reporterDashboard(String username) {
+    public GridPane reporterDashboard(User user) {
         BugReportController bugReportControl = new BugReportController();
 
         /* Table initialise */
         dashboardLabel = new Label("Bugs reported by you");
         assignedToCol = new TableColumn("Assigned To");
-        displayDefault(username);
+        displayDefault(user);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
         
         /* Report Bug Button */
         Button reportBug = new Button("Report bug");
-        reportBug.setOnAction(e -> bugReportControl.displayBugReportPage1());
+        reportBug.setOnAction(e -> bugReportControl.displayBugReportPage1(user));
         VBox vbox = new VBox();
         vbox.setSpacing(10);
         vbox.getChildren().addAll(reportBug, table);
@@ -114,12 +115,12 @@ public class DashboardView {
     }
 
     /* Developer's Dashboard */
-    public GridPane developerDashboard(String username) {
+    public GridPane developerDashboard(User user) {
 
         /* Table initialise */
         dashboardLabel = new Label("Bugs assigned to you");
         assignedToCol = new TableColumn("Assigned To");
-        displayDefault(username);
+        displayDefault(user);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
 
         /* Add to gridpane */
@@ -129,7 +130,7 @@ public class DashboardView {
     }
 
     /* Triager's Dashboard */
-    public GridPane triagerDashboard(String username) {
+    public GridPane triagerDashboard(User user) {
 
         /* Table initialise */
         dashboardLabel = new Label("Bugs reported");
@@ -141,7 +142,7 @@ public class DashboardView {
             }
         }
         );
-        displayDefault(username);
+        displayDefault(user);
         table.setEditable(true);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
 
@@ -152,12 +153,12 @@ public class DashboardView {
     }
 
     /* Reviewer's Dashboard */
-    public GridPane reviewerDashboard(String username) {
+    public GridPane reviewerDashboard(User user) {
 
         /* Table initialise */
         dashboardLabel = new Label("Bugs reported");
         assignedToCol = new TableColumn("Assigned To");
-        displayDefault(username);
+        displayDefault(user);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
 
         /* Add to gridpane */

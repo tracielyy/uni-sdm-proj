@@ -18,12 +18,13 @@ public class LoginController {
     private int width = 500;
     private int height = 300;
     public  Role roleName = null;
-    private final User user = new User(); // create user object
+    private User currentUser; // create user object
     private ArrayList<User> userList;
 
     /* Validate User Via Entity Class*/
     public boolean checkCredentials(String username, String password) {
         boolean verify = false;
+        User user = new User();
         userList =user.retrieveUser();
         for (int i = 0; i < userList.size();i++)
         {
@@ -33,7 +34,7 @@ public class LoginController {
             {
                 verify = true;
                 roleName = userList.get(i).getRole();
-                user.setCurrentUser(new User(dataUser, roleName));         
+                currentUser = new User (userList.get(i).getUsername(), roleName);  
             }
         }
         /* debug */
@@ -54,18 +55,18 @@ public class LoginController {
     
     /*  Validate and Route User to Home Page */
     public void signIn(TextField uNameField, TextField passwordField, Label note){
-        String user = uNameField.getText().trim();
+        String username = uNameField.getText().trim();
         String pw = passwordField.getText().trim();
         HomeController homeControl = new HomeController();
             /* debug input values */
-            System.out.println(user);
+            System.out.println(username);
             System.out.println(pw);
 
-            if (!user.equals("") && !pw.equals("")) { // check for empty fields
+            if (!username.equals("") && !pw.equals("")) { // check for empty fields
                 note.setVisible(false);
-                if (checkCredentials(user, pw)) {
+                if (checkCredentials(username, pw)) {
                     System.out.println("Successfully logged in"); //debug txt
-                    homeControl.displayHome();
+                    homeControl.displayHome(currentUser);
                 } else { /* Show error msg */
                     System.out.println("Wrong credential. Fail to login"); // debug txt
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);

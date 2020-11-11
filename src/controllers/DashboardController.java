@@ -12,28 +12,27 @@ public class DashboardController {
 
     /* Controller Objects */
     LoginController loginControl = new LoginController();
-    User user = new User();
     BugReport bugReport = new BugReport();
 
-    Role userRole = user.getCurrentUser().getRole();
+
     Scene dashboardScene;
 
     /* Route to correct user's display */
-    public void displayDashboard() {
-        String username = user.getCurrentUser().getUsername();
+    public void displayDashboard(User user) {
+        Role userRole = user.getRole();
         DashboardView dashboardView = new DashboardView();
         switch (userRole) {
             case Reporter:
-                dashboardScene = new Scene(dashboardView.reporterDashboard(username));
+                dashboardScene = new Scene(dashboardView.reporterDashboard(user));
                 break;
             case Developer:
-                dashboardScene = new Scene(dashboardView.developerDashboard(username));
+                dashboardScene = new Scene(dashboardView.developerDashboard(user));
                 break;
             case Triager:
-                dashboardScene = new Scene(dashboardView.triagerDashboard(username));
+                dashboardScene = new Scene(dashboardView.triagerDashboard(user));
                 break;
             case Reviewer:
-                dashboardScene = new Scene(dashboardView.reviewerDashboard(username));
+                dashboardScene = new Scene(dashboardView.reviewerDashboard(user));
                 break;
         }
         // set stylesheet 
@@ -42,10 +41,12 @@ public class DashboardController {
     }
 
     //get all information from database and display according to user name and role
-    public ArrayList<BugReport> retrieveUserBugReports(String username) {
+    public ArrayList<BugReport> retrieveUserBugReports(User user) {
         ArrayList<BugReport> bugReports = bugReport.retrieveBugReport();
         ArrayList<BugReport> userBugReports = new ArrayList<BugReport>();
-
+        Role userRole = user.getRole();
+        String username = user.getUsername();
+        
         if (userRole == Role.Reporter) {
             for (int i = 0; i < bugReports.size(); i++) {
                 if (username.equals(bugReports.get(i).getReporter())) {

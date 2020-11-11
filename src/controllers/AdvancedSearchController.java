@@ -6,12 +6,14 @@
 package controllers;
 
 
+import enums.Role;
 import views.*;
 import main.Main;
 import models.BugReport;
 import javafx.scene.Scene;
 import java.util.ArrayList;
 import java.util.HashSet;
+import models.User;
 
 /**
  *
@@ -25,7 +27,8 @@ public class AdvancedSearchController {
     private ArrayList<BugReport> reports = bugReport.retrieveBugReport();
     
     public void displayAdvancedSearch() {
-        advancedSearchScene = new Scene(advancedSearchView.advSearch(), 1000, 500);
+        User user = new User();
+        advancedSearchScene = new Scene(advancedSearchView.advSearch(user.getCurrentUser()), 1000, 500);
         advancedSearchScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(advancedSearchScene);
     }
@@ -66,7 +69,7 @@ public class AdvancedSearchController {
     {
         HashSet<String> classificationSet = new HashSet();
         
-        for (int i=0; i < reports.size(); i++)
+        for (int i=1; i < reports.size(); i++)
         {
             classificationSet.add(reports.get(i).getType());
         }        

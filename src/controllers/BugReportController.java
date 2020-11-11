@@ -17,34 +17,34 @@ public class BugReportController {
     int width = 980;
     int height = 500;
 
-    User user = new User();
+    User bugUser = new User();
     Random rand = new Random();
     BugReportView bugReportView = new BugReportView();
 
     /* Select Bug Category */
-    public void displayBugReportPage1() {
-        bugReportScene = new Scene(bugReportView.bugReport(), width, height);
+    public void displayBugReportPage1(User user) {
+        bugReportScene = new Scene(bugReportView.bugReport(user), width, height);
         bugReportScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(bugReportScene); // get main stage and set homepage
     }
 
     /* Bug Title and Description */
-    public void displayBugReportPage2(Category product) {
-        bugReportScene = new Scene(bugReportView.bugReport2(product), width, height);
+    public void displayBugReportPage2(Category product, User user) {
+        bugReportScene = new Scene(bugReportView.bugReport2(product, user), width, height);
         bugReportScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(bugReportScene); // get main stage and set homepage
     }
 
     /* Validate Bug Information */
-    public void submitBug(TextField title, TextArea descriptions, Category product, String radioBtn) {
+    public void submitBug(TextField title, TextArea descriptions, Category product, String radioBtn, User user) {
         BugReport bugReport = new BugReport();
         DashboardController dashControl = new DashboardController();
-        String reporter = user.getCurrentUser().getUsername();
+        String reporter = user.getUsername();
         String triager = chooseTriager().getUsername(); // Assignee is also triager
         Classification type = getClassification(radioBtn);
         bugReport.insertBugReport(title.getText(), BugStatus.New.name(), triager, getDate(),
                 reporter, triager, descriptions.getText(), product.name(), type);
-        dashControl.displayDashboard();
+        dashControl.displayDashboard(user);
 
     }
 
@@ -62,7 +62,7 @@ public class BugReportController {
 
     /* Choose Triager */
     public User chooseTriager() {
-        ArrayList<User> triList = user.retrieveTriager();
+        ArrayList<User> triList = bugUser.retrieveTriager();
         if (!triList.isEmpty()) {
             int pick = rand.nextInt(triList.size()); // pick developer within the range
             return triList.get(pick);

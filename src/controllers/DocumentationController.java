@@ -7,6 +7,7 @@ package controllers;
 
 import javafx.scene.Scene;
 import main.Main;
+import models.User;
 import views.*;
 
 /**
@@ -18,30 +19,30 @@ public class DocumentationController {
     Scene documentScene;
     
     // display documentation main page
-    public void displayDocumentation(){
-        documentScene = new Scene(documentView.document(),1000,500);
+    public void displayDocumentation(User user){
+        documentScene = new Scene(documentView.document(user),1000,500);
         documentScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(documentScene);
     }
     
     // display about documentation
-    public void displayDocumentGuide()
+    public void displayDocumentGuide(User user)
     {
-        documentScene = new Scene(documentView.documentation(),1000,500);
+        documentScene = new Scene(documentView.documentation(user),1000,500);
         documentScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(documentScene);
     }
     // display user guide
-    public void displayUserGuide()
+    public void displayUserGuide(User user)
     {
-        documentScene = new Scene(documentView.userGuide(), 1000, 500);
+        documentScene = new Scene(documentView.userGuide(user), 1000, 500);
         documentScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(documentScene);
     }
     // display admin guide
-    public void displayAdminGuide()
+    public void displayAdminGuide(User user)
     {
-        documentScene = new Scene(documentView.adminGuide(), 1000, 500);
+        documentScene = new Scene(documentView.adminGuide(user), 1000, 500);
         documentScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(documentScene);
     }
