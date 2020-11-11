@@ -228,6 +228,7 @@ public class BugInfoView {
         vb1.getChildren().addAll(hb2, titleBox);
 
         /* Display Sections */
+        displayNavigation(user);
         displayCategory(bugReport);
         displayPeople(bugReport);
         displayDetails(bugReport, user);

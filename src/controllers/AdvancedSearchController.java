@@ -6,7 +6,7 @@
 package controllers;
 
 
-import enums.Role;
+import enums.*;
 import views.*;
 import main.Main;
 import models.BugReport;
@@ -26,9 +26,8 @@ public class AdvancedSearchController {
     private final BugReport bugReport = new BugReport();
     private ArrayList<BugReport> reports = bugReport.retrieveBugReport();
     
-    public void displayAdvancedSearch() {
-        User user = new User();
-        advancedSearchScene = new Scene(advancedSearchView.advSearch(user.getCurrentUser()), 1000, 500);
+    public void displayAdvancedSearch(User user) {
+        advancedSearchScene = new Scene(advancedSearchView.advSearch(user), 1000, 500);
         advancedSearchScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(advancedSearchScene);
     }
@@ -69,27 +68,27 @@ public class AdvancedSearchController {
     {
         HashSet<String> classificationSet = new HashSet();
         
-        for (int i=1; i < reports.size(); i++)
+        for (Classification c: Classification.values())
         {
-            classificationSet.add(reports.get(i).getType());
+            classificationSet.add(c.name());
         }        
         return classificationSet;
     }
     public HashSet getStatusCategory()
     {
         HashSet<String> statusSet = new HashSet();
-        for (int i=0; i < reports.size(); i++)
+        for (BugStatus b: BugStatus.values())
         {
-            statusSet.add(reports.get(i).getStatus());
+            statusSet.add(b.name());
         }        
         return statusSet;
     }
     public HashSet getProductCategory()
     {
         HashSet<String> productSet = new HashSet();
-        for (int i=0; i < reports.size(); i++)
+        for (Category c: Category.values())
         {
-            productSet.add(reports.get(i).getProduct());
+            productSet.add(c.name());
         }        
         return productSet;
     }

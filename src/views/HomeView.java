@@ -97,7 +97,7 @@ public class HomeView {
 
         // call AdvanceSearchView
         EventHandler<ActionEvent> advSearchEventHandler = (ActionEvent e) -> {
-            advancedSearchControl.displayAdvancedSearch();
+            advancedSearchControl.displayAdvancedSearch(user);
         };
         advancedSearchBtn.addEventFilter(ActionEvent.ACTION, advSearchEventHandler);
 
@@ -234,7 +234,7 @@ public class HomeView {
 
         // call AdvanceSearchView
         EventHandler<ActionEvent> advSearchEventHandler = (ActionEvent e) -> {
-            advancedSearchControl.displayAdvancedSearch();
+            advancedSearchControl.displayAdvancedSearch(user);
         };
         advancedSearchBtn.addEventFilter(ActionEvent.ACTION, advSearchEventHandler);
 
