@@ -56,10 +56,6 @@ public class AdvancedSearchView {
         searchLabel3 = new Label("Bug Status");
         searchLabel3.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
 
-        String[] classificationCategory = {"Client Software", "Developer Infrastructure", "Components", "Server Software", "Other"};
-        String[] productsCategory = {"Internet", "Mozilla", "Chrome"};
-        String[] bugStatusCategory = {"Opened", "Unassigned", "Solved", "Closed"};
-
         ComboBox classification = new ComboBox(FXCollections.observableArrayList(advSearchControl.getClassificationCategory()));
         ComboBox products = new ComboBox(FXCollections.observableArrayList(advSearchControl.getProductCategory()));
         ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(advSearchControl.getStatusCategory()));
