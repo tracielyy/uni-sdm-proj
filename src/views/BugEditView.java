@@ -1,0 +1,288 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package views;
+
+import controllers.*;
+import java.util.HashSet;
+import javafx.collections.FXCollections;
+import javafx.geometry.Pos;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
+import javafx.scene.text.FontWeight;
+import main.Main;
+import models.BugReport;
+import models.User;
+
+/**
+ *
+ * @author yanyi
+ */
+public class BugEditView {
+
+    /* Controller Objects */
+    LoginController loginControl = new LoginController();
+    HomeController homeControl = new HomeController();
+    DashboardController dashboardControl = new DashboardController();
+    BugInfoController bugInfoControl = new BugInfoController();
+    BugEditController bugEditControl = new BugEditController();
+
+    /* Cancel and Save Button */
+    HBox cancelSaveBtnBox = new HBox();
+
+    /* Bug Info */
+    VBox bugInfoSection = new VBox();
+
+    /* Navigation */
+    private Hyperlink link[];
+    HBox linkBox = new HBox(4); // contain navi links
+
+    /* Category */
+    VBox categorySection = new VBox();
+    HBox categoryRow1 = new HBox(2);
+
+    /* People */
+    VBox peopleSection = new VBox();
+    HBox hb4 = new HBox(2);
+
+    /* Details */
+    VBox detailSection = new VBox();
+
+    /* Attachment */
+    VBox attachmentSection = new VBox();
+
+    /* Display UI Navigation */
+    public void displayNavigation(User user) {
+        link = new Hyperlink[3];
+        link[0] = new Hyperlink("Home");
+        link[1] = new Hyperlink("Dashboard");
+        link[2] = new Hyperlink("Logout");
+
+        /* ActionEvents */
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
+        link[2].setOnAction(e -> loginControl.LogOut());
+
+        linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.BOTTOM_CENTER);
+    }
+
+    /* Display Bug Info */
+    public void displayBugInfo(BugReport bugReport) {
+
+        //VBox to hold the open date, close date, bug id and bug title in one section
+        HBox hb2 = new HBox(3);  //hold the id hbox and title hbox together       
+        HBox idBox = new HBox(2);//hold the id box and the text field together
+        HBox titleBox = new HBox(2);//hold the title box and the text field together
+        hb2.setSpacing(100);
+        idBox.setSpacing(10);
+        idBox.setAlignment(Pos.CENTER);
+        titleBox.setSpacing(10);
+
+        /* Bug Info */
+        Label idLbl = new Label("Bug ID:");
+        Label id = new Label(bugReport.getBugId());
+        idBox.getChildren().addAll(idLbl, id);
+
+        Label openDateLbl = new Label("Opened " + bugReport.getDateReported() + " day(s) ago");
+        if (bugReport.getDateClosed() != null) {
+            Label closeDateLbl = new Label("Closed " + bugReport.getDateClosed() + " day(s) ago");
+            hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
+        }
+        hb2.getChildren().addAll(openDateLbl, idBox);
+
+        Label bugTitleLbl = new Label("Bug Title:");
+        Label bugTitle = new Label(bugReport.getTitle().getText());
+        titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
+
+        bugInfoSection.setSpacing(10);
+        bugInfoSection.getChildren().addAll(hb2, titleBox);
+    }
+
+    /* Display People Section */
+    public void displayPeople(BugReport bugReport) {
+        /* Fields */
+        HBox assigneeBox = new HBox(2);
+        HBox triagerBox = new HBox(2);
+        HBox reporterBox = new HBox(2);
+
+        hb4.setSpacing(200);
+        assigneeBox.setSpacing(10);
+        assigneeBox.setAlignment(Pos.CENTER);
+        triagerBox.setSpacing(10);
+        triagerBox.setAlignment(Pos.CENTER);
+        reporterBox.setSpacing(10);
+
+        Label people = new Label("People");  // people section
+        people.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+
+        Label assigneeLbl = new Label("Assignee:");
+        assigneeLbl.setTextFill(Color.DIMGREY);
+        Label assignee = new Label(bugReport.getAssignee());
+        assigneeBox.getChildren().addAll(assigneeLbl, assignee);
+
+        Label triagerLbl = new Label("Triage Owner:");
+        triagerLbl.setTextFill(Color.DIMGREY);
+        Label triager = new Label(bugReport.getTriager());
+        triagerBox.getChildren().addAll(triagerLbl, triager);
+
+        Label reporterLbl = new Label("Reporter:");
+        reporterLbl.setTextFill(Color.DIMGREY);
+        Label reporter = new Label(bugReport.getReporter());
+        reporterBox.getChildren().addAll(reporterLbl, reporter);
+
+        hb4.getChildren().addAll(assigneeBox, triagerBox);
+        peopleSection.setSpacing(10);
+        peopleSection.getChildren().addAll(people, hb4, reporterBox);
+
+    }
+
+
+    /* Display Bug Details */
+    public void displayDetails(BugReport bugReport, User user) {
+        /* Fields */
+        HBox bugStatusBox = new HBox(2);
+        HBox descriptionBox = new HBox(2);
+        bugStatusBox.setSpacing(10);
+        descriptionBox.setSpacing(8);
+
+        Label detail = new Label("Details"); // details section
+        detail.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+
+        Label bugStatusLbl = new Label("Bug Status:");
+        bugStatusLbl.setTextFill(Color.DIMGREY);
+
+        Label bugStatus = new Label(bugReport.getStatus());
+        bugStatusBox.getChildren().addAll(bugStatusLbl, bugStatus);
+
+        Label descriptionLbl = new Label("Description:");
+        descriptionLbl.setTextFill(Color.DIMGREY);
+        Label description = new Label(bugReport.getDescription());
+        descriptionBox.getChildren().addAll(descriptionLbl, description);
+        detailSection.setSpacing(10);
+        detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
+    }
+
+    /* Reviewer Editable Bug Information UI */
+    public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
+        GridPane grid = Main.mainGrid();
+        /* Add GridPane to ScrollPane */
+        ScrollPane scrollEditView = new ScrollPane();
+        scrollEditView.setFitToWidth(true);
+        scrollEditView.setFitToHeight(true);
+        scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollEditView.setContent(grid);
+
+        return scrollEditView;
+
+    }
+
+    /* Developer Editable Bug Information UI */
+    public ScrollPane DeveloperBugEditView(BugReport bugReport, User user) {
+        GridPane grid = Main.mainGrid();
+        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugEditControl.developerStatusOpt()));
+
+        /* Add GridPane to ScrollPane */
+        ScrollPane scrollEditView = new ScrollPane();
+        scrollEditView.setFitToWidth(true);
+        scrollEditView.setFitToHeight(true);
+        scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollEditView.setContent(grid);
+
+        return scrollEditView;
+    }
+
+    /* Triager Editable Bug Information UI */
+    public ScrollPane TriagerBugEditView(BugReport bugReport, User user) {
+        GridPane grid = Main.mainGrid();
+        HBox headerBox = new HBox();
+        
+        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugEditControl.triagerStatusOpt()));
+
+        /* Navigation and Header  */
+        displayNavigation(user);
+        Label infoTitle = new Label("Edit Bug Information");
+        infoTitle.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+        headerBox.getChildren().addAll(infoTitle, linkBox);
+        headerBox.setSpacing(300);
+        headerBox.setAlignment(Pos.CENTER);
+
+        /* Bug Info (Show non editable textfield) */
+        displayBugInfo(bugReport);
+
+        /* Category Section (The editables)  */
+        HBox productBox = new HBox(2);
+        HBox typeBox = new HBox(2);
+        HBox priorityBox = new HBox(2);
+        categoryRow1.setSpacing(200);
+        productBox.setSpacing(8);
+        productBox.setAlignment(Pos.CENTER);
+        typeBox.setSpacing(10);
+        typeBox.setAlignment(Pos.CENTER);
+        priorityBox.setSpacing(10);
+
+        Label category = new Label("Category"); //Section label
+        category.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+
+        Label productLbl = new Label("Product:");
+        productLbl.setTextFill(Color.DIMGREY);
+        ComboBox product = new ComboBox(FXCollections.observableArrayList(bugEditControl.categoryOpt()));
+        product.getSelectionModel().select(bugReport.getProduct());
+        productBox.getChildren().addAll(productLbl, product);
+
+        Label typeLbl = new Label("Type:");
+        typeLbl.setTextFill(Color.DIMGREY);
+        ComboBox type = new ComboBox(FXCollections.observableArrayList(bugEditControl.classificationOpt()));
+        type.getSelectionModel().select(bugReport.getType());
+        typeBox.getChildren().addAll(typeLbl, type);
+
+        Label priorityLbl = new Label("Priority:");
+        priorityLbl.setTextFill(Color.DIMGREY);
+        ComboBox priority = new ComboBox(FXCollections.observableArrayList(bugEditControl.priorityOpt()));
+        if (bugReport.getPriority() != null) {
+            priority.getSelectionModel().select(bugReport.getPriority());
+        }
+
+        priorityBox.getChildren().addAll(priorityLbl, priority);
+
+        categoryRow1.getChildren().addAll(productBox, typeBox);
+        categorySection.setSpacing(10);
+        categorySection.getChildren().addAll(category, categoryRow1, priorityBox);
+
+        /* People Section */
+        displayPeople(bugReport);
+        /* Details Section */
+ /* Will not show Comments to reduce complexity */
+ /* Add to grid */
+        grid.setGridLinesVisible(true); // debug
+        grid.setAlignment(Pos.TOP_CENTER);
+        grid.add(headerBox, 0, 0);
+        grid.add(bugInfoSection, 0, 1);
+        grid.add(categorySection, 0, 2);
+        grid.add(peopleSection, 0, 3);
+        grid.add(detailSection, 0, 4);
+
+        /* Add GridPane to ScrollPane */
+        ScrollPane scrollEditView = new ScrollPane();
+        scrollEditView.setFitToWidth(true);
+        scrollEditView.setFitToHeight(true);
+        scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollEditView.setContent(grid);
+
+        return scrollEditView;
+    }
+
+}

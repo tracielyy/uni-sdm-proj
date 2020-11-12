@@ -32,7 +32,7 @@ public class BugInfoView {
 
     GridPane gp;
     private Label titleLbl;
-    private Hyperlink link[];
+
     private ComboBox statusDropDown;
 
     /* Controller Objects */
@@ -40,16 +40,18 @@ public class BugInfoView {
     HomeController homeControl = new HomeController();
     DashboardController dashboardControl = new DashboardController();
     BugInfoController bugInfoControl = new BugInfoController();
+    BugEditController bugEditControl = new BugEditController();
 
     /* Bug Info */
     VBox bugInfoSection = new VBox();
 
     /* Navigation */
+    private Hyperlink link[];
     HBox linkBox = new HBox(4); // contain navi links
 
     /* Category */
     VBox categorySection = new VBox();
-    HBox hb3 = new HBox(2);
+    HBox categoryRow1 = new HBox(2);
 
     /* People */
     VBox peopleSection = new VBox();
@@ -68,7 +70,7 @@ public class BugInfoView {
         HBox typeBox = new HBox(2);
         HBox priorityBox = new HBox(2);
 
-        hb3.setSpacing(200);
+        categoryRow1.setSpacing(200);
         productBox.setSpacing(8);
         productBox.setAlignment(Pos.CENTER);
         typeBox.setSpacing(10);
@@ -92,9 +94,9 @@ public class BugInfoView {
         Label priority = new Label(bugReport.getPriority());
         priorityBox.getChildren().addAll(priorityLbl, priority);
 
-        hb3.getChildren().addAll(productBox, typeBox);
+        categoryRow1.getChildren().addAll(productBox, typeBox);
         categorySection.setSpacing(10);
-        categorySection.getChildren().addAll(category, hb3, priorityBox);
+        categorySection.getChildren().addAll(category, categoryRow1, priorityBox);
     }
 
     /* Display People Section */
@@ -185,6 +187,38 @@ public class BugInfoView {
         attachmentSection.getChildren().addAll(attachment, attachFile);
     }
 
+    /* Display Bug Info */
+    public void displayBugInfo(BugReport bugReport) {
+
+        //VBox to hold the open date, close date, bug id and bug title in one section
+        HBox hb2 = new HBox(3);  //hold the id hbox and title hbox together       
+        HBox idBox = new HBox(2);//hold the id box and the text field together
+        HBox titleBox = new HBox(2);//hold the title box and the text field together
+        hb2.setSpacing(100);
+        idBox.setSpacing(10);
+        idBox.setAlignment(Pos.CENTER);
+        titleBox.setSpacing(10);
+
+        /* Bug Info */
+        Label idLbl = new Label("Bug ID:");
+        Label id = new Label(bugReport.getBugId());
+        idBox.getChildren().addAll(idLbl, id);
+
+        Label openDateLbl = new Label("Opened " + bugReport.getDateReported() + " day(s) ago");
+        if (bugReport.getDateClosed() != null) {
+            Label closeDateLbl = new Label("Closed " + bugReport.getDateClosed() + " day(s) ago");
+            hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
+        }
+        hb2.getChildren().addAll(openDateLbl, idBox);
+
+        Label bugTitleLbl = new Label("Bug Title:");
+        Label bugTitle = new Label(bugReport.getTitle().getText());
+        titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
+
+        bugInfoSection.setSpacing(10);
+        bugInfoSection.getChildren().addAll(hb2, titleBox);
+    }
+
     /* BugInfo Layout */
     public ScrollPane BugInfo(BugReport bugReport, User user) {
         gp = Main.mainGrid();
@@ -197,38 +231,14 @@ public class BugInfoView {
         titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
 
         Button editBtn = new Button("Edit Bug");  // should disable for reporter
-        editBtn.setOnAction(e -> bugInfoControl.displayEditView(bugReport, user));
+        editBtn.setOnAction(e -> bugEditControl.displayEditView(bugReport, user));
 
         Button comment = new Button("Add Comment");
         buttonBox.getChildren().addAll(editBtn, comment);
 
-        //VBox to hold the open date, close date, bug id and bug title in one section
-        HBox hb2 = new HBox(3);  //hold the id hbox and title hbox together       
-        HBox idBox = new HBox(2);//hold the id box and the text field together
-        HBox titleBox = new HBox(2);//hold the title box and the text field together
-
-        hb2.setSpacing(100);
-        idBox.setSpacing(40);
-        idBox.setAlignment(Pos.CENTER);
-        titleBox.setSpacing(10);
-
-        /* Bug Info */
-        Label openDateLbl = new Label("Opened " + bugReport.getDateReported() + " day(s) ago");
-        Label closeDateLbl = new Label("Closed " + bugReport.getDateClosed() + " day(s) ago");
-
-        Label idLbl = new Label("Bug ID:");
-        Label id = new Label(bugReport.getBugId());
-        idBox.getChildren().addAll(idLbl, id);
-        hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
-
-        Label bugTitleLbl = new Label("Bug Title:");
-        Label bugTitle = new Label(bugReport.getTitle().getText());
-        titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
-
-        bugInfoSection.setSpacing(10);
-        bugInfoSection.getChildren().addAll(hb2, titleBox);
 
         /* Display Sections */
+        displayBugInfo(bugReport);
         displayNavigation(user);
         displayCategory(bugReport);
         displayPeople(bugReport);
@@ -293,41 +303,6 @@ public class BugInfoView {
 
         //used when searching for bug reports
         return scrollInfoView;
-    }
-
-    /* Editable Bug Information UI */
-    public ScrollPane BugEditView(BugReport bugReport, User user, HashSet bugStatusOpt) {
-        GridPane grid = Main.mainGrid();
-        HBox headerBox = new HBox();
-
-        /* Navigation and Header  */
-        displayNavigation(user);
-        Label infoTitle = new Label("Edit Bug Information");
-        infoTitle.setFont(Font.font("Comic Sans MS",FontWeight.BOLD, FontPosture.REGULAR, 30));
-        headerBox.getChildren().addAll(infoTitle, linkBox);
-        headerBox.setSpacing(250);
-        headerBox.setAlignment(Pos.CENTER);
-
-        /* Bug Info (Show non editable textfield) */
- /* Category Section (The editables)  */
- /* People Section */
- /* Details Section */
- /* Will not show Comments to reduce complexity */
- /* Add to grid */
-
-        grid.setGridLinesVisible(true); // debug
-        grid.setAlignment(Pos.TOP_CENTER);
-        grid.add(headerBox, 0, 0);
-
-        /* Add GridPane to ScrollPane */
-        ScrollPane scrollEditView = new ScrollPane();
-        scrollEditView.setFitToWidth(true);
-        scrollEditView.setFitToHeight(true);
-        scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
-        scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        scrollEditView.setContent(grid);
-
-        return scrollEditView;
     }
 
 }

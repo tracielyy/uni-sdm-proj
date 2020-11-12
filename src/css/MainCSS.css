@@ -50,3 +50,8 @@
     -fx-background-color:black;
     -fx-border-color: teal ;
 }
+
+.combo-box
+{
+    -fx-background-radius: 5;  /* for rounded box */
+}
