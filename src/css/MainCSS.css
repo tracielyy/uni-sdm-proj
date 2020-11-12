@@ -13,3 +13,40 @@
 {
     -fx-background-radius: 10;  /* for rounded textbox */
 }
+
+/* For all buttons */
+.button
+{
+    -fx-background-color: royalblue;
+    -fx-text-fill: white;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent ;
+}
+.button:hover
+{
+    -fx-cursor:hand;
+    -fx-background-color:cornflowerblue;
+    -fx-text-fill:white;
+    -fx-border-color: cornflowerblue ;
+}
+
+.btnGraphicWhite
+{
+    -fx-background-color:white;
+    -fx-border-color: transparent ;
+}
+.btnGraphicWhite:hover{
+    -fx-background-color:white;
+    -fx-border-color: teal ;
+}
+.btnGraphicBlack
+{
+    -fx-background-color:black;
+    -fx-border-color:transparent ;
+}
+.btnGraphicBlack:hover
+{
+    -fx-background-color:black;
+    -fx-border-color: teal ;
+}
