@@ -4,11 +4,15 @@ import main.Main;
 import models.*;
 import controllers.*;
 import enums.Role;
+import java.util.HashSet;
+import javafx.collections.FXCollections;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -29,6 +33,7 @@ public class BugInfoView {
     GridPane gp;
     private Label titleLbl;
     private Hyperlink link[];
+    private ComboBox statusDropDown;
 
     /* Controller Objects */
     LoginController loginControl = new LoginController();
@@ -36,6 +41,8 @@ public class BugInfoView {
     DashboardController dashboardControl = new DashboardController();
     BugInfoController bugInfoControl = new BugInfoController();
 
+    /* Bug Info */
+    VBox bugInfoSection = new VBox();
 
     /* Navigation */
     HBox linkBox = new HBox(4); // contain navi links
@@ -56,7 +63,6 @@ public class BugInfoView {
 
     /* Display Category Section */
     public void displayCategory(BugReport bugReport) {
-
         /* Fields */
         HBox productBox = new HBox(2);
         HBox typeBox = new HBox(2);
@@ -65,7 +71,7 @@ public class BugInfoView {
         hb3.setSpacing(200);
         productBox.setSpacing(8);
         productBox.setAlignment(Pos.CENTER);
-        typeBox.setSpacing(50);
+        typeBox.setSpacing(10);
         typeBox.setAlignment(Pos.CENTER);
         priorityBox.setSpacing(10);
 
@@ -82,17 +88,17 @@ public class BugInfoView {
         typeBox.getChildren().addAll(typeLbl, type);
 
         Label priorityLbl = new Label("Priority:");
+        priorityLbl.setTextFill(Color.DIMGREY);
         Label priority = new Label(bugReport.getPriority());
         priorityBox.getChildren().addAll(priorityLbl, priority);
 
         hb3.getChildren().addAll(productBox, typeBox);
+        categorySection.setSpacing(10);
         categorySection.getChildren().addAll(category, hb3, priorityBox);
-
     }
 
     /* Display People Section */
     public void displayPeople(BugReport bugReport) {
-
         /* Fields */
         HBox assigneeBox = new HBox(2);
         HBox triagerBox = new HBox(2);
@@ -109,26 +115,28 @@ public class BugInfoView {
         people.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
 
         Label assigneeLbl = new Label("Assignee:");
+        assigneeLbl.setTextFill(Color.DIMGREY);
         Label assignee = new Label(bugReport.getAssignee());
         assigneeBox.getChildren().addAll(assigneeLbl, assignee);
 
         Label triagerLbl = new Label("Triage Owner:");
+        triagerLbl.setTextFill(Color.DIMGREY);
         Label triager = new Label(bugReport.getTriager());
         triagerBox.getChildren().addAll(triagerLbl, triager);
 
         Label reporterLbl = new Label("Reporter:");
+        reporterLbl.setTextFill(Color.DIMGREY);
         Label reporter = new Label(bugReport.getReporter());
         reporterBox.getChildren().addAll(reporterLbl, reporter);
 
         hb4.getChildren().addAll(assigneeBox, triagerBox);
+        peopleSection.setSpacing(10);
         peopleSection.getChildren().addAll(people, hb4, reporterBox);
 
     }
 
     /* Display Bug Details */
     public void displayDetails(BugReport bugReport, User user) {
-
-
         /* Fields */
         HBox bugStatusBox = new HBox(2);
         HBox descriptionBox = new HBox(2);
@@ -139,25 +147,18 @@ public class BugInfoView {
         detail.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
 
         Label bugStatusLbl = new Label("Bug Status:");
-        TextField bugStatus = new TextField(bugReport.getStatus());
-        //only allow reviewer to change bug status
-        if (user.getRole() == Role.Reviewer) {
-            bugStatus.setEditable(true);
-            bugStatus.setDisable(false);
-        } else {
-            bugStatus.setEditable(false);
-            bugStatus.setDisable(true);
-        }
+        bugStatusLbl.setTextFill(Color.DIMGREY);
+
+        Label bugStatus = new Label(bugReport.getStatus());
         bugStatusBox.getChildren().addAll(bugStatusLbl, bugStatus);
 
         Label descriptionLbl = new Label("Description:");
-        TextField description = new TextField(bugReport.getDescription());
-        description.setEditable(false);
-        description.setDisable(true);
+        descriptionLbl.setTextFill(Color.DIMGREY);
+        Label description = new Label(bugReport.getDescription());
         descriptionBox.getChildren().addAll(descriptionLbl, description);
+        detailSection.setSpacing(10);
         detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
     }
-
 
     /* Display UI Navigation */
     public void displayNavigation(User user) {
@@ -172,33 +173,36 @@ public class BugInfoView {
         link[2].setOnAction(e -> loginControl.LogOut());
 
         linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.BOTTOM_CENTER);
     }
 
     /* Display Attachment Section */
-    public void displayAttachment() {
+    public void displayAttachment(User user) {
         Label attachment = new Label("Attachments");
         attachment.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         Button attachFile = new Button("Add New File");
+        attachmentSection.setSpacing(10);
         attachmentSection.getChildren().addAll(attachment, attachFile);
     }
 
+    /* BugInfo Layout */
     public ScrollPane BugInfo(BugReport bugReport, User user) {
         gp = Main.mainGrid();
 
         //HBox for the buttons to be on the same level
-        HBox hb1 = new HBox(2);
-        hb1.setSpacing(100);
+        HBox buttonBox = new HBox(2);
+        buttonBox.setSpacing(100);
 
         titleLbl = new Label("Bug Information");
         titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
 
-        Button editBtn = new Button("Edit Bug");
+        Button editBtn = new Button("Edit Bug");  // should disable for reporter
+        editBtn.setOnAction(e -> bugInfoControl.displayEditView(bugReport, user));
 
         Button comment = new Button("Add Comment");
-        hb1.getChildren().addAll(editBtn, comment);
+        buttonBox.getChildren().addAll(editBtn, comment);
 
         //VBox to hold the open date, close date, bug id and bug title in one section
-        VBox vb1 = new VBox();
         HBox hb2 = new HBox(3);  //hold the id hbox and title hbox together       
         HBox idBox = new HBox(2);//hold the id box and the text field together
         HBox titleBox = new HBox(2);//hold the title box and the text field together
@@ -213,25 +217,23 @@ public class BugInfoView {
         Label closeDateLbl = new Label("Closed " + bugReport.getDateClosed() + " day(s) ago");
 
         Label idLbl = new Label("Bug ID:");
-        TextField id = new TextField(bugReport.getBugId());
-        id.setEditable(false);//the id should be taken from the database
-        id.setDisable(true);
+        Label id = new Label(bugReport.getBugId());
         idBox.getChildren().addAll(idLbl, id);
         hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
 
         Label bugTitleLbl = new Label("Bug Title:");
-        TextField bugTitle = new TextField(bugReport.getTitle().getText());
-        bugTitle.setEditable(false);
-        bugTitle.setDisable(true);
+        Label bugTitle = new Label(bugReport.getTitle().getText());
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
 
-        vb1.getChildren().addAll(hb2, titleBox);
+        bugInfoSection.setSpacing(10);
+        bugInfoSection.getChildren().addAll(hb2, titleBox);
 
         /* Display Sections */
         displayNavigation(user);
         displayCategory(bugReport);
         displayPeople(bugReport);
         displayDetails(bugReport, user);
+        displayAttachment(user);
 
         Label comments = new Label("Comments"); // comment section
         comments.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
@@ -240,17 +242,16 @@ public class BugInfoView {
         newComment.setEditable(false);
         newComment.setDisable(true);
 
+        /* Comments (need more improvement) */
         Button addComment = new Button("Add Comment");
-        addComment.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent event) {
-                newComment.setEditable(true);
-                newComment.setDisable(false);
-            }
+        addComment.setOnAction((ActionEvent event) -> {
+            newComment.setEditable(true);
+            newComment.setDisable(false);
         });
 
-        VBox vb = new VBox();
-        vb.getChildren().addAll(addComment, newComment);
+        VBox commentAddBox = new VBox();
+        commentAddBox.setSpacing(15);
+        commentAddBox.getChildren().addAll(addComment, newComment);
 
         TextArea displayComments = new TextArea();
         displayComments.setEditable(false);
@@ -276,21 +277,57 @@ public class BugInfoView {
         gp.add(titleLbl, 0, 0);
         gp.add(editBtn, 0, 1);
         gp.add(linkBox, 2, 0);
-        gp.add(vb1, 0, 2);
+        gp.add(bugInfoSection, 0, 2);
         gp.add(categorySection, 0, 3);
         gp.add(peopleSection, 0, 4);
         gp.add(detailSection, 0, 5);
         gp.add(attachmentSection, 0, 6);
         gp.add(comments, 0, 7);
-        gp.add(vb, 0, 8);
+        gp.add(commentAddBox, 0, 8);
         gp.add(displayComments, 0, 9);
 
-        ScrollPane sp = new ScrollPane();
-        sp.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
-        sp.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        sp.setContent(gp);
+        ScrollPane scrollInfoView = new ScrollPane();
+        scrollInfoView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        scrollInfoView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollInfoView.setContent(gp);
 
         //used when searching for bug reports
-        return sp;
+        return scrollInfoView;
     }
+
+    /* Editable Bug Information UI */
+    public ScrollPane BugEditView(BugReport bugReport, User user, HashSet bugStatusOpt) {
+        GridPane grid = Main.mainGrid();
+        HBox headerBox = new HBox();
+
+        /* Navigation and Header  */
+        displayNavigation(user);
+        Label infoTitle = new Label("Edit Bug Information");
+        infoTitle.setFont(Font.font("Comic Sans MS",FontWeight.BOLD, FontPosture.REGULAR, 30));
+        headerBox.getChildren().addAll(infoTitle, linkBox);
+        headerBox.setSpacing(250);
+        headerBox.setAlignment(Pos.CENTER);
+
+        /* Bug Info (Show non editable textfield) */
+ /* Category Section (The editables)  */
+ /* People Section */
+ /* Details Section */
+ /* Will not show Comments to reduce complexity */
+ /* Add to grid */
+
+        grid.setGridLinesVisible(true); // debug
+        grid.setAlignment(Pos.TOP_CENTER);
+        grid.add(headerBox, 0, 0);
+
+        /* Add GridPane to ScrollPane */
+        ScrollPane scrollEditView = new ScrollPane();
+        scrollEditView.setFitToWidth(true);
+        scrollEditView.setFitToHeight(true);
+        scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollEditView.setContent(grid);
+
+        return scrollEditView;
+    }
+
 }
