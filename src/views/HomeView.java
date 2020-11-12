@@ -35,8 +35,6 @@ public class HomeView {
     private ImageView documentation, advancedSearch, submitNewBug;
     GridPane gp;
 
-    
-
     //return Home Layout
     public ScrollPane ReporterHome(User user) {
         // controller objects
@@ -69,8 +67,9 @@ public class HomeView {
 
         hb.getChildren().addAll(link);
         hb.setAlignment(Pos.CENTER);
-        hb.setPadding(new Insets(0,20,0,0)); // TopRightBottomLeft
+        hb.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
 
+        String btnId = "btnId";
         //create icons for documentation, advanced search and submit new bug
         documentationIcon = new Image("icons/Documentation.jpg");
         documentation = new ImageView(documentationIcon);
@@ -78,6 +77,7 @@ public class HomeView {
         documentation.setPreserveRatio(true);
         documentationBtn = new Button();
         documentationBtn.setGraphic(documentation);
+        documentationBtn.getStyleClass().add("btnGraphicBlack");
         document = new Label("Documentation");
         document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
@@ -91,7 +91,9 @@ public class HomeView {
         advancedSearch.setFitHeight(80);
         advancedSearch.setPreserveRatio(true);
         advancedSearchBtn = new Button();
+
         advancedSearchBtn.setGraphic(advancedSearch);
+        advancedSearchBtn.getStyleClass().add("btnGraphicWhite");
         advsearch = new Label("Advanced Search");
         advsearch.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
@@ -107,6 +109,7 @@ public class HomeView {
         submitNewBug.setPreserveRatio(true);
         submitNewBugBtn = new Button();
         submitNewBugBtn.setGraphic(submitNewBug);
+        submitNewBugBtn.getStyleClass().add("btnGraphicWhite");
         submitBug = new Label("Submit New Bug");
         submitBug.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
@@ -126,19 +129,17 @@ public class HomeView {
         EventHandler<ActionEvent> searchBarEventHandler = (ActionEvent e) -> {
         };
 
-        
-        
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
 
             }
         };
-        
+
         HBox naviBox = new HBox(2); // logo and navi
-        VBox documentBox = new VBox(2); 
-        VBox advancedSearchBox = new VBox(2); 
+        VBox documentBox = new VBox(2);
+        VBox advancedSearchBox = new VBox(2);
         VBox submitBugBox = new VBox(2);
-        
+
         HBox homeBox = new HBox(3);
         HBox searchBox = new HBox(); // used for alignment
         naviBox.getChildren().addAll(grpLogo, hb);
@@ -150,13 +151,13 @@ public class HomeView {
         advancedSearchBox.setSpacing(10.0);
         submitBugBox.getChildren().addAll(submitNewBugBtn, submitBug);
         submitBugBox.setSpacing(10.0);
-        
+
         homeBox.getChildren().addAll(documentBox, advancedSearchBox, submitBugBox);
         homeBox.setSpacing(50.0);
         homeBox.setAlignment(Pos.CENTER);
         searchBox.getChildren().addAll(searchBar);
         searchBox.setAlignment(Pos.CENTER);
-        
+
         gp.add(naviBox, 0, 0);
         gp.add(homeBox, 0, 1);
         gp.add(searchBox, 0, 3);
@@ -172,7 +173,6 @@ public class HomeView {
 
         return scroll;
     }
-
 
     //return Home Layout
     public ScrollPane Home(User user) {
@@ -214,6 +214,7 @@ public class HomeView {
         documentation.setFitHeight(80);
         documentation.setPreserveRatio(true);
         documentationBtn = new Button();
+        documentationBtn.getStyleClass().add("btnGraphicBlack");
         documentationBtn.setGraphic(documentation);
         document = new Label("Documentation");
         document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
@@ -228,7 +229,9 @@ public class HomeView {
         advancedSearch.setFitHeight(80);
         advancedSearch.setPreserveRatio(true);
         advancedSearchBtn = new Button();
+
         advancedSearchBtn.setGraphic(advancedSearch);
+        advancedSearchBtn.getStyleClass().add("btnGraphicWhite");
         advsearch = new Label("Advanced Search");
         advsearch.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
@@ -244,6 +247,7 @@ public class HomeView {
         submitNewBug.setPreserveRatio(true);
         submitNewBugBtn = new Button();
         submitNewBugBtn.setGraphic(submitNewBug);
+        submitNewBugBtn.getStyleClass().add("btnGraphicWhite");
         submitBug = new Label("Submit New Bug");
         submitBug.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
 
@@ -254,7 +258,6 @@ public class HomeView {
 
         submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);
 
-
         searchBar = new TextField();
         searchBar.setPromptText("Search");
         searchBar.setMinWidth(300);
@@ -264,21 +267,19 @@ public class HomeView {
         EventHandler<ActionEvent> searchBarEventHandler = (ActionEvent e) -> {
         };
 
-        
-        
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
 
             }
         };
-        
+
         HBox naviBox = new HBox(2); // logo and navi
-        VBox documentBox = new VBox(2); 
-        VBox advancedSearchBox = new VBox(2); 
-        
+        VBox documentBox = new VBox(2);
+        VBox advancedSearchBox = new VBox(2);
+
         HBox homeBox = new HBox(2);
         HBox searchBox = new HBox(); // used for alignment
-        
+
         naviBox.getChildren().addAll(grpLogo, hb);
         naviBox.setSpacing(500.0);
         naviBox.setAlignment(Pos.CENTER);
@@ -292,14 +293,13 @@ public class HomeView {
         homeBox.setAlignment(Pos.CENTER);
         searchBox.getChildren().addAll(searchBar);
         searchBox.setAlignment(Pos.CENTER);
-        
+
         gp.add(naviBox, 0, 0);
         gp.add(homeBox, 0, 1);
         gp.add(searchBox, 0, 3);
         gp.setAlignment(Pos.TOP_CENTER);
 
 //        gp.setGridLinesVisible(true); // for debugging
-
         ScrollPane scroll = new ScrollPane();
         scroll.setContent(gp);
         scroll.setFitToWidth(true);
@@ -310,4 +310,3 @@ public class HomeView {
         return scroll;
     }
 }
-
