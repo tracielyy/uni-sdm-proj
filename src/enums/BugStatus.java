@@ -6,5 +6,6 @@ public enum BugStatus {
     New,
     Open,
     Fixed,
+    Verified,
     Closed;
 }
