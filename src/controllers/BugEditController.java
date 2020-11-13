@@ -54,6 +54,16 @@ public class BugEditController {
         BugEditScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(BugEditScene);
     }
+    public boolean developerAssigned(String assignee){
+        User user = new User();
+        /* Get Assignee Role */
+        Role userRole = user.retrieveRole(assignee);
+        if (userRole == Role.Developer){
+            System.out.print(userRole);
+            return true;
+        }
+        return false;
+    }
 
     /* Update Bug Information */
     public void saveBugEdit(BugReport bugReport, User user) {
@@ -61,7 +71,7 @@ public class BugEditController {
         BugInfoController bugInfoControl = new BugInfoController();
         /* Any Confirmation Message ? */
         report.updateBugReport(bugReport.getStatus(), bugReport.getAssignee(), bugReport.getProduct(),
-                bugReport.getType(), bugReport.getPriority(), bugReport.getBugId()); // Call for update
+                bugReport.getType(), bugReport.getPriority(), bugReport.getDeveloper(), bugReport.getBugId()); // Call for update
         bugInfoControl.displayBugInfo(bugReport, user);  // Return to bug info
 
     }
@@ -141,21 +151,23 @@ public class BugEditController {
         return userTypeSet;
     }
 
-    public List<String> getAssigneeList() {
+    public List<String> getAssigneeList(BugReport bugReport) {
         User user = new User();
         ArrayList<User> devList = user.retrieveDeveloper();
-        ArrayList<User> repList = user.retrieveReporter();
         List<String> assigneeList = new ArrayList<>();
 
-        /* Add Developer */
-        devList.forEach(u -> {
-            assigneeList.add("[" + Role.Developer.name() + "] " + u.getUsername());
-        });
+        if (bugReport.getDeveloper() == null) {
+            /* Add Developer List */
+            devList.forEach(u -> {
+                assigneeList.add("[" + Role.Developer.name() + "] " + u.getUsername());
+            });
+        } else {
+            assigneeList.add("[" + Role.Developer.name() + "] " + bugReport.getDeveloper());
+        }
 
         /* Add Reporter */
-        repList.forEach(u -> {
-            assigneeList.add("[" + Role.Reporter.name() + "] " + u.getUsername());
-        });
+        assigneeList.add("[" + Role.Reporter.name() + "] " + bugReport.getReporter());
+
         /* Sorting */
         return assigneeList;
     }

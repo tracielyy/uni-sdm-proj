@@ -39,6 +39,7 @@ public class DashboardView {
     TableColumn statusCol = new TableColumn("Status");
     TableColumn assignedToCol;
     TableColumn dateReportedCol = new TableColumn("Date Reported");
+    TableColumn developerCol = new TableColumn("Developer");
 
     public void displayDefault(User user) {
         table.setPrefWidth(650);
@@ -60,6 +61,7 @@ public class DashboardView {
         statusCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("status"));
         assignedToCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("assignee"));
         dateReportedCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("dateReported"));
+        developerCol.setCellValueFactory(new PropertyValueFactory<BugReport,String>("developer"));
         /* Make the title as hyperlink */
         Callback<TableColumn<BugReport, Hyperlink>, TableCell<BugReport, Hyperlink>> hlinkFactory
                 = new Callback<TableColumn<BugReport, Hyperlink>, TableCell<BugReport, Hyperlink>>() {
@@ -100,7 +102,7 @@ public class DashboardView {
         dashboardLabel = new Label("Bugs reported by you");
         assignedToCol = new TableColumn("Assigned To");
         displayDefault(user);
-        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
+        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol,  statusCol, assignedToCol, dateReportedCol);
         
         /* Report Bug Button */
         Button reportBug = new Button("Report bug");
@@ -122,7 +124,7 @@ public class DashboardView {
         dashboardLabel = new Label("Bugs assigned to you");
         assignedToCol = new TableColumn("Assigned To");
         displayDefault(user);
-        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
+        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol, statusCol, assignedToCol, dateReportedCol);
 
         /* Add to gridpane */
         gp.add(topBox, 0, 0);
@@ -145,7 +147,7 @@ public class DashboardView {
         );
         displayDefault(user);
         table.setEditable(true);
-        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
+        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol, statusCol, assignedToCol, dateReportedCol);
 
         /* Add to gridpane */
         gp.add(topBox, 0, 0);
@@ -160,7 +162,7 @@ public class DashboardView {
         dashboardLabel = new Label("Bugs reported");
         assignedToCol = new TableColumn("Assigned To");
         displayDefault(user);
-        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, statusCol, assignedToCol, dateReportedCol);
+        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol,  statusCol, assignedToCol, dateReportedCol);
 
         /* Add to gridpane */
         gp.add(topBox, 0, 0);

@@ -66,23 +66,22 @@ public class User {
         return currentUser;
     }
     
-      public ArrayList<User> retrieveReporter() {
-        System.out.print("Retrieving Reporter");
+      public Role retrieveRole(String username) {
+        System.out.println("Retrieving Role of " + username);
         Connection dbCon = null;
         PreparedStatement stm = null;
         ResultSet rs = null;
-        ArrayList<User> uArrayList = new ArrayList<>();
-        String query = "SELECT * FROM Users WHERE role = 'Reporter' ";
-
+        Role role = null;
         //try connecting to database
         try {
             dbCon = ConnectionUtil.connectdb();
-            stm = dbCon.prepareStatement(query);
+            stm = dbCon.prepareStatement("SELECT role FROM Users WHERE email = ? ");
+            stm.setString(1,username);
             rs = stm.executeQuery();
             while (rs.next()) // cursor points to the first row
             {
-                User user = new User(rs.getString("email"), Role.valueOf(rs.getString("role")));
-                uArrayList.add(user);
+                role =Role.valueOf(rs.getString(1));
+                System.out.println("Assign Role: "+ role);
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -95,7 +94,7 @@ public class User {
                 ex.printStackTrace();
             }
         }
-        return uArrayList;
+        return role;
     }
     
       public ArrayList<User> retrieveDeveloper() {

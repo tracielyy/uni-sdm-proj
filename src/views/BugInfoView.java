@@ -9,6 +9,7 @@ import javafx.collections.FXCollections;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.event.EventType;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -41,6 +42,8 @@ public class BugInfoView {
     DashboardController dashboardControl = new DashboardController();
     BugInfoController bugInfoControl = new BugInfoController();
     BugEditController bugEditControl = new BugEditController();
+    /* Edit button */
+    HBox editBtnBox = new HBox(2);
 
     /* Bug Info */
     VBox bugInfoSection = new VBox();
@@ -62,6 +65,9 @@ public class BugInfoView {
 
     /* Attachment */
     VBox attachmentSection = new VBox();
+
+    /* Comments */
+    VBox commentSection = new VBox();
 
     /* Display Category Section */
     public void displayCategory(BugReport bugReport) {
@@ -220,49 +226,34 @@ public class BugInfoView {
         bugInfoSection.getChildren().addAll(hb2, titleBox);
     }
 
-    /* BugInfo Layout */
-    public ScrollPane BugInfo(BugReport bugReport, User user) {
-        gp = Main.mainGrid();
-
-        //HBox for the buttons to be on the same level
-        HBox buttonBox = new HBox(2);
-        buttonBox.setSpacing(100);
-
-        titleLbl = new Label("Bug Information");
-        titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
-
+    /* Edit button */
+    public void editButton(BugReport bugReport, User user) {
+        editBtnBox.setSpacing(100);
         Button editBtn = new Button("Edit Bug");  // should disable for reporter
         editBtn.setOnAction(e -> bugEditControl.displayEditView(bugReport, user));
+        editBtnBox.getChildren().add(editBtn);
+    }
 
-        Button comment = new Button("Add Comment");
-        buttonBox.getChildren().addAll(editBtn, comment);
-
-
-        /* Display Sections */
-        displayBugInfo(bugReport);
-        displayNavigation(user);
-        displayCategory(bugReport);
-        displayPeople(bugReport);
-        displayDetails(bugReport, user);
-        displayAttachment(user);
-
-        Label comments = new Label("Comments"); // comment section
+    /* Comments Section */
+    public void displayComments(BugReport bugReport, User user) {
+        Label comments = new Label("Comments"); // comment section header
         comments.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
 
         TextField newComment = new TextField();
         newComment.setEditable(false);
         newComment.setDisable(true);
 
-        /* Comments (need more improvement) */
-        Button addComment = new Button("Add Comment");
-        addComment.setOnAction((ActionEvent event) -> {
-            newComment.setEditable(true);
-            newComment.setDisable(false);
-        });
+        /* Cancel and Comment */
+        HBox commentBtnBox = new HBox();
+        Button cancelBtn = new Button();
+        Button commentBtn = new Button();
 
-        VBox commentAddBox = new VBox();
-        commentAddBox.setSpacing(15);
-        commentAddBox.getChildren().addAll(addComment, newComment);
+        /* Comment TextField (similar to youtube comments) */
+        TextField commentField = new TextField();
+        commentField.setOnAction(e -> {
+            cancelBtn.setVisible(true);
+            commentBtn.setVisible(true);
+        });
 
         TextArea displayComments = new TextArea();
         displayComments.setEditable(false);
@@ -285,18 +276,37 @@ public class BugInfoView {
 //            displayComments.setText(bugInfoControl.displayComments(bugReport.getComments()));           
 //        else
 //            displayComments.setText("");
+        commentSection.getChildren().addAll(commentBtnBox);
+
+    }
+
+
+    /* BugInfo Layout with Edit Function */
+    public ScrollPane BugInfo(BugReport bugReport, User user) {
+        gp = Main.mainGrid();
+
+        titleLbl = new Label("Bug Information");
+        titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+
+        /* Display Sections */
+        displayBugInfo(bugReport);
+        displayNavigation(user);
+        displayCategory(bugReport);
+        displayPeople(bugReport);
+        displayDetails(bugReport, user);
+        displayAttachment(user);
+        editButton(bugReport, user);
+
         gp.setAlignment(Pos.TOP_CENTER);
         gp.add(titleLbl, 0, 0);
-        gp.add(editBtn, 0, 1);
+        gp.add(editBtnBox, 0, 1);
         gp.add(linkBox, 2, 0);
         gp.add(bugInfoSection, 0, 2);
         gp.add(categorySection, 0, 3);
         gp.add(peopleSection, 0, 4);
         gp.add(detailSection, 0, 5);
         gp.add(attachmentSection, 0, 6);
-        gp.add(comments, 0, 7);
-        gp.add(commentAddBox, 0, 8);
-        gp.add(displayComments, 0, 9);
+        gp.add(commentSection, 0, 7);
 
         ScrollPane scrollInfoView = new ScrollPane();
         scrollInfoView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
