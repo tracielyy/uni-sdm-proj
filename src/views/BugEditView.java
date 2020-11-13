@@ -6,6 +6,7 @@
 package views;
 
 import controllers.*;
+import enums.Role;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -208,8 +209,8 @@ public class BugEditView {
         categorySection.getChildren().addAll(category, categoryRow1, priorityBox);
     }
 
-    /* Display People Section */
-    private void editablePeople(BugReport bugReport) {
+    /* Editable People Section */
+    private void editablePeople(BugReport bugReport, User user) {
         /* Fields */
         HBox assigneeBox = new HBox(2);
         HBox triagerBox = new HBox(2);
@@ -228,12 +229,15 @@ public class BugEditView {
         Label assigneeLbl = new Label("Assignee:");
         assigneeLbl.setTextFill(Color.DIMGREY);
 
-        ComboBox assignee = new ComboBox(FXCollections.observableArrayList(bugEditControl.getAssigneeList()));
+        ComboBox assignee = new ComboBox(FXCollections.observableArrayList(bugEditControl.getAssigneeList(bugReport)));
         assignee.getSelectionModel().select(bugReport.getAssignee());
         assignee.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
                 bugReport.setAssignee(newVal.split("] ")[1]);
+                if (bugReport.getDeveloper()== null && (bugEditControl.developerAssigned(bugReport.getAssignee()))){
+                    bugReport.setDeveloper(newVal.split("] ")[1]);
+                }
             }
         });
 
@@ -287,6 +291,47 @@ public class BugEditView {
         detailSection.setSpacing(10);
         detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
     }
+    /* Editable People Section */
+    private void displayPeople(BugReport bugReport, User user) {
+        /* Fields */
+        HBox assigneeBox = new HBox(2);
+        HBox triagerBox = new HBox(2);
+        HBox reporterBox = new HBox(2);
+
+        hb4.setSpacing(200);
+        assigneeBox.setSpacing(10);
+        assigneeBox.setAlignment(Pos.CENTER);
+        triagerBox.setSpacing(10);
+        triagerBox.setAlignment(Pos.CENTER);
+        reporterBox.setSpacing(10);
+
+        Label people = new Label("People");  // people section
+        people.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+
+        Label assigneeLbl = new Label("Assignee:");
+        assigneeLbl.setTextFill(Color.DIMGREY);
+        Label assignee = new Label(bugReport.getAssignee());
+        assigneeBox.getChildren().addAll(assigneeLbl, assignee);
+
+        Label triagerLbl = new Label("Triage Owner:");
+        triagerLbl.setTextFill(Color.DIMGREY);
+        Label triager = new Label(bugReport.getTriager());
+        triagerBox.getChildren().addAll(triagerLbl, triager);
+
+        Label reporterLbl = new Label("Reporter:");
+        reporterLbl.setTextFill(Color.DIMGREY);
+        Label reporter = new Label(bugReport.getReporter());
+        reporterBox.getChildren().addAll(reporterLbl, reporter);
+
+        hb4.getChildren().addAll(assigneeBox, triagerBox);
+        peopleSection.setSpacing(10);
+        peopleSection.getChildren().addAll(people, hb4, reporterBox);
+
+    }
+
+
+   
+    
 
     /* Display Bug Category */
     private void displayCategory(BugReport bugReport) {
@@ -369,6 +414,7 @@ public class BugEditView {
     public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
         /* --------------- Custom --------------- */
         displayCategory(bugReport);
+        displayPeople(bugReport,user);
         /* --------------- Basic View --------------- */
         basicBugEditView(bugReport, user);
 
@@ -380,7 +426,7 @@ public class BugEditView {
     public ScrollPane DeveloperBugEditView(BugReport bugReport, User user) {
         /* --------------- Custom --------------- */
         displayCategory(bugReport);
-        editablePeople(bugReport); // People Section (Editable)
+        editablePeople(bugReport, user); // People Section (Editable)
         /* --------------- Basic View --------------- */
         basicBugEditView(bugReport, user);
         return scrollEditView;
@@ -390,7 +436,7 @@ public class BugEditView {
     public ScrollPane TriagerBugEditView(BugReport bugReport, User user) {
         /* --------------- Custom --------------- */
         editableCategory(bugReport, user);  // Category Section (Editable)
-        editablePeople(bugReport); // People Section (Editable)
+        editablePeople(bugReport, user); // People Section (Editable)
         /* --------------- Basic View --------------- */
         basicBugEditView(bugReport, user);
 
