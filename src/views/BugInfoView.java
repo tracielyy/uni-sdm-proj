@@ -247,6 +247,7 @@ public class BugInfoView {
         HBox commentBtnBox = new HBox();
         Button cancelBtn = new Button();
         Button commentBtn = new Button();
+        commentBtnBox.getChildren().addAll(cancelBtn,commentBtn);
 
         /* Comment TextField (similar to youtube comments) */
         TextField commentField = new TextField();
