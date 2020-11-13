@@ -29,6 +29,7 @@ public class Main extends Application {
     public static GridPane mainGrid() // set default grid properties
     {
         GridPane gp = new GridPane();
+        gp.setId("pane"); // background color in css
         gp.setPadding(new Insets(20)); // padding at the sides
         gp.setVgap(30); // vertical gap between each element
         gp.setHgap(20); // horizontal gap between each element

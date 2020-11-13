@@ -14,9 +14,9 @@ import main.Main;
 
 public class BugInfoController {
 
-    int width = 900;
-    int height = 500;
-    Scene BugInfoScene;
+    private int width = 900;
+    private int height = 500;
+    private Scene BugInfoScene;
  
 
     private ArrayList<String> allComments = new ArrayList<>();

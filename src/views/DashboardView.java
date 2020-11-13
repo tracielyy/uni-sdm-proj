@@ -41,6 +41,7 @@ public class DashboardView {
     TableColumn dateReportedCol = new TableColumn("Date Reported");
 
     public void displayDefault(User user) {
+        table.setPrefWidth(650);
         gp = Main.mainGrid();  // default main gridpane
         linkBox.setSpacing(20); // set link container gap
 

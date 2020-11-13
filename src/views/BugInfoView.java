@@ -208,8 +208,9 @@ public class BugInfoView {
         if (bugReport.getDateClosed() != null) {
             Label closeDateLbl = new Label("Closed " + bugReport.getDateClosed() + " day(s) ago");
             hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
+        } else {
+            hb2.getChildren().addAll(openDateLbl, idBox);
         }
-        hb2.getChildren().addAll(openDateLbl, idBox);
 
         Label bugTitleLbl = new Label("Bug Title:");
         Label bugTitle = new Label(bugReport.getTitle().getText());
@@ -284,6 +285,7 @@ public class BugInfoView {
 //            displayComments.setText(bugInfoControl.displayComments(bugReport.getComments()));           
 //        else
 //            displayComments.setText("");
+        gp.setAlignment(Pos.TOP_CENTER);
         gp.add(titleLbl, 0, 0);
         gp.add(editBtn, 0, 1);
         gp.add(linkBox, 2, 0);

@@ -150,17 +150,12 @@ public class BugReportView {
         typeRadioBtn.getChildren().addAll(defect, enhance, task);
         typeRadioBtn.setSpacing(15);
         Label type = new Label(); /* Use label to get radiobutton value */
-        classGrp.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
-            @Override
-            public void changed(ObservableValue<? extends Toggle> observable, Toggle oldValue,
-                     Toggle newValue) {
-                RadioButton selectedRB = (RadioButton) classGrp.getSelectedToggle();
-                if (selectedRB != null) {
-                    String s = selectedRB.getText();
-                    type.setText(s);
-                }
+        classGrp.selectedToggleProperty().addListener((ObservableValue<? extends Toggle> observable, Toggle oldValue, Toggle newValue) -> {
+            RadioButton selectedRB = (RadioButton) classGrp.getSelectedToggle();
+            if (selectedRB != null) {
+                String s = selectedRB.getText();
+                type.setText(s);
             }
-            
         });
 
 

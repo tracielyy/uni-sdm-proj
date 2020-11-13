@@ -10,12 +10,16 @@ import enums.Category;
 import enums.Classification;
 import enums.Priority;
 import enums.Role;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import javafx.scene.Scene;
 import main.Main;
 import models.BugReport;
 import models.User;
 import views.BugEditView;
+import views.BugInfoView;
 
 /**
  *
@@ -27,6 +31,7 @@ public class BugEditController {
     int height = 500;
 
     Scene BugEditScene;
+
     HashSet bugStatusOpt;
 
     /* Display Edit View */
@@ -45,22 +50,46 @@ public class BugEditController {
                 BugEditScene = new Scene(editView.TriagerBugEditView(bugReport, user), width, height);
                 break;
         }
-        
+
         BugEditScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(BugEditScene);
     }
 
+    /* Update Bug Information */
+    public void saveBugEdit(BugReport bugReport, User user) {
+        BugReport report = new BugReport();
+        BugInfoController bugInfoControl = new BugInfoController();
+        /* Any Confirmation Message ? */
+        report.updateBugReport(bugReport.getStatus(), bugReport.getAssignee(), bugReport.getProduct(),
+                bugReport.getType(), bugReport.getPriority(), bugReport.getBugId()); // Call for update
+        bugInfoControl.displayBugInfo(bugReport, user);  // Return to bug info
+
+    }
+
+    /* Logic for status option */
+    public List<String> statusOpt(User user) {
+        switch (user.getRole()) {
+            case Developer:
+                return developerStatusOpt();
+            case Triager:
+                return triagerStatusOpt();
+            case Reviewer:
+                return reviewerStatusOpt();
+        }
+        return null;
+    }
+
     /* Developer Bug Status Edit View */
-    public HashSet developerStatusOpt() {
-        HashSet<String> statusSet = new HashSet();
+    private List<String> developerStatusOpt() {
+        List<String> statusSet = new ArrayList<>();
         statusSet.add(BugStatus.Open.name());
         statusSet.add(BugStatus.Fixed.name());
         return statusSet;
     }
 
     /* Triager Bug Status Edit View */
-    public HashSet triagerStatusOpt() {
-        HashSet<String> statusSet = new HashSet();
+    private List<String> triagerStatusOpt() {
+        List<String> statusSet = new ArrayList<>();
         statusSet.add(BugStatus.Open.name());
         statusSet.add(BugStatus.Fixed.name());
         statusSet.add(BugStatus.Verified.name());
@@ -69,8 +98,8 @@ public class BugEditController {
     }
 
     /* Reviewer Bug Status Edit View */
-    public HashSet reviewerStatusOpt() {
-        HashSet<String> statusSet = new HashSet();
+    private List<String> reviewerStatusOpt() {
+        List<String> statusSet = new ArrayList<>();
         statusSet.add(BugStatus.Open.name());
         statusSet.add(BugStatus.Fixed.name());
         statusSet.add(BugStatus.Verified.name());
@@ -78,8 +107,8 @@ public class BugEditController {
     }
 
     /* Priority ComboBox Option */
-    public HashSet priorityOpt() {
-        HashSet<String> prioritySet = new HashSet();
+    public List<String> priorityOpt() {
+        List<String> prioritySet = new ArrayList<>();
         for (Priority p : Priority.values()) {
             prioritySet.add(p.name());
         }
@@ -87,8 +116,8 @@ public class BugEditController {
     }
 
     /* Classification Type ComboBox Option */
-    public HashSet classificationOpt() {
-        HashSet<String> typeSet = new HashSet();
+    public List<String> classificationOpt() {
+        List<String> typeSet = new ArrayList<>();
         for (Classification c : Classification.values()) {
             typeSet.add(c.name());
         }
@@ -96,12 +125,38 @@ public class BugEditController {
     }
 
     /* Product Category ComboBox Option */
-    public HashSet categoryOpt() {
-        HashSet<String> productSet = new HashSet();
+    public List<String> categoryOpt() {
+        List<String> productSet = new ArrayList<>();
         for (Category c : Category.values()) {
             productSet.add(c.name());
         }
         return productSet;
     }
 
+    public List<String> userType() {
+        List<String> userTypeSet = new ArrayList<>();
+        for (Role r : Role.values()) {
+            userTypeSet.add(r.name());
+        }
+        return userTypeSet;
+    }
+
+    public List<String> getAssigneeList() {
+        User user = new User();
+        ArrayList<User> devList = user.retrieveDeveloper();
+        ArrayList<User> repList = user.retrieveReporter();
+        List<String> assigneeList = new ArrayList<>();
+
+        /* Add Developer */
+        devList.forEach(u -> {
+            assigneeList.add("[" + Role.Developer.name() + "] " + u.getUsername());
+        });
+
+        /* Add Reporter */
+        repList.forEach(u -> {
+            assigneeList.add("[" + Role.Reporter.name() + "] " + u.getUsername());
+        });
+        /* Sorting */
+        return assigneeList;
+    }
 }

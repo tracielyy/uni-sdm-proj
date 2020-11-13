@@ -7,12 +7,19 @@ package views;
 
 import controllers.*;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -20,6 +27,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
+import javafx.util.Callback;
 import main.Main;
 import models.BugReport;
 import models.User;
@@ -30,6 +38,9 @@ import models.User;
  */
 public class BugEditView {
 
+    private GridPane grid = Main.mainGrid();
+    private ScrollPane scrollEditView = new ScrollPane();
+
     /* Controller Objects */
     LoginController loginControl = new LoginController();
     HomeController homeControl = new HomeController();
@@ -37,8 +48,13 @@ public class BugEditView {
     BugInfoController bugInfoControl = new BugInfoController();
     BugEditController bugEditControl = new BugEditController();
 
+    /* Header */
+    HBox headerBox = new HBox();
+
     /* Cancel and Save Button */
     HBox cancelSaveBtnBox = new HBox();
+    Button cancelBtn;
+    Button saveBtn;
 
     /* Bug Info */
     VBox bugInfoSection = new VBox();
@@ -61,8 +77,27 @@ public class BugEditView {
     /* Attachment */
     VBox attachmentSection = new VBox();
 
+    /* Display Cancel and Save Button */
+    private void displayActionButton(BugReport bugReport, User user) {
+        cancelBtn = new Button("Cancel");
+        saveBtn = new Button("Save");
+        cancelBtn.setMinWidth(60);
+        saveBtn.setMinWidth(60);
+
+        /* Button Action Event */
+        cancelBtn.setOnAction(e -> bugInfoControl.displayBugInfo(bugReport, user));
+        saveBtn.setOnAction(e -> {
+            System.out.println(bugReport.getProduct() + bugReport.getType() + bugReport.getPriority());
+            bugEditControl.saveBugEdit(bugReport, user);
+        });
+        cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn);
+        cancelSaveBtnBox.setSpacing(650);
+        cancelSaveBtnBox.setAlignment(Pos.CENTER);
+    }
+
+
     /* Display UI Navigation */
-    public void displayNavigation(User user) {
+    private void displayNavigation(User user) {
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -75,10 +110,17 @@ public class BugEditView {
 
         linkBox.getChildren().addAll(link);
         linkBox.setAlignment(Pos.BOTTOM_CENTER);
+
+        /* Header Title */
+        Label infoTitle = new Label("Edit Bug Information");
+        infoTitle.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+        headerBox.getChildren().addAll(infoTitle, linkBox);
+        headerBox.setSpacing(300);
+        headerBox.setAlignment(Pos.CENTER);
     }
 
     /* Display Bug Info */
-    public void displayBugInfo(BugReport bugReport) {
+    private void displayBugInfo(BugReport bugReport) {
 
         //VBox to hold the open date, close date, bug id and bug title in one section
         HBox hb2 = new HBox(3);  //hold the id hbox and title hbox together       
@@ -109,8 +151,65 @@ public class BugEditView {
         bugInfoSection.getChildren().addAll(hb2, titleBox);
     }
 
+    private void editableCategory(BugReport bugReport, User user) {
+        /* Category Section (The editables)  */
+        HBox productBox = new HBox(2);
+        HBox typeBox = new HBox(2);
+        HBox priorityBox = new HBox(2);
+        categoryRow1.setSpacing(200);
+        productBox.setSpacing(8);
+        productBox.setAlignment(Pos.CENTER);
+        typeBox.setSpacing(10);
+        typeBox.setAlignment(Pos.CENTER);
+        priorityBox.setSpacing(10);
+
+        Label category = new Label("Category"); //Section label
+        category.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+
+        Label productLbl = new Label("Product:");
+        productLbl.setTextFill(Color.DIMGREY);
+        ComboBox product = new ComboBox(FXCollections.observableArrayList(bugEditControl.categoryOpt()));
+        product.getSelectionModel().select(bugReport.getProduct());
+        product.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+                bugReport.setProduct(newVal);
+            }
+        });
+        productBox.getChildren().addAll(productLbl, product);
+
+        Label typeLbl = new Label("Type:");
+        typeLbl.setTextFill(Color.DIMGREY);
+        ComboBox type = new ComboBox(FXCollections.observableArrayList(bugEditControl.classificationOpt()));
+        type.getSelectionModel().select(bugReport.getType());
+        type.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+                bugReport.setType(newVal);
+            }
+        });
+        typeBox.getChildren().addAll(typeLbl, type);
+
+        Label priorityLbl = new Label("Priority:");
+        priorityLbl.setTextFill(Color.DIMGREY);
+        ComboBox priority = new ComboBox(FXCollections.observableArrayList(bugEditControl.priorityOpt()));
+        priority.getSelectionModel().select(bugReport.getPriority());
+
+        priority.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+                bugReport.setPriority(newVal);
+            }
+        });
+        priorityBox.getChildren().addAll(priorityLbl, priority);
+
+        categoryRow1.getChildren().addAll(productBox, typeBox);
+        categorySection.setSpacing(10);
+        categorySection.getChildren().addAll(category, categoryRow1, priorityBox);
+    }
+
     /* Display People Section */
-    public void displayPeople(BugReport bugReport) {
+    private void editablePeople(BugReport bugReport) {
         /* Fields */
         HBox assigneeBox = new HBox(2);
         HBox triagerBox = new HBox(2);
@@ -128,7 +227,16 @@ public class BugEditView {
 
         Label assigneeLbl = new Label("Assignee:");
         assigneeLbl.setTextFill(Color.DIMGREY);
-        Label assignee = new Label(bugReport.getAssignee());
+
+        ComboBox assignee = new ComboBox(FXCollections.observableArrayList(bugEditControl.getAssigneeList()));
+        assignee.getSelectionModel().select(bugReport.getAssignee());
+        assignee.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+                bugReport.setAssignee(newVal.split("] ")[1]);
+            }
+        });
+
         assigneeBox.getChildren().addAll(assigneeLbl, assignee);
 
         Label triagerLbl = new Label("Triage Owner:");
@@ -149,7 +257,7 @@ public class BugEditView {
 
 
     /* Display Bug Details */
-    public void displayDetails(BugReport bugReport, User user) {
+    private void editableDetails(BugReport bugReport, User user) {
         /* Fields */
         HBox bugStatusBox = new HBox(2);
         HBox descriptionBox = new HBox(2);
@@ -162,7 +270,14 @@ public class BugEditView {
         Label bugStatusLbl = new Label("Bug Status:");
         bugStatusLbl.setTextFill(Color.DIMGREY);
 
-        Label bugStatus = new Label(bugReport.getStatus());
+        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugEditControl.statusOpt(user)));
+        bugStatus.getSelectionModel().select(bugReport.getStatus());
+        bugStatus.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+                bugReport.setStatus(newVal);
+            }
+        });
         bugStatusBox.getChildren().addAll(bugStatusLbl, bugStatus);
 
         Label descriptionLbl = new Label("Description:");
@@ -173,55 +288,8 @@ public class BugEditView {
         detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
     }
 
-    /* Reviewer Editable Bug Information UI */
-    public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
-        GridPane grid = Main.mainGrid();
-        /* Add GridPane to ScrollPane */
-        ScrollPane scrollEditView = new ScrollPane();
-        scrollEditView.setFitToWidth(true);
-        scrollEditView.setFitToHeight(true);
-        scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
-        scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        scrollEditView.setContent(grid);
-
-        return scrollEditView;
-
-    }
-
-    /* Developer Editable Bug Information UI */
-    public ScrollPane DeveloperBugEditView(BugReport bugReport, User user) {
-        GridPane grid = Main.mainGrid();
-        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugEditControl.developerStatusOpt()));
-
-        /* Add GridPane to ScrollPane */
-        ScrollPane scrollEditView = new ScrollPane();
-        scrollEditView.setFitToWidth(true);
-        scrollEditView.setFitToHeight(true);
-        scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
-        scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        scrollEditView.setContent(grid);
-
-        return scrollEditView;
-    }
-
-    /* Triager Editable Bug Information UI */
-    public ScrollPane TriagerBugEditView(BugReport bugReport, User user) {
-        GridPane grid = Main.mainGrid();
-        HBox headerBox = new HBox();
-        
-        ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugEditControl.triagerStatusOpt()));
-
-        /* Navigation and Header  */
-        displayNavigation(user);
-        Label infoTitle = new Label("Edit Bug Information");
-        infoTitle.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
-        headerBox.getChildren().addAll(infoTitle, linkBox);
-        headerBox.setSpacing(300);
-        headerBox.setAlignment(Pos.CENTER);
-
-        /* Bug Info (Show non editable textfield) */
-        displayBugInfo(bugReport);
-
+    /* Display Bug Category */
+    private void displayCategory(BugReport bugReport) {
         /* Category Section (The editables)  */
         HBox productBox = new HBox(2);
         HBox typeBox = new HBox(2);
@@ -238,49 +306,93 @@ public class BugEditView {
 
         Label productLbl = new Label("Product:");
         productLbl.setTextFill(Color.DIMGREY);
-        ComboBox product = new ComboBox(FXCollections.observableArrayList(bugEditControl.categoryOpt()));
-        product.getSelectionModel().select(bugReport.getProduct());
+        TextField product = new TextField(bugReport.getProduct());
+        product.setEditable(false);
+        product.setDisable(true);
         productBox.getChildren().addAll(productLbl, product);
 
         Label typeLbl = new Label("Type:");
         typeLbl.setTextFill(Color.DIMGREY);
-        ComboBox type = new ComboBox(FXCollections.observableArrayList(bugEditControl.classificationOpt()));
-        type.getSelectionModel().select(bugReport.getType());
+        TextField type = new TextField(bugReport.getType());
+        type.setEditable(false);
+        type.setDisable(true);
         typeBox.getChildren().addAll(typeLbl, type);
 
         Label priorityLbl = new Label("Priority:");
         priorityLbl.setTextFill(Color.DIMGREY);
-        ComboBox priority = new ComboBox(FXCollections.observableArrayList(bugEditControl.priorityOpt()));
-        if (bugReport.getPriority() != null) {
-            priority.getSelectionModel().select(bugReport.getPriority());
-        }
+        TextField priority = new TextField(bugReport.getPriority());
+        priority.setEditable(false);
+        priority.setDisable(true);
 
         priorityBox.getChildren().addAll(priorityLbl, priority);
 
         categoryRow1.getChildren().addAll(productBox, typeBox);
         categorySection.setSpacing(10);
         categorySection.getChildren().addAll(category, categoryRow1, priorityBox);
+    }
 
-        /* People Section */
-        displayPeople(bugReport);
-        /* Details Section */
- /* Will not show Comments to reduce complexity */
- /* Add to grid */
+
+    /* Default View */
+    private void basicBugEditView(BugReport bugReport, User user) {
+        /* Save and Cancel Button */
+        displayActionButton(bugReport, user);
+
+        /* Navigation and Header  */
+        displayNavigation(user);
+
+        /* Bug Info */
+        displayBugInfo(bugReport);
+
+        /* Bug Details */
+        editableDetails(bugReport, user); // Details Section (Editable) -- bug Status
+
+        /* Add to grid */
         grid.setGridLinesVisible(true); // debug
         grid.setAlignment(Pos.TOP_CENTER);
         grid.add(headerBox, 0, 0);
-        grid.add(bugInfoSection, 0, 1);
-        grid.add(categorySection, 0, 2);
-        grid.add(peopleSection, 0, 3);
-        grid.add(detailSection, 0, 4);
+        grid.add(cancelSaveBtnBox, 0, 1);
+        grid.add(bugInfoSection, 0, 2);
+        grid.add(categorySection, 0, 3);
+        grid.add(peopleSection, 0, 4);
+        grid.add(detailSection, 0, 5);
 
         /* Add GridPane to ScrollPane */
-        ScrollPane scrollEditView = new ScrollPane();
         scrollEditView.setFitToWidth(true);
         scrollEditView.setFitToHeight(true);
         scrollEditView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
         scrollEditView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scrollEditView.setContent(grid);
+
+    }
+
+    /* Reviewer Editable Bug Information UI */
+    public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
+        /* --------------- Custom --------------- */
+        displayCategory(bugReport);
+        /* --------------- Basic View --------------- */
+        basicBugEditView(bugReport, user);
+
+        return scrollEditView;
+
+    }
+
+    /* Developer Editable Bug Information UI */
+    public ScrollPane DeveloperBugEditView(BugReport bugReport, User user) {
+        /* --------------- Custom --------------- */
+        displayCategory(bugReport);
+        editablePeople(bugReport); // People Section (Editable)
+        /* --------------- Basic View --------------- */
+        basicBugEditView(bugReport, user);
+        return scrollEditView;
+    }
+
+    /* Triager Editable Bug Information UI */
+    public ScrollPane TriagerBugEditView(BugReport bugReport, User user) {
+        /* --------------- Custom --------------- */
+        editableCategory(bugReport, user);  // Category Section (Editable)
+        editablePeople(bugReport); // People Section (Editable)
+        /* --------------- Basic View --------------- */
+        basicBugEditView(bugReport, user);
 
         return scrollEditView;
     }

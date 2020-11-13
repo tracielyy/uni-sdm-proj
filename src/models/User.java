@@ -65,6 +65,72 @@ public class User {
         System.out.println("Getting current user"); // debug
         return currentUser;
     }
+    
+      public ArrayList<User> retrieveReporter() {
+        System.out.print("Retrieving Reporter");
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        ArrayList<User> uArrayList = new ArrayList<>();
+        String query = "SELECT * FROM Users WHERE role = 'Reporter' ";
+
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            stm = dbCon.prepareStatement(query);
+            rs = stm.executeQuery();
+            while (rs.next()) // cursor points to the first row
+            {
+                User user = new User(rs.getString("email"), Role.valueOf(rs.getString("role")));
+                uArrayList.add(user);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                rs.close();
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+        return uArrayList;
+    }
+    
+      public ArrayList<User> retrieveDeveloper() {
+        System.out.print("Retrieving Developer");
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        ArrayList<User> uArrayList = new ArrayList<>();
+        String query = "SELECT * FROM Users WHERE role = 'Developer' ";
+
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            stm = dbCon.prepareStatement(query);
+            rs = stm.executeQuery();
+            while (rs.next()) // cursor points to the first row
+            {
+                User user = new User(rs.getString("email"), Role.valueOf(rs.getString("role")));
+                uArrayList.add(user);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                rs.close();
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+        return uArrayList;
+    }
+
+
 
     public ArrayList<User> retrieveTriager() {
         System.out.print("Retrieving Triager");

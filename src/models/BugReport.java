@@ -146,11 +146,11 @@ public class BugReport {
         this.titleLink = new Hyperlink(title);
     }
 
-    private void setPriority(String priority) {
+    public void setPriority(String priority) {
         this.priority.set(priority);
     }
 
-    private void setStatus(String status) {
+    public void setStatus(String status) {
         this.status.set(status);
     }
 
@@ -166,11 +166,11 @@ public class BugReport {
         this.dateClosed.set(dateClosed);
     }
 
-    private void setProduct(String product) {
+    public void setProduct(String product) {
         this.product.set(product);
     }
 
-    private void setType(String type) {
+    public void setType(String type) {
         this.type.set(type);
     }
 
@@ -178,7 +178,7 @@ public class BugReport {
         this.reporter.set(reporter);
     }
 
-    public void setTriager(String triager) {
+    private void setTriager(String triager) {
         this.triager.set(triager);
     }
 
@@ -258,5 +258,43 @@ public class BugReport {
             }
         }
     }
+    
+      /* insert submitted bug report to database */
+    public void updateBugReport(String bugStatus, String assignee, String product,
+            String type, String priority, String bugId) {
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            /* 6 insert elements */
+            stm = dbCon.prepareStatement("UPDATE BugReports "
+                    + "SET bugStatus = ?, assignee = ?, product = ?, classification = ?, priority = ? "
+                    + "WHERE bugId = ?");
+            stm.setString(1, bugStatus);
+            stm.setString(2, assignee);
+            stm.setString(3, product);
+            stm.setString(4, type);
+            stm.setString(5, priority);
+            stm.setInt(6, Integer.parseInt(bugId));
+            int rowAffected = stm.executeUpdate(); // insert value to database
+            System.out.println("Rows Affected: "+ rowAffected);
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+    
+    
+    
+    
 
 }
