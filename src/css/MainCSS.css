@@ -1,3 +1,8 @@
+#pane, .root{
+    -fx-background-color:linear-gradient(from 25% 25% to 100% 100%, lightsteelblue, lavender);
+}
+
+
 .hyperlink
 {
     -fx-border-color: transparent;
@@ -50,8 +55,17 @@
     -fx-background-color:black;
     -fx-border-color: teal ;
 }
-
 .combo-box
 {
     -fx-background-radius: 5;  /* for rounded box */
+}
+/* ScrollPane's scrollbar */
+.scroll-pane .scroll-bar:vertical {
+    -fx-unit-increment: 10 ;
+    -fx-block-increment: 50 ;
+}
+
+.scroll-pane .scroll-bar:horizontal {
+    -fx-unit-increment: 5 ;
+    -fx-block-increment: 20 ;
 }
