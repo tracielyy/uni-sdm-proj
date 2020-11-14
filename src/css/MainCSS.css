@@ -19,6 +19,8 @@
     -fx-background-radius: 10;  /* for rounded textbox */
 }
 
+
+
 /* For all buttons */
 .button
 {
@@ -68,4 +70,16 @@
 .scroll-pane .scroll-bar:horizontal {
     -fx-unit-increment: 5 ;
     -fx-block-increment: 20 ;
+}
+/* For BugInfoView comment textfield */
+#commentId{
+    -fx-background-color:  transparent;
+    -fx-border-color: transparent, transparent, black, transparent;
+    -fx-border: 0,0,1,0;
+    -fx-background-radius: 0 ;
+    -fx-prompt-text-fill: dimgrey; 
+}
+#commentId:focused{
+    -fx-border-color: -fx-focus-color;
+    -fx-background-insets: 0 -1 -1 -1, 0 0 0 0, 0 -1 3 -1;
 }

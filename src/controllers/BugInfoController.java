@@ -27,7 +27,17 @@ public class BugInfoController {
     /* Display Non Editable Information */
     public void displayBugInfo(BugReport bugReport, User user) {
         BugInfoView bugInfoView = new BugInfoView();
-        BugInfoScene = new Scene(bugInfoView.BugInfo(bugReport, user), width, height);
+        switch (user.getRole()) {
+            case Reporter:
+                BugInfoScene = new Scene(bugInfoView.ReporterBugInfo(bugReport, user), width, height);
+                break;
+            case Triager:
+            case Reviewer:
+            case Developer:
+                BugInfoScene = new Scene(bugInfoView.BugInfo(bugReport, user), width, height);
+                break;
+        }
+
         BugInfoScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(BugInfoScene);
     }
@@ -39,7 +49,7 @@ public class BugInfoController {
             Date current = new Date(); // get current date
             Date start = formatter.parse(dStart);
             Date end = formatter.parse(formatter.format(current));
-            timeDiff =  end.getTime() - start.getTime();  // in milliseconds
+            timeDiff = end.getTime() - start.getTime();  // in milliseconds
         } catch (ParseException e) {
             e.printStackTrace();
         }

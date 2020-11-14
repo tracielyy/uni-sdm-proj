@@ -6,6 +6,9 @@ import controllers.*;
 import enums.Role;
 import java.text.ParseException;
 import java.util.HashSet;
+import java.util.Set;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 
 import javafx.event.ActionEvent;
@@ -24,12 +27,15 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import static javafx.scene.layout.Region.USE_PREF_SIZE;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 public class BugInfoView {
 
@@ -45,6 +51,8 @@ public class BugInfoView {
     DashboardController dashboardControl = new DashboardController();
     BugInfoController bugInfoControl = new BugInfoController();
     BugEditController bugEditControl = new BugEditController();
+    /* Header */
+    HBox topBox;
     /* Edit button */
     HBox editBtnBox = new HBox(2);
 
@@ -57,11 +65,14 @@ public class BugInfoView {
 
     /* Category */
     VBox categorySection = new VBox();
-    HBox categoryRow1 = new HBox(2);
+    HBox leftCategoryBox = new HBox();
+    HBox rightCategoryBox = new HBox();
 
     /* People */
     VBox peopleSection = new VBox();
     HBox hb4 = new HBox(2);
+    HBox leftPeopleBox = new HBox();
+    HBox rightPeoplBox = new HBox();
 
     /* Details */
     VBox detailSection = new VBox();
@@ -75,37 +86,55 @@ public class BugInfoView {
     /* Display Category Section */
     public void displayCategory(BugReport bugReport) {
         /* Fields */
-        HBox productBox = new HBox(2);
-        HBox typeBox = new HBox(2);
-        HBox priorityBox = new HBox(2);
 
-        categoryRow1.setSpacing(200);
-        productBox.setSpacing(8);
-        productBox.setAlignment(Pos.CENTER);
-        typeBox.setSpacing(10);
-        typeBox.setAlignment(Pos.CENTER);
-        priorityBox.setSpacing(10);
+        VBox leftLabelBox = new VBox();
+        VBox leftInfoBox = new VBox();
 
+        VBox rightLabelBox = new VBox();
+        VBox rightInfoBox = new VBox();
+
+        leftCategoryBox.setSpacing(15);
+        rightCategoryBox.setSpacing(15);
+
+        /* Left Content */
         Label category = new Label("Category"); //Section label
         category.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         Label productLbl = new Label("Product:");
         productLbl.setTextFill(Color.DIMGREY);
         Label product = new Label(bugReport.getProduct());
-        productBox.getChildren().addAll(productLbl, product);
-
-        Label typeLbl = new Label("Type:");
-        typeLbl.setTextFill(Color.DIMGREY);
-        Label type = new Label(bugReport.getType());
-        typeBox.getChildren().addAll(typeLbl, type);
 
         Label priorityLbl = new Label("Priority:");
         priorityLbl.setTextFill(Color.DIMGREY);
         Label priority = new Label(bugReport.getPriority());
-        priorityBox.getChildren().addAll(priorityLbl, priority);
 
-        categoryRow1.getChildren().addAll(productBox, typeBox);
+        leftLabelBox.getChildren().addAll(productLbl, priorityLbl);
+        leftLabelBox.setAlignment(Pos.CENTER_RIGHT);
+        leftLabelBox.setSpacing(10);
+        leftInfoBox.getChildren().addAll(product, priority);
+        leftInfoBox.setSpacing(10);
+
+        leftCategoryBox.getChildren().addAll(leftLabelBox, leftInfoBox);
+        leftCategoryBox.setAlignment(Pos.CENTER_LEFT);
+
+        /* Right Content */
+        Label typeLbl = new Label("Type:");
+        typeLbl.setTextFill(Color.DIMGREY);
+        Label type = new Label(bugReport.getType());
+
+        rightLabelBox.getChildren().add(typeLbl);
+        rightLabelBox.setSpacing(10);
+        rightInfoBox.getChildren().add(type);
+        rightInfoBox.setSpacing(10);
+
+        rightCategoryBox.getChildren().addAll(rightLabelBox, rightInfoBox);
+        rightCategoryBox.setMinWidth(USE_PREF_SIZE);
+        rightCategoryBox.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(leftCategoryBox, Priority.ALWAYS);
+        HBox.setHgrow(rightCategoryBox, Priority.ALWAYS);
+
         categorySection.setSpacing(10);
-        categorySection.getChildren().addAll(category, categoryRow1, priorityBox);
+        categorySection.setMinWidth(USE_PREF_SIZE);
+        categorySection.getChildren().addAll(category, leftCategoryBox);
     }
 
     /* Display People Section */
@@ -130,18 +159,20 @@ public class BugInfoView {
         Label assignee = new Label(bugReport.getAssignee());
         assigneeBox.getChildren().addAll(assigneeLbl, assignee);
 
-        Label triagerLbl = new Label("Triage Owner:");
-        triagerLbl.setTextFill(Color.DIMGREY);
-        Label triager = new Label(bugReport.getTriager());
-        triagerBox.getChildren().addAll(triagerLbl, triager);
-
         Label reporterLbl = new Label("Reporter:");
         reporterLbl.setTextFill(Color.DIMGREY);
         Label reporter = new Label(bugReport.getReporter());
         reporterBox.getChildren().addAll(reporterLbl, reporter);
 
+        /* Right Content */
+        Label triagerLbl = new Label("Triage Owner:");
+        triagerLbl.setTextFill(Color.DIMGREY);
+        Label triager = new Label(bugReport.getTriager());
+        triagerBox.getChildren().addAll(triagerLbl, triager);
+
         hb4.getChildren().addAll(assigneeBox, triagerBox);
         peopleSection.setSpacing(10);
+        peopleSection.setMinWidth(USE_PREF_SIZE);
         peopleSection.getChildren().addAll(people, hb4, reporterBox);
 
     }
@@ -168,11 +199,12 @@ public class BugInfoView {
         Label description = new Label(bugReport.getDescription());
         descriptionBox.getChildren().addAll(descriptionLbl, description);
         detailSection.setSpacing(10);
+        detailSection.setMinWidth(USE_PREF_SIZE);
         detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
     }
 
     /* Display UI Navigation */
-    public void displayNavigation(User user) {
+    public void displayTitleNavigation(User user) {
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -184,7 +216,17 @@ public class BugInfoView {
         link[2].setOnAction(e -> loginControl.LogOut());
 
         linkBox.getChildren().addAll(link);
+        linkBox.setMinWidth(USE_PREF_SIZE);
         linkBox.setAlignment(Pos.BOTTOM_CENTER);
+
+        /* Header */
+        topBox = new HBox();
+        titleLbl = new Label("Bug Information");
+        titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+        titleLbl.setMinWidth(USE_PREF_SIZE);
+
+        topBox.setSpacing(300);
+        topBox.getChildren().addAll(titleLbl, linkBox);
     }
 
     /* Display Attachment Section */
@@ -192,7 +234,15 @@ public class BugInfoView {
         Label attachment = new Label("Attachments");
         attachment.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         Button attachFile = new Button("Add New File");
+
+        attachFile.setOnAction(e -> {
+            FileChooser fileUpload = new FileChooser();
+            fileUpload.setTitle("Upload Attachment");
+            fileUpload.showOpenDialog(new Stage());
+        });
+
         attachmentSection.setSpacing(10);
+        attachmentSection.setMinWidth(USE_PREF_SIZE);
         attachmentSection.getChildren().addAll(attachment, attachFile);
     }
 
@@ -216,23 +266,27 @@ public class BugInfoView {
 
         Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()) + " day(s) ago");
         if (bugReport.getDateClosed() != null) {
-            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed())+ " day(s) ago");
+            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()) + " day(s) ago");
             dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
         } else {
             dateBox.getChildren().addAll(openDateLbl);
         }
-        infoRow1.getChildren().addAll(idBox, dateBox);
+        dateBox.setSpacing(20);
+        infoRow1.getChildren().addAll(idBox);
         Label bugTitleLbl = new Label("Bug Title:");
         Label bugTitle = new Label(bugReport.getTitle().getText());
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
 
         bugInfoSection.setSpacing(10);
+
+        bugInfoSection.setMinWidth(USE_PREF_SIZE);
         bugInfoSection.getChildren().addAll(infoRow1, titleBox);
     }
 
     /* Edit button */
     public void editButton(BugReport bugReport, User user) {
         editBtnBox.setSpacing(100);
+        editBtnBox.setMinWidth(USE_PREF_SIZE);
         Button editBtn = new Button("Edit Bug");  // should disable for reporter
         editBtn.setOnAction(e -> bugEditControl.displayEditView(bugReport, user));
         editBtnBox.getChildren().add(editBtn);
@@ -243,21 +297,46 @@ public class BugInfoView {
         Label comments = new Label("Comments"); // comment section header
         comments.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
 
-        TextField newComment = new TextField();
-        newComment.setEditable(false);
-        newComment.setDisable(true);
-
         /* Cancel and Comment */
         HBox commentBtnBox = new HBox();
-        Button cancelBtn = new Button();
-        Button commentBtn = new Button();
+        Button cancelBtn = new Button("Cancel");
+        Button commentBtn = new Button("Comment");
+        cancelBtn.setVisible(false);
+        commentBtn.setVisible(false);
+        commentBtn.setDisable(true);
         commentBtnBox.getChildren().addAll(cancelBtn, commentBtn);
+        commentBtnBox.setAlignment(Pos.CENTER_RIGHT);
+        commentBtnBox.setSpacing(15);
 
         /* Comment TextField (similar to youtube comments) */
-        TextField commentField = new TextField();
-        commentField.setOnAction(e -> {
-            cancelBtn.setVisible(true);
-            commentBtn.setVisible(true);
+        TextField newComment = new TextField();
+        newComment.setId("commentId"); // for styling in MainCSS.css (call this Id)
+        newComment.setPromptText("Add Comment....");
+        newComment.focusedProperty().addListener((ObservableValue<? extends Boolean> ov, Boolean oldBool, Boolean newBool) -> {
+            if (newBool) { // On focused
+                System.out.println("Comment textfield on focused");
+                cancelBtn.setVisible(true);
+                commentBtn.setVisible(true);
+            } else {
+                System.out.println("Comment textfield out of focused");
+            }
+        });
+
+        // Comment Text Field Value Listener
+        newComment.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newComment.getText().trim().isEmpty()) { // empty or only contain spaces
+                commentBtn.setDisable(false);
+            } else {
+                commentBtn.setDisable(true);
+
+            }
+        });
+        cancelBtn.setOnAction(e -> {
+            newComment.clear();
+            cancelBtn.setVisible(false);
+            commentBtn.setVisible(false);
+            commentBtn.setDisable(true);
+            comments.requestFocus(); // Make sure it does not jump to the top
         });
 
         TextArea displayComments = new TextArea();
@@ -281,27 +360,27 @@ public class BugInfoView {
 //            displayComments.setText(bugInfoControl.displayComments(bugReport.getComments()));           
 //        else
 //            displayComments.setText("");
-        commentSection.getChildren().addAll(commentBtnBox);
+        commentSection.setMinWidth(USE_PREF_SIZE);
+        commentSection.setSpacing(10);
+        commentSection.getChildren().addAll(comments, newComment, commentBtnBox);
 
     }
 
     public void basicDisplay(BugReport bugReport, User user) {
         gp = Main.mainGrid();
 
-        titleLbl = new Label("Bug Information");
-        titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
-
         displayBugInfo(bugReport);
-        displayNavigation(user);
+        displayTitleNavigation(user); // Scene title and navigation
         displayCategory(bugReport);
         displayPeople(bugReport);
         displayDetails(bugReport, user);
         displayAttachment(user);
+        displayComments(bugReport, user);
 
+        gp.setGridLinesVisible(true);
         gp.setAlignment(Pos.TOP_CENTER);
-        gp.add(titleLbl, 0, 0);
+        gp.add(topBox, 0, 0);
         /* Custom Edit Button Inclusion */
-        gp.add(linkBox, 2, 0);
         gp.add(bugInfoSection, 0, 2);
         gp.add(categorySection, 0, 3);
         gp.add(peopleSection, 0, 4);
@@ -318,13 +397,13 @@ public class BugInfoView {
     }
 
     public ScrollPane ReporterBugInfo(BugReport bugReport, User user) {
-
+        basicDisplay(bugReport, user);
         return scrollInfoView;
     }
 
 
     /* BugInfo Layout with Edit Function */
-    public ScrollPane BugInfo(BugReport bugReport, User user)  {
+    public ScrollPane BugInfo(BugReport bugReport, User user) {
         editButton(bugReport, user);
         basicDisplay(bugReport, user);
         gp.add(editBtnBox, 0, 1);
