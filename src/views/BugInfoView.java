@@ -4,6 +4,7 @@ import main.Main;
 import models.*;
 import controllers.*;
 import enums.Role;
+import java.text.ParseException;
 import java.util.HashSet;
 import javafx.collections.FXCollections;
 
@@ -23,6 +24,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import static javafx.scene.layout.Region.USE_PREF_SIZE;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -31,7 +33,8 @@ import javafx.scene.text.FontWeight;
 
 public class BugInfoView {
 
-    GridPane gp;
+    private ScrollPane scrollInfoView;
+    private GridPane gp;
     private Label titleLbl;
 
     private ComboBox statusDropDown;
@@ -197,10 +200,10 @@ public class BugInfoView {
     public void displayBugInfo(BugReport bugReport) {
 
         //VBox to hold the open date, close date, bug id and bug title in one section
-        HBox hb2 = new HBox(3);  //hold the id hbox and title hbox together       
-        HBox idBox = new HBox(2);//hold the id box and the text field together
-        HBox titleBox = new HBox(2);//hold the title box and the text field together
-        hb2.setSpacing(100);
+        HBox infoRow1 = new HBox();  //hold the id hbox and title hbox together       
+        HBox idBox = new HBox();//hold the id box and the text field together
+        HBox titleBox = new HBox();//hold the title box and the text field together
+        infoRow1.setSpacing(400);
         idBox.setSpacing(10);
         idBox.setAlignment(Pos.CENTER);
         titleBox.setSpacing(10);
@@ -209,21 +212,22 @@ public class BugInfoView {
         Label idLbl = new Label("Bug ID:");
         Label id = new Label(bugReport.getBugId());
         idBox.getChildren().addAll(idLbl, id);
+        HBox dateBox = new HBox();
 
-        Label openDateLbl = new Label("Opened " + bugReport.getDateReported() + " day(s) ago");
+        Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()) + " day(s) ago");
         if (bugReport.getDateClosed() != null) {
-            Label closeDateLbl = new Label("Closed " + bugReport.getDateClosed() + " day(s) ago");
-            hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
+            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed())+ " day(s) ago");
+            dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
         } else {
-            hb2.getChildren().addAll(openDateLbl, idBox);
+            dateBox.getChildren().addAll(openDateLbl);
         }
-
+        infoRow1.getChildren().addAll(idBox, dateBox);
         Label bugTitleLbl = new Label("Bug Title:");
         Label bugTitle = new Label(bugReport.getTitle().getText());
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
 
         bugInfoSection.setSpacing(10);
-        bugInfoSection.getChildren().addAll(hb2, titleBox);
+        bugInfoSection.getChildren().addAll(infoRow1, titleBox);
     }
 
     /* Edit button */
@@ -247,7 +251,7 @@ public class BugInfoView {
         HBox commentBtnBox = new HBox();
         Button cancelBtn = new Button();
         Button commentBtn = new Button();
-        commentBtnBox.getChildren().addAll(cancelBtn,commentBtn);
+        commentBtnBox.getChildren().addAll(cancelBtn, commentBtn);
 
         /* Comment TextField (similar to youtube comments) */
         TextField commentField = new TextField();
@@ -281,26 +285,22 @@ public class BugInfoView {
 
     }
 
-
-    /* BugInfo Layout with Edit Function */
-    public ScrollPane BugInfo(BugReport bugReport, User user) {
+    public void basicDisplay(BugReport bugReport, User user) {
         gp = Main.mainGrid();
 
         titleLbl = new Label("Bug Information");
         titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
 
-        /* Display Sections */
         displayBugInfo(bugReport);
         displayNavigation(user);
         displayCategory(bugReport);
         displayPeople(bugReport);
         displayDetails(bugReport, user);
         displayAttachment(user);
-        editButton(bugReport, user);
 
         gp.setAlignment(Pos.TOP_CENTER);
         gp.add(titleLbl, 0, 0);
-        gp.add(editBtnBox, 0, 1);
+        /* Custom Edit Button Inclusion */
         gp.add(linkBox, 2, 0);
         gp.add(bugInfoSection, 0, 2);
         gp.add(categorySection, 0, 3);
@@ -309,10 +309,25 @@ public class BugInfoView {
         gp.add(attachmentSection, 0, 6);
         gp.add(commentSection, 0, 7);
 
-        ScrollPane scrollInfoView = new ScrollPane();
+        scrollInfoView = new ScrollPane();
+        scrollInfoView.setFitToWidth(true);
+        scrollInfoView.setFitToHeight(true);
         scrollInfoView.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
         scrollInfoView.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scrollInfoView.setContent(gp);
+    }
+
+    public ScrollPane ReporterBugInfo(BugReport bugReport, User user) {
+
+        return scrollInfoView;
+    }
+
+
+    /* BugInfo Layout with Edit Function */
+    public ScrollPane BugInfo(BugReport bugReport, User user)  {
+        editButton(bugReport, user);
+        basicDisplay(bugReport, user);
+        gp.add(editBtnBox, 0, 1);
 
         //used when searching for bug reports
         return scrollInfoView;

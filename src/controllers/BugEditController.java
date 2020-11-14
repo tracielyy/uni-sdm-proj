@@ -10,6 +10,7 @@ import enums.Category;
 import enums.Classification;
 import enums.Priority;
 import enums.Role;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -71,7 +72,7 @@ public class BugEditController {
         BugInfoController bugInfoControl = new BugInfoController();
         /* Any Confirmation Message ? */
         report.updateBugReport(bugReport.getStatus(), bugReport.getAssignee(), bugReport.getProduct(),
-                bugReport.getType(), bugReport.getPriority(), bugReport.getDeveloper(), bugReport.getBugId()); // Call for update
+                bugReport.getType(), bugReport.getPriority(), bugReport.getDeveloper(), bugReport.getDateClosed(), bugReport.getBugId()); // Call for update
         bugInfoControl.displayBugInfo(bugReport, user);  // Return to bug info
 
     }
@@ -149,6 +150,10 @@ public class BugEditController {
             userTypeSet.add(r.name());
         }
         return userTypeSet;
+    }
+    public BugReport getCurrentReport(int bugId){
+        BugReport br = new BugReport();
+        return br.retrieveCurrentReport(bugId);
     }
 
     public List<String> getAssigneeList(BugReport bugReport) {

@@ -5,10 +5,14 @@ import enums.Category;
 import enums.Classification;
 import enums.Role;
 import enums.Priority;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import views.*;
 import models.*;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
+import java.util.concurrent.TimeUnit;
 import javafx.scene.Scene;
 import main.Main;
 
@@ -17,7 +21,6 @@ public class BugInfoController {
     private int width = 900;
     private int height = 500;
     private Scene BugInfoScene;
- 
 
     private ArrayList<String> allComments = new ArrayList<>();
 
@@ -29,7 +32,22 @@ public class BugInfoController {
         Main.getStage().setScene(BugInfoScene);
     }
 
+    public int getDuration(String dStart) {
+        long timeDiff = 0;
+        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+        try {
+            Date current = new Date(); // get current date
+            Date start = formatter.parse(dStart);
+            Date end = formatter.parse(formatter.format(current));
+            timeDiff =  end.getTime() - start.getTime();  // in milliseconds
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
 
+        long daysDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) % 365;
+
+        return (int) daysDiff;
+    }
 
     //not sure how the database will store multiple values for a single column
     //online says is better to have another table for comments and linked to bug report table
@@ -55,5 +73,4 @@ public class BugInfoController {
 //        }
 //        return sb.toString();
 //    }
-   
 }

@@ -42,6 +42,8 @@ public class BugEditView {
     private GridPane grid = Main.mainGrid();
     private ScrollPane scrollEditView = new ScrollPane();
 
+    /* BugReport Objects */
+    BugReport currentEditReport;
     /* Controller Objects */
     LoginController loginControl = new LoginController();
     HomeController homeControl = new HomeController();
@@ -84,9 +86,13 @@ public class BugEditView {
         saveBtn = new Button("Save");
         cancelBtn.setMinWidth(60);
         saveBtn.setMinWidth(60);
+        BugReport nonEditReport = bugEditControl.getCurrentReport(Integer.parseInt(bugReport.getBugId()));
 
         /* Button Action Event */
-        cancelBtn.setOnAction(e -> bugInfoControl.displayBugInfo(bugReport, user));
+        cancelBtn.setOnAction(e -> {
+            System.out.println(nonEditReport.getProduct() + nonEditReport.getType() + nonEditReport.getPriority());
+            bugInfoControl.displayBugInfo(nonEditReport, user);
+        });
         saveBtn.setOnAction(e -> {
             System.out.println(bugReport.getProduct() + bugReport.getType() + bugReport.getPriority());
             bugEditControl.saveBugEdit(bugReport, user);
@@ -175,6 +181,8 @@ public class BugEditView {
             @Override
             public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
                 bugReport.setProduct(newVal);
+                System.out.println("Change listener");
+                System.out.println(bugReport.toString());
             }
         });
         productBox.getChildren().addAll(productLbl, product);
@@ -235,7 +243,7 @@ public class BugEditView {
             @Override
             public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
                 bugReport.setAssignee(newVal.split("] ")[1]);
-                if (bugReport.getDeveloper()== null && (bugEditControl.developerAssigned(bugReport.getAssignee()))){
+                if (bugReport.getDeveloper() == null && (bugEditControl.developerAssigned(bugReport.getAssignee()))) {
                     bugReport.setDeveloper(newVal.split("] ")[1]);
                 }
             }
@@ -262,6 +270,7 @@ public class BugEditView {
 
     /* Display Bug Details */
     private void editableDetails(BugReport bugReport, User user) {
+
         /* Fields */
         HBox bugStatusBox = new HBox(2);
         HBox descriptionBox = new HBox(2);
@@ -291,7 +300,8 @@ public class BugEditView {
         detailSection.setSpacing(10);
         detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
     }
-    /* Editable People Section */
+
+    /* Display People Section */
     private void displayPeople(BugReport bugReport, User user) {
         /* Fields */
         HBox assigneeBox = new HBox(2);
@@ -328,10 +338,6 @@ public class BugEditView {
         peopleSection.getChildren().addAll(people, hb4, reporterBox);
 
     }
-
-
-   
-    
 
     /* Display Bug Category */
     private void displayCategory(BugReport bugReport) {
@@ -412,9 +418,10 @@ public class BugEditView {
 
     /* Reviewer Editable Bug Information UI */
     public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
+        currentEditReport = new BugReport(bugReport);
         /* --------------- Custom --------------- */
         displayCategory(bugReport);
-        displayPeople(bugReport,user);
+        displayPeople(bugReport, user);
         /* --------------- Basic View --------------- */
         basicBugEditView(bugReport, user);
 
@@ -429,11 +436,13 @@ public class BugEditView {
         editablePeople(bugReport, user); // People Section (Editable)
         /* --------------- Basic View --------------- */
         basicBugEditView(bugReport, user);
+
         return scrollEditView;
     }
 
     /* Triager Editable Bug Information UI */
     public ScrollPane TriagerBugEditView(BugReport bugReport, User user) {
+
         /* --------------- Custom --------------- */
         editableCategory(bugReport, user);  // Category Section (Editable)
         editablePeople(bugReport, user); // People Section (Editable)

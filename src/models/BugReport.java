@@ -66,6 +66,24 @@ public class BugReport {
         this.description = new SimpleStringProperty(description);
     }
 
+    /* Copy Constructor */
+    public BugReport(BugReport br) {
+        this.bugId = br.bugId;
+        this.status = br.status;
+        this.priority = br.priority;
+        this.titleLink = br.titleLink;
+        this.assignee = br.assignee;
+        this.dateReported = br.dateReported;
+        this.developer = br.developer;
+        this.dateClosed = br.dateClosed;
+        this.product = br.product;
+        this.type = br.type;
+        this.reporter = br.reporter;
+        this.triager = br.triager;
+        this.description = br.description;
+
+    }
+
     /* Bug Info Display Copy Constructor with additional args */
     public BugReport(BugReport br, String comments) {
         this.bugId = br.bugId;
@@ -199,6 +217,11 @@ public class BugReport {
         this.comments.set(comments);
     }
 
+    public String toString() {
+        String bugStr = "Bug ID: " + bugId.get() + ", product category: " + product.get() + ", priority is: " + priority.get() + ", classification type is: " + type.get();
+        return bugStr;
+    }
+
     /* get all bug reports from database and store in arraylist */
     public ArrayList<BugReport> retrieveBugReport() {
         Connection dbCon = null;
@@ -231,6 +254,40 @@ public class BugReport {
             }
         }
         return bugReportArrayList;
+    }
+
+    /* get all bug reports from database and store in arraylist */
+    public BugReport retrieveCurrentReport(int bugId) {
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        BugReport bugReport = null;
+        String query = "SELECT * FROM BugReports WHERE bugId = ? ";
+
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            stm = dbCon.prepareStatement(query);
+            stm.setInt(1, bugId);
+            rs = stm.executeQuery();
+            while (rs.next()) // cursor points to the first row
+            {
+                bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), rs.getString("priority"), rs.getString("bugStatus"),
+                        rs.getString("assignee"), rs.getString("dateReported"), rs.getString("developer"), rs.getString("dateClosed"), rs.getString("product"), rs.getString("classification"),
+                        rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                rs.close();
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+        return bugReport;
     }
 
     /* insert submitted bug report to database */
@@ -270,7 +327,7 @@ public class BugReport {
 
     /* insert submitted bug report to database */
     public void updateBugReport(String bugStatus, String assignee, String product,
-            String type, String priority, String developer, String bugId) {
+            String type, String priority, String developer, String dateClosed, String bugId) {
         Connection dbCon = null;
         PreparedStatement stm = null;
 
@@ -279,7 +336,7 @@ public class BugReport {
             dbCon = ConnectionUtil.connectdb();
             /* 6 insert elements */
             stm = dbCon.prepareStatement("UPDATE BugReports "
-                    + "SET bugStatus = ?, assignee = ?, product = ?, classification = ?, priority = ?, developer =? "
+                    + "SET bugStatus = ?, assignee = ?, product = ?, classification = ?, priority = ?, developer =?, dateClosed = ? "
                     + "WHERE bugId = ?");
             stm.setString(1, bugStatus);
             stm.setString(2, assignee);
@@ -287,7 +344,8 @@ public class BugReport {
             stm.setString(4, type);
             stm.setString(5, priority);
             stm.setString(6, developer);
-            stm.setInt(7, Integer.parseInt(bugId));
+            stm.setString(7, dateClosed);
+            stm.setInt(8, Integer.parseInt(bugId));
             int rowAffected = stm.executeUpdate(); // insert value to database
             System.out.println("Rows Affected: " + rowAffected);
 
