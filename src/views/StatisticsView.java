@@ -8,6 +8,7 @@ package views;
 import controllers.*;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.event.EventType;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -76,7 +77,7 @@ public class StatisticsView
                 row3.setAlignment(Pos.CENTER);
             }           
         };
-        
+        generateReport.addEventFilter(ActionEvent.ACTION, generateReportEventHandler);
         Button saveReport = new Button ("Save Report");
         
         buttonBox.getChildren().addAll(reportType, generateReport, saveReport);
