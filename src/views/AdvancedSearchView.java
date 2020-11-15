@@ -14,6 +14,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.collections.*;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.paint.Color;
 import models.User;
@@ -37,12 +38,14 @@ public class AdvancedSearchView {
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
-
+        
         link[0].setOnAction(e -> homeControl.displayHome(user)); // home page
         link[1].setOnAction(e -> dashControl.displayDashboard(user)); // dashboard page
         link[2].setOnAction(e -> loginControl.LogOut());
-
+        
         hb.getChildren().addAll(link);
+        hb.setAlignment(Pos.CENTER);
+        hb.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
 
         advSearchLabel = new Label("Advanced Search");
         advSearchLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
@@ -62,6 +65,9 @@ public class AdvancedSearchView {
 
         HBox row3 = new HBox();
         Button search = new Button("Search");
+        Label note1 = new Label("Please select Bug Status category");
+        Label note2 = new Label("Please select Product category");
+        Label note3 = new Label("Please select Classification category");
         EventHandler<ActionEvent> eventHandler = new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
@@ -73,27 +79,24 @@ public class AdvancedSearchView {
                             String bugProduct = products.getValue().toString();
                             bugInfoControl.displayBugInfo(advSearchControl.searchResult(type, status, bugProduct), user);
                         } else {
-                            Label note = new Label("Please select Bug Status category");
-                            note.setTextFill(Color.RED);
-                            note.setVisible(true);
+                            note1.setTextFill(Color.RED);
+                            note1.setVisible(true);
 
-                            row3.getChildren().add(note);
+                            row3.getChildren().add(note1);
                             row3.setAlignment(Pos.CENTER);
                         }
                     } else {
-                        Label note = new Label("Please select Product category");
-                        note.setTextFill(Color.RED);
-                        note.setVisible(true);
+                        note2.setTextFill(Color.RED);
+                        note2.setVisible(true);
 
-                        row3.getChildren().add(note);
+                        row3.getChildren().add(note2);
                         row3.setAlignment(Pos.CENTER);
                     }
                 } else {
-                    Label note = new Label("Please select Classification category");
-                    note.setTextFill(Color.RED);
-                    note.setVisible(true);
+                    note3.setTextFill(Color.RED);
+                    note3.setVisible(true);
 
-                    row3.getChildren().add(note);
+                    row3.getChildren().add(note3);
                     row3.setAlignment(Pos.CENTER);
                 }
             }
