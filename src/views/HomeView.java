@@ -2,6 +2,7 @@ package views;
 
 // project library
 import controllers.*;
+import javafx.collections.FXCollections;
 import main.Main;
 
 // java library
@@ -17,6 +18,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
@@ -33,6 +35,9 @@ public class HomeView {
     private TextField searchBar;
     private Image documentationIcon, advSearchIcon, submitIcon;
     private ImageView documentation, advancedSearch, submitNewBug;
+    private ComboBox searchOption = new ComboBox(FXCollections.observableArrayList("Bug ID", "Bug Title", "Priority", "Bug Status", "Assignee", "Date Reported", 
+                "Date Closed", "Product", "Type", "Reporter", "Triager", "Developer"));
+    HBox row3 = new HBox();
     GridPane gp;
 
     //return Home Layout
@@ -43,7 +48,7 @@ public class HomeView {
         BugReportController bugReportControl = new BugReportController();
         AdvancedSearchController advancedSearchControl = new AdvancedSearchController();
         DocumentationController documentControl = new DocumentationController();
-
+        SearchController searchControl = new SearchController();
         gp = Main.mainGrid(); // create default grid
 
         // Icon and Logo
@@ -118,23 +123,31 @@ public class HomeView {
             bugReportControl.displayBugReportPage1(user);
         };
 
-        submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);
-
+        submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);        
+        
         searchBar = new TextField();
         searchBar.setPromptText("Search");
         searchBar.setMinWidth(300);
         searchBar.setMaxWidth(300);
 
 //         call Search View
-        EventHandler<ActionEvent> searchBarEventHandler = (ActionEvent e) -> {
-        };
-
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
+                if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()){
+                    searchControl.displaySearch(user, searchBar.getText(), searchOption.getValue().toString()); 
+                }
+                else {
+                    Label note = new Label("Please select a search option");
+                    note.setTextFill(Color.RED);
+                    note.setVisible(true);
 
+                    row3.getChildren().add(note);
+                    row3.setAlignment(Pos.CENTER);
+                }
             }
         };
-
+        searchBar.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
+        
         HBox naviBox = new HBox(2); // logo and navi
         VBox documentBox = new VBox(2);
         VBox advancedSearchBox = new VBox(2);
@@ -155,12 +168,13 @@ public class HomeView {
         homeBox.getChildren().addAll(documentBox, advancedSearchBox, submitBugBox);
         homeBox.setSpacing(50.0);
         homeBox.setAlignment(Pos.CENTER);
-        searchBox.getChildren().addAll(searchBar);
+        searchBox.getChildren().addAll(searchOption, searchBar);
         searchBox.setAlignment(Pos.CENTER);
 
         gp.add(naviBox, 0, 0);
         gp.add(homeBox, 0, 1);
         gp.add(searchBox, 0, 3);
+        gp.add(row3, 0, 4, 3, 1);
         gp.setAlignment(Pos.TOP_CENTER);
 //        gp.setGridLinesVisible(true);
 
@@ -182,7 +196,8 @@ public class HomeView {
         BugReportController bugReportControl = new BugReportController();
         AdvancedSearchController advancedSearchControl = new AdvancedSearchController();
         DocumentationController documentControl = new DocumentationController();
-
+        SearchController searchControl = new SearchController();
+        
         gp = Main.mainGrid(); // create default grid
 
         // Icon and Logo
@@ -264,15 +279,27 @@ public class HomeView {
         searchBar.setMaxWidth(300);
 
 //         call Search View
-        EventHandler<ActionEvent> searchBarEventHandler = (ActionEvent e) -> {
-        };
+        
 
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
+                if (k.getCode().equals(KeyCode.ENTER)) {
+                    if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()){
+                        searchControl.displaySearch(user, searchBar.getText(), searchOption.getValue().toString()); 
+                    }
+                    else {
+                        Label note = new Label("Please select a search option");
+                        note.setTextFill(Color.RED);
+                        note.setVisible(true);
 
+                        row3.getChildren().add(note);
+                        row3.setAlignment(Pos.CENTER);
+                    }
+                }
             }
         };
-
+        searchBar.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
+        
         HBox naviBox = new HBox(2); // logo and navi
         VBox documentBox = new VBox(2);
         VBox advancedSearchBox = new VBox(2);
@@ -291,12 +318,13 @@ public class HomeView {
         homeBox.getChildren().addAll(documentBox, advancedSearchBox);
         homeBox.setSpacing(50.0);
         homeBox.setAlignment(Pos.CENTER);
-        searchBox.getChildren().addAll(searchBar);
+        searchBox.getChildren().addAll(searchOption, searchBar);
         searchBox.setAlignment(Pos.CENTER);
 
         gp.add(naviBox, 0, 0);
         gp.add(homeBox, 0, 1);
         gp.add(searchBox, 0, 3);
+        gp.add(row3, 0, 4, 3, 1);
         gp.setAlignment(Pos.TOP_CENTER);
 
 //        gp.setGridLinesVisible(true); // for debugging
