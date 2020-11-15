@@ -222,13 +222,14 @@ public class BugInfoView {
         /* ActionEvents */
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
-        link[2].setOnAction(e -> statsControl.displayReport(user));        
+        link[2].setOnAction(e -> statsControl.displayReport(user));
         link[3].setOnAction(e -> loginControl.LogOut());
-        
-        if(user.getRole() == Role.Triager)
+
+        if (user.getRole() == Role.Triager) {
             link[2].setVisible(true);
-        else
+        } else {
             link[2].setVisible(false);
+        }
 
         linkBox.getChildren().addAll(link);
         linkBox.setMinWidth(USE_PREF_SIZE);
@@ -377,12 +378,17 @@ public class BugInfoView {
         /* Display the comment related to the bug report */
         if (commentList.size() > 0) { // check if the list is empty
             for (Comment c : commentList) {
+                String cName = c.getUsername();
+
                 HBox userBox = new HBox();
                 userBox.setId("userCommentBox");
-                Label commentUser = new Label(c.getUsername());
+                Label commentUser = new Label(cName);
                 commentUser.setId("userCommentLabel");
-                userBox.getChildren().addAll(commentUser);
-                
+                Label commentRole = new Label(bugInfoControl.getUserRole(cName).name());
+                commentRole.setId("commentRole");
+                userBox.getChildren().addAll(commentUser, commentRole);
+                userBox.setSpacing(10);
+
                 HBox remarksBox = new HBox();
                 remarksBox.setId("remarksBox");
                 Label commentRemarks = new Label(c.getRemarks());
@@ -402,11 +408,15 @@ public class BugInfoView {
 
     /* Call after every successful comment added */
     public void loadComment(Comment com) {
+        String cName = com.getUsername();
         HBox userBox = new HBox();
         userBox.setId("userCommentBox");
-        Label commentUser = new Label(com.getUsername());
+        Label commentUser = new Label(cName);
         commentUser.setId("userCommentLabel");
-        userBox.getChildren().addAll(commentUser);
+        Label commentRole = new Label(bugInfoControl.getUserRole(cName).name());
+        commentRole.setId("commentRole");
+        userBox.getChildren().addAll(commentUser, commentRole);
+        userBox.setSpacing(10);
 
         HBox remarksBox = new HBox();
         remarksBox.setId("remarksBox");

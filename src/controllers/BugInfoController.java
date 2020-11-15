@@ -83,6 +83,12 @@ public class BugInfoController {
         boolean action = comment.insertComments(bugComment);
         return action;
     }
+    
+    /* Get Role of the user */
+    public Role getUserRole(String username){
+        User user = new User();
+        return user.retrieveRole(username);
+    }
 
     //not sure how the database will store multiple values for a single column
     //online says is better to have another table for comments and linked to bug report table

@@ -88,7 +88,12 @@
     -fx-border-color: dimgray;
     -fx-border-radius: 10;
 }
-
+#commentRole{
+    -fx-border-color: turquoise;
+    -fx-border-radius: 10;
+    -fx-padding: 1 5 1 5;
+    -fx-text-fill: turquoise;
+}
 #userCommentBox{
     -fx-border-color: transparent, transparent, dimgray, transparent;
     -fx-background-radius:10;
@@ -104,3 +109,4 @@
 #remarksBox{
     -fx-padding:10;
 }
+

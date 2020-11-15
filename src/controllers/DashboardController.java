@@ -14,7 +14,6 @@ public class DashboardController {
     LoginController loginControl = new LoginController();
     BugReport bugReport = new BugReport();
 
-
     Scene dashboardScene;
 
     /* Route to correct user's display */
@@ -46,22 +45,34 @@ public class DashboardController {
         ArrayList<BugReport> userBugReports = new ArrayList<BugReport>();
         Role userRole = user.getRole();
         String username = user.getUsername();
-        
-        if (userRole == Role.Reporter) {
-            for (int i = 0; i < bugReports.size(); i++) {
-                if (username.equals(bugReports.get(i).getReporter())) {
-                    userBugReports.add(bugReports.get(i));
+
+        switch (userRole) {
+            case Reporter:
+                for (BugReport br : bugReports) {
+                    if (username.equals(br.getReporter())) {
+                        userBugReports.add(br);
+                    }
                 }
-            }
-        } else if (userRole == Role.Developer) {
-            for (int i = 0; i < bugReports.size(); i++) {
-                if (username.equals(bugReports.get(i).getAssignee())) {
-                    userBugReports.add(bugReports.get(i));
+                break;
+            case Developer:
+                for (BugReport br : bugReports) {
+                    if (username.equals(br.getDeveloper())) {
+                        userBugReports.add(br);
+                    }
                 }
-            }
-        } else {
-            userBugReports = bugReports;
+                break;
+            case Triager:
+                for (BugReport br : bugReports) {
+                    if (username.equals(br.getTriager())) {
+                        userBugReports.add(br);
+                    }
+                }
+                break;
+            case Reviewer:
+                userBugReports = bugReports;
+                break;
         }
+
         return userBugReports;
     }
 }
