@@ -18,6 +18,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import static javafx.scene.layout.Region.USE_PREF_SIZE;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -36,8 +37,8 @@ public class HomeView {
     private TextField searchBar;
     private Image documentationIcon, advSearchIcon, submitIcon;
     private ImageView documentation, advancedSearch, submitNewBug;
-    private ComboBox searchOption = new ComboBox(FXCollections.observableArrayList("Bug ID", "Bug Title", "Priority", "Bug Status", "Assignee", "Date Reported", 
-                "Date Closed", "Product", "Type", "Reporter", "Triager", "Developer"));
+    private ComboBox searchOption = new ComboBox(FXCollections.observableArrayList("Bug ID", "Bug Title", "Priority", "Bug Status", "Assignee", "Date Reported",
+            "Date Closed", "Product", "Type", "Reporter", "Triager", "Developer"));
     HBox row3 = new HBox();
     GridPane gp;
 
@@ -58,7 +59,7 @@ public class HomeView {
         grpLogo = new ImageView(new Image(ic,
                 150, 80, false, false)); // place image in image view        
 
-        HBox hb = new HBox(4);
+        HBox linkBox = new HBox(4);
 
         link = new Hyperlink[2];
         link[0] = new Hyperlink("Dashboard");
@@ -70,10 +71,10 @@ public class HomeView {
         link[1].setOnAction(e -> {
             loginControl.LogOut();
         });
-
-        hb.getChildren().addAll(link);
-        hb.setAlignment(Pos.CENTER);
-        hb.setPadding(new Insets(0, 10, 0, 0)); // TopRightBottomLeft
+        linkBox.setMinWidth(USE_PREF_SIZE);
+        linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.CENTER);
+        linkBox.setPadding(new Insets(0, 10, 0, 0)); // TopRightBottomLeft
 
         String btnId = "btnId";
         //create icons for documentation, advanced search and submit new bug
@@ -124,8 +125,8 @@ public class HomeView {
             bugReportControl.displayBugReportPage1(user);
         };
 
-        submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);        
-        
+        submitNewBugBtn.addEventFilter(ActionEvent.ACTION, submitNewBugEventHandler);
+
         searchBar = new TextField();
         searchBar.setPromptText("Search");
         searchBar.setMinWidth(300);
@@ -134,10 +135,9 @@ public class HomeView {
 //         call Search View
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
-                if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()){
-                    searchControl.displaySearch(user, searchBar.getText().toLowerCase(), searchOption.getValue().toString()); 
-                }
-                else {
+                if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()) {
+                    searchControl.displaySearch(user, searchBar.getText().toLowerCase(), searchOption.getValue().toString());
+                } else {
                     Label note = new Label("Please select a search option");
                     note.setTextFill(Color.RED);
                     note.setVisible(true);
@@ -148,7 +148,7 @@ public class HomeView {
             }
         };
         searchBar.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
-        
+
         HBox naviBox = new HBox(2); // logo and navi
         VBox documentBox = new VBox(2);
         VBox advancedSearchBox = new VBox(2);
@@ -156,7 +156,7 @@ public class HomeView {
 
         HBox homeBox = new HBox(3);
         HBox searchBox = new HBox(); // used for alignment
-        naviBox.getChildren().addAll(grpLogo, hb);
+        naviBox.getChildren().addAll(grpLogo, linkBox);
         naviBox.setSpacing(500.0);
         naviBox.setAlignment(Pos.CENTER);
         documentBox.getChildren().addAll(documentationBtn, document);
@@ -207,7 +207,7 @@ public class HomeView {
         grpLogo = new ImageView(new Image(ic,
                 150, 80, false, false)); // place image in image view        
 
-        HBox hb = new HBox(4);
+        HBox linkBox = new HBox(4);
 
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Dashboard");
@@ -218,14 +218,18 @@ public class HomeView {
         link[1].setOnAction(e -> statsControl.displayReport(user));
         link[2].setOnAction(e -> loginControl.LogOut());
 
-        if(user.getRole() == Role.Triager)
+        if (user.getRole() == Role.Triager) {
             link[1].setVisible(true);
-        else
+
+        } else {
             link[1].setVisible(false);
-        
-        hb.getChildren().addAll(link);
-        hb.setAlignment(Pos.CENTER);
-        hb.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
+        }
+
+        linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.CENTER);
+        linkBox.setMinWidth(USE_PREF_SIZE);
+
+        linkBox.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
 
         //create icons for documentation, advanced search and submit new bug
         documentationIcon = new Image("icons/Documentation.jpg");
@@ -283,27 +287,26 @@ public class HomeView {
         searchBar.setMaxWidth(300);
 
 //         call Search View
-       Label note = new Label();
+        Label note = new Label();
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
                 if (k.getCode().equals(KeyCode.ENTER)) {
-                    if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()){
-                        searchControl.displaySearch(user, searchBar.getText(), searchOption.getValue().toString()); 
+                    if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()) {
+                        searchControl.displaySearch(user, searchBar.getText(), searchOption.getValue().toString());
+                    } else {
+                        note.setTextFill(Color.RED);
+                        note.setText("Please Select a Search option");
+                        note.setVisible(true);
+                        row3.getChildren().add(note);
+                        row3.setAlignment(Pos.CENTER);
                     }
-                    else {                      
-                            note.setTextFill(Color.RED);
-                            note.setText("Please Select a Search option");
-                            note.setVisible(true);
-                            row3.getChildren().add(note);
-                            row3.setAlignment(Pos.CENTER);
-                    }
-                    
+
                 }
             }
-           
+
         };
         searchBar.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
-        
+
         HBox naviBox = new HBox(2); // logo and navi
         VBox documentBox = new VBox(2);
         VBox advancedSearchBox = new VBox(2);
@@ -311,7 +314,7 @@ public class HomeView {
         HBox homeBox = new HBox(2);
         HBox searchBox = new HBox(); // used for alignment
 
-        naviBox.getChildren().addAll(grpLogo, hb);
+        naviBox.getChildren().addAll(grpLogo, linkBox);
         naviBox.setSpacing(500.0);
         naviBox.setAlignment(Pos.CENTER);
         documentBox.getChildren().addAll(documentationBtn, document);

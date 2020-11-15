@@ -19,7 +19,7 @@ import models.*;
  * @author yanyi
  */
 public class HomeController {
-    int width = 850;
+    int width = 900;
     int height = 500;
 
     
