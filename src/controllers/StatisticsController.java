@@ -12,9 +12,6 @@ import views.StatisticsView;
 
 public class StatisticsController
 {
-
-    
-
     public void displayReport(User user)
     {
         StatisticsView reportView = new StatisticsView();
