@@ -105,13 +105,13 @@ public class BugEditView {
         });
         cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn);
         cancelSaveBtnBox.setSpacing(650);
-        cancelSaveBtnBox.setAlignment(Pos.CENTER);
+        cancelSaveBtnBox.setAlignment(Pos.CENTER_LEFT);
     }
 
 
     /* Display UI Navigation */
     private void displayNavigation(User user) {
-        link = new Hyperlink[3];
+        link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Statistics");
@@ -415,7 +415,7 @@ public class BugEditView {
         editableDetails(bugReport, user); // Details Section (Editable) -- bug Status
 
         /* Add to grid */
-        grid.setGridLinesVisible(true); // debug
+//        grid.setGridLinesVisible(true); // debug
         grid.setAlignment(Pos.TOP_CENTER);
         grid.add(headerBox, 0, 0);
         grid.add(cancelSaveBtnBox, 0, 1);
