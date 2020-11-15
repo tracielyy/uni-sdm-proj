@@ -134,7 +134,7 @@ public class HomeView {
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
                 if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()){
-                    searchControl.displaySearch(user, searchBar.getText(), searchOption.getValue().toString()); 
+                    searchControl.displaySearch(user, searchBar.getText().toLowerCase(), searchOption.getValue().toString()); 
                 }
                 else {
                     Label note = new Label("Please select a search option");

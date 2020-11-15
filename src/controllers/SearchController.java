@@ -34,7 +34,7 @@ public class SearchController
             case "Bug ID":
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getBugId())){
+                    if (input.equals(bugReports.get(i).getBugId().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -43,8 +43,7 @@ public class SearchController
             case "Bug Title":
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    Hyperlink inputTitle = new Hyperlink(input);
-                    if (inputTitle.equals(bugReports.get(i).getTitle())){
+                    if (input.equals(bugReports.get(i).getTitle().toString().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -53,7 +52,7 @@ public class SearchController
             case "Priority": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getPriority())){
+                    if (input.equals(bugReports.get(i).getPriority().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -62,7 +61,7 @@ public class SearchController
             case "Bug Status":
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getStatus())){
+                    if (input.equals(bugReports.get(i).getStatus().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -71,7 +70,7 @@ public class SearchController
             case "Assignee": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getAssignee())){
+                    if (input.equals(bugReports.get(i).getAssignee().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -80,7 +79,7 @@ public class SearchController
             case "Date Reported": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getDateReported())){
+                    if (input.equals(bugReports.get(i).getDateReported().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -89,7 +88,7 @@ public class SearchController
             case "Date Closed": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getDateClosed())){
+                    if (input.equals(bugReports.get(i).getDateClosed().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -98,7 +97,7 @@ public class SearchController
             case "Product": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getProduct())){
+                    if (input.equals(bugReports.get(i).getProduct().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -107,7 +106,7 @@ public class SearchController
             case "Type": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getType())){
+                    if (input.equals(bugReports.get(i).getType().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -116,7 +115,7 @@ public class SearchController
             case "Reporter": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getReporter())){
+                    if (input.equals(bugReports.get(i).getReporter().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -125,7 +124,7 @@ public class SearchController
             case "Triager": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getTriager())){
+                    if (input.equals(bugReports.get(i).getTriager().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
@@ -134,7 +133,7 @@ public class SearchController
             case "Developer":
                 for (int i=0; i<bugReports.size(); i++)
                 {
-                    if (input.equals(bugReports.get(i).getDeveloper())){
+                    if (input.equals(bugReports.get(i).getDeveloper().toLowerCase())){
                         searchResults.add(bugReports.get(i));
                         System.out.println (searchResults.size());
                     }
