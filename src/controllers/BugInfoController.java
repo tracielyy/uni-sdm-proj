@@ -53,10 +53,22 @@ public class BugInfoController {
         } catch (ParseException e) {
             e.printStackTrace();
         }
-
+        /* Days working but not hours and mins due to the way it is stored */
+        int duration;
         long daysDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) % 365;
+        long hoursDiff = TimeUnit.MILLISECONDS.toHours(timeDiff) % 24;
+        long minsDiff = TimeUnit.MILLISECONDS.toMinutes(timeDiff) % 60;
+        if (daysDiff >= 1){
+            duration = (int) daysDiff;
+        }
+        else if(hoursDiff >= 1){
+            duration = (int) hoursDiff;
+        }
+        else{
+            duration = (int) minsDiff;
+        }
 
-        return (int) daysDiff;
+        return duration;
     }
 
     //not sure how the database will store multiple values for a single column

@@ -11,8 +11,10 @@ import enums.Classification;
 import enums.Priority;
 import enums.Role;
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import javafx.scene.Scene;
@@ -55,11 +57,12 @@ public class BugEditController {
         BugEditScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(BugEditScene);
     }
-    public boolean developerAssigned(String assignee){
+
+    public boolean developerAssigned(String assignee) {
         User user = new User();
         /* Get Assignee Role */
         Role userRole = user.retrieveRole(assignee);
-        if (userRole == Role.Developer){
+        if (userRole == Role.Developer) {
             System.out.print(userRole);
             return true;
         }
@@ -151,7 +154,8 @@ public class BugEditController {
         }
         return userTypeSet;
     }
-    public BugReport getCurrentReport(int bugId){
+
+    public BugReport getCurrentReport(int bugId) {
         BugReport br = new BugReport();
         return br.retrieveCurrentReport(bugId);
     }
@@ -176,4 +180,12 @@ public class BugEditController {
         /* Sorting */
         return assigneeList;
     }
+
+    public String getClosedDate() {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+        Date date = new Date();
+        System.out.println(formatter.format(date)); // debug
+        return formatter.format(date);
+    }
+
 }

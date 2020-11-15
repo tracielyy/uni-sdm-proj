@@ -6,6 +6,7 @@
 package views;
 
 import controllers.*;
+import enums.BugStatus;
 import enums.Role;
 import java.util.HashSet;
 import java.util.List;
@@ -23,6 +24,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import static javafx.scene.layout.Region.USE_PREF_SIZE;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -95,6 +97,10 @@ public class BugEditView {
         });
         saveBtn.setOnAction(e -> {
             System.out.println(bugReport.getProduct() + bugReport.getType() + bugReport.getPriority());
+            if (bugReport.getStatus().equals(BugStatus.Closed.name()) && (bugReport.getDateClosed() == null)) {
+                bugReport.setDateClosed(bugEditControl.getClosedDate()); // get the closed date
+            }
+            System.out.println("The closed date: " + bugReport.getDateClosed());
             bugEditControl.saveBugEdit(bugReport, user);
         });
         cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn);
@@ -126,14 +132,14 @@ public class BugEditView {
         headerBox.setAlignment(Pos.CENTER);
     }
 
-    /* Display Bug Info */
-    private void displayBugInfo(BugReport bugReport) {
+      /* Display Bug Info */
+    public void displayBugInfo(BugReport bugReport) {
 
         //VBox to hold the open date, close date, bug id and bug title in one section
-        HBox hb2 = new HBox(3);  //hold the id hbox and title hbox together       
-        HBox idBox = new HBox(2);//hold the id box and the text field together
-        HBox titleBox = new HBox(2);//hold the title box and the text field together
-        hb2.setSpacing(100);
+        HBox infoRow1 = new HBox();  //hold the id hbox and title hbox together       
+        HBox idBox = new HBox();//hold the id box and the text field together
+        HBox titleBox = new HBox();//hold the title box and the text field together
+        infoRow1.setSpacing(350);
         idBox.setSpacing(10);
         idBox.setAlignment(Pos.CENTER);
         titleBox.setSpacing(10);
@@ -142,20 +148,24 @@ public class BugEditView {
         Label idLbl = new Label("Bug ID:");
         Label id = new Label(bugReport.getBugId());
         idBox.getChildren().addAll(idLbl, id);
+        HBox dateBox = new HBox();
 
-        Label openDateLbl = new Label("Opened " + bugReport.getDateReported() + " day(s) ago");
+        Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()) + " day(s) ago");
         if (bugReport.getDateClosed() != null) {
-            Label closeDateLbl = new Label("Closed " + bugReport.getDateClosed() + " day(s) ago");
-            hb2.getChildren().addAll(openDateLbl, closeDateLbl, idBox);
+            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()) + " day(s) ago");
+            dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
+        } else {
+            dateBox.getChildren().addAll(openDateLbl);
         }
-        hb2.getChildren().addAll(openDateLbl, idBox);
-
+        dateBox.setSpacing(15);
+        infoRow1.getChildren().addAll(idBox,dateBox);
         Label bugTitleLbl = new Label("Bug Title:");
         Label bugTitle = new Label(bugReport.getTitle().getText());
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
 
         bugInfoSection.setSpacing(10);
-        bugInfoSection.getChildren().addAll(hb2, titleBox);
+        bugInfoSection.setMinWidth(USE_PREF_SIZE);
+        bugInfoSection.getChildren().addAll(infoRow1, titleBox);
     }
 
     private void editableCategory(BugReport bugReport, User user) {

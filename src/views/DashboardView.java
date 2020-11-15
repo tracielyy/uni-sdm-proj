@@ -15,6 +15,7 @@ import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.geometry.Pos;
 import javafx.util.Callback;
 
 public class DashboardView {
@@ -42,7 +43,7 @@ public class DashboardView {
     TableColumn developerCol = new TableColumn("Developer");
 
     public void displayDefault(User user) {
-        table.setPrefWidth(650);
+        table.setPrefWidth(800);
         gp = Main.mainGrid();  // default main gridpane
         linkBox.setSpacing(20); // set link container gap
 
@@ -53,7 +54,10 @@ public class DashboardView {
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> loginControl.LogOut());
         linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.BOTTOM_CENTER);
         topBox.getChildren().addAll(dashboardLabel, linkBox);
+        topBox.setSpacing(450);
+        
 
         /* Table Fields */
         bugIdCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("bugId"));

@@ -86,13 +86,13 @@ public class BugInfoView {
     /* Display Category Section */
     public void displayCategory(BugReport bugReport) {
         /* Fields */
-
         VBox leftLabelBox = new VBox();
         VBox leftInfoBox = new VBox();
 
         VBox rightLabelBox = new VBox();
         VBox rightInfoBox = new VBox();
 
+        HBox categoryContent = new HBox();
         leftCategoryBox.setSpacing(15);
         rightCategoryBox.setSpacing(15);
 
@@ -129,12 +129,14 @@ public class BugInfoView {
         rightCategoryBox.getChildren().addAll(rightLabelBox, rightInfoBox);
         rightCategoryBox.setMinWidth(USE_PREF_SIZE);
         rightCategoryBox.setAlignment(Pos.CENTER_LEFT);
+        categoryContent.getChildren().addAll(leftCategoryBox,rightCategoryBox);
+        categoryContent.setSpacing(150);
         HBox.setHgrow(leftCategoryBox, Priority.ALWAYS);
         HBox.setHgrow(rightCategoryBox, Priority.ALWAYS);
 
         categorySection.setSpacing(10);
         categorySection.setMinWidth(USE_PREF_SIZE);
-        categorySection.getChildren().addAll(category, leftCategoryBox);
+        categorySection.getChildren().addAll(category, categoryContent);
     }
 
     /* Display People Section */
@@ -144,11 +146,11 @@ public class BugInfoView {
         HBox triagerBox = new HBox(2);
         HBox reporterBox = new HBox(2);
 
-        hb4.setSpacing(200);
+        hb4.setSpacing(300);
         assigneeBox.setSpacing(10);
         assigneeBox.setAlignment(Pos.CENTER);
         triagerBox.setSpacing(10);
-        triagerBox.setAlignment(Pos.CENTER);
+        triagerBox.setAlignment(Pos.CENTER_RIGHT);
         reporterBox.setSpacing(10);
 
         Label people = new Label("People");  // people section
@@ -225,7 +227,7 @@ public class BugInfoView {
         titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         titleLbl.setMinWidth(USE_PREF_SIZE);
 
-        topBox.setSpacing(300);
+        topBox.setSpacing(400);
         topBox.getChildren().addAll(titleLbl, linkBox);
     }
 
@@ -235,14 +237,15 @@ public class BugInfoView {
         attachment.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         Button attachFile = new Button("Add New File");
 
+        /* Open up the file explorer */
         attachFile.setOnAction(e -> {
             FileChooser fileUpload = new FileChooser();
-            fileUpload.setTitle("Upload Attachment");
+            fileUpload.setTitle("Upload Attachment"); // title of the file explorer
             fileUpload.showOpenDialog(new Stage());
         });
 
         attachmentSection.setSpacing(10);
-        attachmentSection.setMinWidth(USE_PREF_SIZE);
+        attachmentSection.setMinWidth(USE_PREF_SIZE); // prevent ellipsis
         attachmentSection.getChildren().addAll(attachment, attachFile);
     }
 
@@ -253,7 +256,7 @@ public class BugInfoView {
         HBox infoRow1 = new HBox();  //hold the id hbox and title hbox together       
         HBox idBox = new HBox();//hold the id box and the text field together
         HBox titleBox = new HBox();//hold the title box and the text field together
-        infoRow1.setSpacing(400);
+        infoRow1.setSpacing(350);
         idBox.setSpacing(10);
         idBox.setAlignment(Pos.CENTER);
         titleBox.setSpacing(10);
@@ -271,14 +274,13 @@ public class BugInfoView {
         } else {
             dateBox.getChildren().addAll(openDateLbl);
         }
-        dateBox.setSpacing(20);
-        infoRow1.getChildren().addAll(idBox);
+        dateBox.setSpacing(15);
+        infoRow1.getChildren().addAll(idBox,dateBox);
         Label bugTitleLbl = new Label("Bug Title:");
         Label bugTitle = new Label(bugReport.getTitle().getText());
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
 
         bugInfoSection.setSpacing(10);
-
         bugInfoSection.setMinWidth(USE_PREF_SIZE);
         bugInfoSection.getChildren().addAll(infoRow1, titleBox);
     }

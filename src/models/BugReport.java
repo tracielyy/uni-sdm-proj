@@ -189,7 +189,7 @@ public class BugReport {
         this.dateReported.set(dateReported);
     }
 
-    private void setDateClosed(String dateClosed) {
+    public void setDateClosed(String dateClosed) {
         this.dateClosed.set(dateClosed);
     }
 
