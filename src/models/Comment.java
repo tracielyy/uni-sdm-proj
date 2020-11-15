@@ -11,6 +11,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Stack;
 import utils.ConnectionUtil;
 
 /**
@@ -20,7 +21,7 @@ import utils.ConnectionUtil;
 public class Comment {
 
     private int cId;
-    private int uId;
+    private String username;
     private int bugId;
     private String remarks;
 
@@ -29,11 +30,28 @@ public class Comment {
     }
 
     /* Constructor */
-    public Comment(int cId, int uId, int bugId, String remarks) {
-        this.cId = cId;
-        this.uId = uId;
+    public Comment(String username, int bugId, String remarks) {
+        this.username = username;
         this.bugId = bugId;
         this.remarks = remarks;
+    }
+
+    public Comment(int cId, String username, int bugId, String remarks) {
+        this.cId = cId;
+        this.username = username;
+        this.bugId = bugId;
+        this.remarks = remarks;
+    }
+
+    /* Constructor */
+    public Comment(Comment c, int cId) {
+        this(c.username, c.bugId, c.remarks);
+        this.cId = cId;
+    }
+
+    /* Copy Constructor */
+    public Comment(Comment c) {
+        this(c.username, c.bugId, c.remarks);
     }
 
     /* Accessors */
@@ -41,8 +59,8 @@ public class Comment {
         return cId;
     }
 
-    public int getUserID() {
-        return uId;
+    public String getUsername() {
+        return username;
     }
 
     public int getBugID() {
@@ -58,8 +76,8 @@ public class Comment {
         this.cId = cId;
     }
 
-    public void setUserID(int uId) {
-        this.uId = uId;
+    public void setUsername(int uId) {
+        this.username = username;
     }
 
     public void setBugID(int bugId) {
@@ -80,14 +98,14 @@ public class Comment {
         //try connecting to database
         try {
             dbCon = ConnectionUtil.connectdb();
-            String query = "SELECT * FROM Comments WHERE bugId = '?' ";
+            String query = "SELECT * FROM Comments WHERE bugId = ? ";
             stm = dbCon.prepareStatement(query);
             stm.setInt(1, bugId); // Assign value input param
 
             rs = stm.executeQuery(); // Get result 
             while (rs.next()) // Cursor pointer
             {
-                Comment comment = new Comment(rs.getInt("cId"), rs.getInt("uId"),
+                Comment comment = new Comment(rs.getInt("cId"), rs.getString("username"),
                         rs.getInt("bugId"), rs.getString("remarks"));
                 commentList.add(comment);
             }
@@ -104,20 +122,21 @@ public class Comment {
         }
         return commentList;
     }
-    public void insertComments(Comment comment){
-                Connection dbCon = null;
-        PreparedStatement stm = null;
 
+    public boolean insertComments(Comment comment) {
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        int count = 0;
         //try connecting to database
         try {
             dbCon = ConnectionUtil.connectdb();
             /* 6 insert elements */
-            stm = dbCon.prepareStatement("INSERT INTO Comments(uId,bugId,remarks) "
+            stm = dbCon.prepareStatement("INSERT INTO Comments(username,bugId,remarks) "
                     + "VALUES(?,?,?)");
-            stm.setInt(1, comment.getUserID());
+            stm.setString(1, comment.getUsername());
             stm.setInt(2, comment.getBugID());
             stm.setString(3, comment.getRemarks());
-            stm.executeUpdate(); // insert value to database
+            count = stm.executeUpdate(); // insert value to database
 
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -129,7 +148,8 @@ public class Comment {
                 ex.printStackTrace();
             }
         }
+        System.out.println("Insert comment action count: " + count);
+        return (count > 0);
+
     }
-    
-    
 }

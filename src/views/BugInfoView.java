@@ -5,8 +5,10 @@ import models.*;
 import controllers.*;
 import enums.Role;
 import java.text.ParseException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Stack;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -25,6 +27,8 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -82,6 +86,7 @@ public class BugInfoView {
 
     /* Comments */
     VBox commentSection = new VBox();
+    VBox commentDisplay = new VBox(); // contain all comments
 
     /* Display Category Section */
     public void displayCategory(BugReport bugReport) {
@@ -129,7 +134,7 @@ public class BugInfoView {
         rightCategoryBox.getChildren().addAll(rightLabelBox, rightInfoBox);
         rightCategoryBox.setMinWidth(USE_PREF_SIZE);
         rightCategoryBox.setAlignment(Pos.CENTER_LEFT);
-        categoryContent.getChildren().addAll(leftCategoryBox,rightCategoryBox);
+        categoryContent.getChildren().addAll(leftCategoryBox, rightCategoryBox);
         categoryContent.setSpacing(150);
         HBox.setHgrow(leftCategoryBox, Priority.ALWAYS);
         HBox.setHgrow(rightCategoryBox, Priority.ALWAYS);
@@ -275,7 +280,7 @@ public class BugInfoView {
             dateBox.getChildren().addAll(openDateLbl);
         }
         dateBox.setSpacing(15);
-        infoRow1.getChildren().addAll(idBox,dateBox);
+        infoRow1.getChildren().addAll(idBox, dateBox);
         Label bugTitleLbl = new Label("Bug Title:");
         Label bugTitle = new Label(bugReport.getTitle().getText());
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
@@ -296,6 +301,8 @@ public class BugInfoView {
 
     /* Comments Section */
     public void displayComments(BugReport bugReport, User user) {
+        String uName = user.getUsername();
+        int bugId = Integer.parseInt(bugReport.getBugId());
         Label comments = new Label("Comments"); // comment section header
         comments.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
 
@@ -333,6 +340,7 @@ public class BugInfoView {
 
             }
         });
+        /* Button Action Register */
         cancelBtn.setOnAction(e -> {
             newComment.clear();
             cancelBtn.setVisible(false);
@@ -340,32 +348,65 @@ public class BugInfoView {
             commentBtn.setDisable(true);
             comments.requestFocus(); // Make sure it does not jump to the top
         });
-
-        TextArea displayComments = new TextArea();
-        displayComments.setEditable(false);
-        displayComments.setDisable(true);
-        displayComments.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
-        displayComments.setPrefHeight(300);
-        newComment.setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent ke) {
-                if (ke.getCode().equals(KeyCode.ENTER)) {
-//                    bugInfoControl.storeNewComment(newComment.getText());
-//                    displayComments.appendText(newComment.getText());
-//                    displayComments.appendText("\n");
-//                    newComment.setText("");
-                }
+        commentBtn.setOnAction(e -> {
+            String remarks = newComment.getText();
+            newComment.clear();
+            /* Call controller to add the comment */
+            Comment currentComment = new Comment(uName,
+                    bugId, remarks);
+            boolean added = bugInfoControl.addComments(currentComment);
+            cancelBtn.setVisible(false);
+            commentBtn.setVisible(false);
+            commentBtn.setDisable(true);
+            comments.requestFocus(); // Make sure it does not jump to the top
+            if (added) {
+                loadComment(currentComment);
             }
+
         });
 
-//        if (!bugReport.getComments().isEmpty())
-//            displayComments.setText(bugInfoControl.displayComments(bugReport.getComments()));           
-//        else
-//            displayComments.setText("");
+        ArrayList<Comment> commentList = bugInfoControl.getComments(bugReport);
+        /* Display the comment related to the bug report */
+        if (commentList.size() > 0) { // check if the list is empty
+            for (Comment c : commentList) {
+                HBox userBox = new HBox();
+                userBox.setId("userCommentBox");
+                Label commentUser = new Label(c.getUsername());
+                commentUser.setId("userCommentLabel");
+                userBox.getChildren().addAll(commentUser);
+                
+                HBox remarksBox = new HBox();
+                remarksBox.setId("remarksBox");
+                Label commentRemarks = new Label(c.getRemarks());
+                remarksBox.getChildren().addAll(commentRemarks);
+                VBox oneComment = new VBox(userBox, remarksBox);
+                oneComment.setId("eachComment");
+                commentDisplay.getChildren().addAll(oneComment);
+                commentDisplay.setSpacing(10);
+            }
+        }
+
         commentSection.setMinWidth(USE_PREF_SIZE);
         commentSection.setSpacing(10);
-        commentSection.getChildren().addAll(comments, newComment, commentBtnBox);
+        commentSection.getChildren().addAll(comments, newComment, commentBtnBox, commentDisplay);
 
+    }
+
+    /* Call after every successful comment added */
+    public void loadComment(Comment com) {
+        HBox userBox = new HBox();
+        userBox.setId("userCommentBox");
+        Label commentUser = new Label(com.getUsername());
+        commentUser.setId("userCommentLabel");
+        userBox.getChildren().addAll(commentUser);
+
+        HBox remarksBox = new HBox();
+        remarksBox.setId("remarksBox");
+        Label commentRemarks = new Label(com.getRemarks());
+        remarksBox.getChildren().addAll(commentRemarks);
+        VBox oneComment = new VBox(userBox, remarksBox);
+        oneComment.setId("eachComment");
+        commentDisplay.getChildren().addAll(oneComment);
     }
 
     public void basicDisplay(BugReport bugReport, User user) {
@@ -379,7 +420,7 @@ public class BugInfoView {
         displayAttachment(user);
         displayComments(bugReport, user);
 
-        gp.setGridLinesVisible(true);
+//        gp.setGridLinesVisible(true);
         gp.setAlignment(Pos.TOP_CENTER);
         gp.add(topBox, 0, 0);
         /* Custom Edit Button Inclusion */

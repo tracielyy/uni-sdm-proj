@@ -14,23 +14,28 @@ public class User {
     private String username; // email
     private String password;
     private Role role;
-
+    private int uId;
     //default constructor
     public User() {
 
     }
 
-    public User(String username, Role role) {
+    public User(int uId, String username, Role role) {
+        this.uId = uId;
         this.username = username;
         this.role = role;
     }
 
-    public User(String username, String password, Role role) {
+    public User(int uId, String username, String password, Role role) {
+        this.uId = uId;
         this.username = username;
         this.password = password;
         this.role = role;
     }
 
+    public void setUID(int uId){
+        this.uId = uId;
+    }
     public void setUsername(String username) {
         this.username = username;
     }
@@ -41,6 +46,9 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+    public int getUID(){
+        return uId;
     }
 
     public String getUsername() {
@@ -112,7 +120,7 @@ public class User {
             rs = stm.executeQuery();
             while (rs.next()) // cursor points to the first row
             {
-                User user = new User(rs.getString("email"), Role.valueOf(rs.getString("role")));
+                User user = new User(rs.getInt("uId"), rs.getString("email"), Role.valueOf(rs.getString("role")));
                 uArrayList.add(user);
             }
         } catch (SQLException ex) {
@@ -146,7 +154,7 @@ public class User {
             rs = stm.executeQuery();
             while (rs.next()) // cursor points to the first row
             {
-                User user = new User(rs.getString("email"), Role.valueOf(rs.getString("role")));
+                User user = new User(rs.getInt("uId"), rs.getString("email"), Role.valueOf(rs.getString("role")));
                 uArrayList.add(user);
             }
         } catch (SQLException ex) {
@@ -178,7 +186,7 @@ public class User {
             rs = stm.executeQuery();
             while (rs.next()) // cursor points to the first row
             {
-                User user = new User(rs.getString("email"), rs.getString("password"), Role.valueOf(rs.getString("role")));
+                User user = new User(rs.getInt("uId"), rs.getString("email"), rs.getString("password"), Role.valueOf(rs.getString("role")));
                 uArrayList.add(user);
             }
         } catch (SQLException ex) {

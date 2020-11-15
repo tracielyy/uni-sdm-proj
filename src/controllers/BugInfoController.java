@@ -12,6 +12,7 @@ import models.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Stack;
 import java.util.concurrent.TimeUnit;
 import javafx.scene.Scene;
 import main.Main;
@@ -58,17 +59,29 @@ public class BugInfoController {
         long daysDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) % 365;
         long hoursDiff = TimeUnit.MILLISECONDS.toHours(timeDiff) % 24;
         long minsDiff = TimeUnit.MILLISECONDS.toMinutes(timeDiff) % 60;
-        if (daysDiff >= 1){
+        if (daysDiff >= 1) {
             duration = (int) daysDiff;
-        }
-        else if(hoursDiff >= 1){
+        } else if (hoursDiff >= 1) {
             duration = (int) hoursDiff;
-        }
-        else{
+        } else {
             duration = (int) minsDiff;
         }
 
         return duration;
+    }
+
+    /* Get Comments related to the bug report */
+    public ArrayList<Comment> getComments(BugReport bugReport) {
+        Comment comment = new Comment();
+        ArrayList<Comment> commentList = comment.retrieveComment(Integer.parseInt(bugReport.getBugId()));
+        return commentList;
+    }
+    
+    /* Add Comments */
+    public boolean addComments(Comment bugComment){
+        Comment comment = new Comment();
+        boolean action = comment.insertComments(bugComment);
+        return action;
     }
 
     //not sure how the database will store multiple values for a single column
