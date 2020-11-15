@@ -3,6 +3,7 @@ package views;
 // project library
 import main.Main;
 import controllers.*;
+import enums.Role;
 
 // java library
 import javafx.scene.control.*;
@@ -25,6 +26,7 @@ public class DocumentationView {
         LoginController loginControl = new LoginController();
         BugReportController bugReportControl = new BugReportController();
         DocumentationController documentControl = new DocumentationController();
+        StatisticsController statsControl = new StatisticsController();
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("Documentation");
@@ -32,14 +34,21 @@ public class DocumentationView {
 
         HBox hb = new HBox(4);
 
-        link = new Hyperlink[3];
+        link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
-        link[2] = new Hyperlink("Logout"); // if user is logged in
+        link[2] = new Hyperlink("Statistics");
+        link[3] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashControl.displayDashboard(user));
-        link[2].setOnAction(e -> loginControl.LogOut());
+        link[2].setOnAction(e -> statsControl.displayReport(user));        
+        link[3].setOnAction(e -> loginControl.LogOut());
+        
+        if(user.getRole() == Role.Triager)
+            link[2].setVisible(true);
+        else
+            link[2].setVisible(false);
 
         hb.getChildren().addAll(link);
 

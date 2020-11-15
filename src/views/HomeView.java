@@ -2,6 +2,7 @@ package views;
 
 // project library
 import controllers.*;
+import enums.Role;
 import javafx.collections.FXCollections;
 import main.Main;
 
@@ -197,7 +198,7 @@ public class HomeView {
         AdvancedSearchController advancedSearchControl = new AdvancedSearchController();
         DocumentationController documentControl = new DocumentationController();
         SearchController searchControl = new SearchController();
-        
+        StatisticsController statsControl = new StatisticsController();
         gp = Main.mainGrid(); // create default grid
 
         // Icon and Logo
@@ -208,17 +209,20 @@ public class HomeView {
 
         HBox hb = new HBox(4);
 
-        link = new Hyperlink[2];
+        link = new Hyperlink[3];
         link[0] = new Hyperlink("Dashboard");
-        link[1] = new Hyperlink("Logout");
+        link[1] = new Hyperlink("Statistics");
+        link[2] = new Hyperlink("Logout"); // if user is logged in
 
-        link[0].setOnAction(e -> {
-            dashboardControl.displayDashboard(user);
-        });
-        link[1].setOnAction(e -> {
-            loginControl.LogOut();
-        });
+        link[0].setOnAction(e -> dashboardControl.displayDashboard(user)); // dashboard page
+        link[1].setOnAction(e -> statsControl.displayReport(user));
+        link[2].setOnAction(e -> loginControl.LogOut());
 
+        if(user.getRole() == Role.Triager)
+            link[1].setVisible(true);
+        else
+            link[1].setVisible(false);
+        
         hb.getChildren().addAll(link);
         hb.setAlignment(Pos.CENTER);
         hb.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft

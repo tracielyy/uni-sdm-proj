@@ -26,10 +26,11 @@ public class DashboardView {
     HomeController homeControl = new HomeController();
     LoginController loginControl = new LoginController();
     DashboardController dashboardControl = new DashboardController();
+    StatisticsController statsControl = new StatisticsController();
 
     private HBox linkBox = new HBox(); // contain hyperlinks
     private HBox topBox = new HBox(); // contain linkBox and the label
-    private Hyperlink link[] = new Hyperlink[2]; // navigation links
+    private Hyperlink link[] = new Hyperlink[3]; // navigation links
     private Label dashboardLabel;
 
     /* Table Display */
@@ -50,9 +51,17 @@ public class DashboardView {
         /* Navigation and Label */
         dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         link[0] = new Hyperlink("Home");
-        link[1] = new Hyperlink("Logout");
+        link[1] = new Hyperlink("Statistics");
+        link[2] = new Hyperlink("Logout");
+        
         link[0].setOnAction(e -> homeControl.displayHome(user));
-        link[1].setOnAction(e -> loginControl.LogOut());
+        link[1].setOnAction(e -> statsControl.displayReport(user));
+        link[2].setOnAction(e -> loginControl.LogOut());
+        
+        if(user.getRole() == Role.Triager)
+            link[1].setVisible(true);
+        else
+            link[1].setVisible(false);
         linkBox.getChildren().addAll(link);
         linkBox.setAlignment(Pos.BOTTOM_CENTER);
         topBox.getChildren().addAll(dashboardLabel, linkBox);

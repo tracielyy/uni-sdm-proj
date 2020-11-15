@@ -4,6 +4,7 @@ import main.Main;
 import controllers.*;
 
 import enums.Category;
+import enums.Role;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -40,17 +41,25 @@ public class BugReportView {
         DashboardController dashboardControl = new DashboardController();
         LoginController loginControl = new LoginController();
         BugReportController bugReportControl = new BugReportController();
+        StatisticsController statsControl = new StatisticsController();
         gp = Main.mainGrid(); // create default grid
         HBox hb = new HBox(4);
 
-        link = new Hyperlink[3];
+        link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
-        link[2] = new Hyperlink("Logout"); // if user is logged in
+        link[2] = new Hyperlink("Statistics");
+        link[3] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
-        link[2].setOnAction(e -> loginControl.LogOut());
+        link[2].setOnAction(e -> statsControl.displayReport(user));        
+        link[3].setOnAction(e -> loginControl.LogOut());
+        
+        if(user.getRole() == Role.Triager)
+            link[2].setVisible(true);
+        else
+            link[2].setVisible(false);
 
         hb.getChildren().addAll(link);
 
@@ -111,19 +120,26 @@ public class BugReportView {
         DashboardController dashboardControl = new DashboardController();
         LoginController loginControl = new LoginController();
         BugReportController bugReportControl = new BugReportController();
+        StatisticsController statsControl = new StatisticsController();
         gp = Main.mainGrid(); // create default grid
         HBox hb = new HBox(4);
         HBox buttonBox = new HBox(2);
 
         /* Navigation */
-        link = new Hyperlink[3];
+        link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
-        link[2] = new Hyperlink("Logout"); // if user is logged in
+        link[2] = new Hyperlink("Statistics");
+        link[3] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
-        link[2].setOnAction(e -> loginControl.LogOut());
+        link[2].setOnAction(e -> statsControl.displayReport(user));
+        if(user.getRole() != Role.Triager)
+        {
+            link[2].setVisible(false);
+        }
+        link[3].setOnAction(e -> loginControl.LogOut());
 
         hb.getChildren().addAll(link);
 
