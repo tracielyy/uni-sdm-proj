@@ -72,7 +72,7 @@ public class HomeView {
 
         hb.getChildren().addAll(link);
         hb.setAlignment(Pos.CENTER);
-        hb.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
+        hb.setPadding(new Insets(0, 10, 0, 0)); // TopRightBottomLeft
 
         String btnId = "btnId";
         //create icons for documentation, advanced search and submit new bug
@@ -279,24 +279,24 @@ public class HomeView {
         searchBar.setMaxWidth(300);
 
 //         call Search View
-        
-
+       Label note = new Label();
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
                 if (k.getCode().equals(KeyCode.ENTER)) {
                     if (searchOption.getValue() != null && !searchOption.getValue().toString().isEmpty()){
                         searchControl.displaySearch(user, searchBar.getText(), searchOption.getValue().toString()); 
                     }
-                    else {
-                        Label note = new Label("Please select a search option");
-                        note.setTextFill(Color.RED);
-                        note.setVisible(true);
-
-                        row3.getChildren().add(note);
-                        row3.setAlignment(Pos.CENTER);
+                    else {                      
+                            note.setTextFill(Color.RED);
+                            note.setText("Please Select a Search option");
+                            note.setVisible(true);
+                            row3.getChildren().add(note);
+                            row3.setAlignment(Pos.CENTER);
                     }
+                    
                 }
             }
+           
         };
         searchBar.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
         
