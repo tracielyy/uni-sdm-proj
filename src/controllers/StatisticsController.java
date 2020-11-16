@@ -10,6 +10,7 @@ import main.Main;
 import entities.User;
 import boundaries.StatisticsView;
 import java.util.ArrayList;
+import entities.BugReport;
 
 public class StatisticsController
 {
@@ -21,7 +22,8 @@ public class StatisticsController
         Main.getStage().setScene(reportScene);
     }
 
-//    public ArrayList getStats(String query){
-//        
-//    }
+    public ArrayList getStats(String query){
+        BugReport bugReport = new BugReport();
+        return bugReport.getStats(query);
+    }
 }
