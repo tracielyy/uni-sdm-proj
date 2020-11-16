@@ -1,6 +1,7 @@
 package controllers;
 
 import boundaries.BugInfoView;
+import entities.Attachment;
 import entities.User;
 import entities.BugReport;
 import entities.Comment;
@@ -24,9 +25,7 @@ public class BugInfoController {
     private int width = 900;
     private int height = 500;
     private Scene BugInfoScene;
-
-    private ArrayList<String> allComments = new ArrayList<>();
-
+    
     /* Display Non Editable Information */
     public void displayBugInfo(BugReport bugReport, User user) {
         BugInfoView bugInfoView = new BugInfoView();
@@ -83,8 +82,14 @@ public class BugInfoController {
         return output;
     }
 
-    public void uploadFile() {
-
+    public void uploadFile(Attachment a) {
+        a.insertAttachment(a);
+    }
+    
+    public ArrayList<Attachment> getAttachmentList(BugReport bugReport){
+        Attachment a = new Attachment();
+        ArrayList<Attachment> attachList = a.getBugAttachment(Integer.valueOf(bugReport.getBugId()));
+        return attachList;
     }
 
     /* Get Comments related to the bug report */
@@ -96,8 +101,7 @@ public class BugInfoController {
 
     /* Add Comments */
     public boolean addComments(Comment bugComment) {
-        Comment comment = new Comment();
-        boolean action = comment.insertComments(bugComment);
+        boolean action = bugComment.insertComments(bugComment);
         return action;
     }
 
@@ -107,28 +111,4 @@ public class BugInfoController {
         return user.retrieveRole(username);
     }
 
-    //not sure how the database will store multiple values for a single column
-    //online says is better to have another table for comments and linked to bug report table
-    /* not working at the moment */
-//    private void getComments(String comments)
-//    {
-//        String[] split = comments.split(",");
-//        for (int i = 0; i < split.length; i++)
-//            allComments.add(split[i]);
-//    }
-//    public void storeNewComment(String s)
-//    {
-//        allComments.add(s);
-//    }    
-//    public String displayComments(String comments)
-//    {
-//        getComments(comments);
-//        StringBuilder sb = new StringBuilder();
-//        for (int i = 0; i < allComments.size(); i++)
-//        {
-//            sb.append(allComments.get(i));
-//            sb.append("\n");
-//        }
-//        return sb.toString();
-//    }
 }

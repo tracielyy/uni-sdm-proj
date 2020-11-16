@@ -5,37 +5,20 @@ import entities.BugReport;
 import entities.Comment;
 import main.Main;
 import controllers.*;
+import entities.Attachment;
 import enums.Role;
 import java.io.File;
 import java.text.ParseException;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.Stack;
-import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
-
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.event.EventType;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -91,6 +74,7 @@ public class BugInfoView {
 
     /* Attachment */
     VBox attachmentSection = new VBox();
+    VBox attachmentDisplay = new VBox();
 
     /* Comments */
     VBox commentSection = new VBox();
@@ -273,16 +257,18 @@ public class BugInfoView {
     }
 
     /* Display Attachment Section */
-    public void displayAttachment(User user) {
+    public void displayAttachment(BugReport bugReport, User user) {
         Label attachment = new Label("Attachments");
         attachment.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         HBox attachBox = new HBox();
         Button attachBtn = new Button("Add New File");
-        VBox attachedFile = new VBox();
+        VBox attachedFile = new VBox(); // contain all the attachment objects
 
         Label fileName = new Label();
+        HBox fileBox = new HBox();
         /* Open up the file explorer */
         attachBtn.setOnAction(e -> {
+            fileName.setText("");  // clear the text
             FileChooser fileUpload = new FileChooser();
             fileUpload.setTitle("Upload Attachment"); // title of the file explorer
             fileUpload.getExtensionFilters().addAll(
@@ -290,20 +276,67 @@ public class BugInfoView {
                     new FileChooser.ExtensionFilter("Image Files", "*.jpg", "*.png")
             );
             File file = fileUpload.showOpenDialog(new Stage());
-            fileName.setText(file.getAbsolutePath() + " selected");
-            /* Less than 60 kb file size */
-           if ((double) file.length() / 1024 < 60){
-               
-           }
+            // Check if there is file choosen from the file explorer
+            try {
+                fileName.setText(file.getName() + " successfully uploaded");
+                Attachment txtFile = new Attachment(file.getName(), user.getUsername(), Integer.parseInt(bugReport.getBugId()));
+                bugInfoControl.uploadFile(txtFile);
+                loadAttachment(txtFile);
+            } catch (NullPointerException ex) {
+                fileName.setText("No File Selected");
+            }
+//            /* Less than 60 kb file size */
+//           if ((double) file.length() / 1024 < 60){
+//               
+//           }
 
         });
-        attachBox.getChildren().addAll(attachBtn,fileName);
+        fileBox.getChildren().addAll(fileName);
+        fileBox.setAlignment(Pos.CENTER);
+        attachBox.getChildren().addAll(attachBtn, fileBox);
         attachBox.setSpacing(10);
-        
-//        attachedFile.getChildren().addAll();
+
+        // Display All the Attachments
+        ArrayList<Attachment> attachList = bugInfoControl.getAttachmentList(bugReport);
+        /* Display the attachment related to the bug report */
+        if (attachList.size() > 0) { // check if the list is empty
+            for (Attachment a : attachList) {
+                String username = a.getUsername();
+                Label theFileName = new Label(a.getFileName());
+                theFileName.setId("fileName");
+                Label userLabel = new Label(" by " + username);
+                userLabel.setId("userLabel");
+                // Attachment file name
+
+                // Add all to the each comment box
+                HBox oneAttachment = new HBox();
+                oneAttachment.getChildren().addAll(theFileName, userLabel);
+                oneAttachment.setId("oneAttachment");
+                attachmentDisplay.getChildren().addAll(oneAttachment);
+                attachmentDisplay.setSpacing(2);
+            }
+        }
+
         attachmentSection.setSpacing(10);
         attachmentSection.setMinWidth(USE_PREF_SIZE); // prevent ellipsis
-        attachmentSection.getChildren().addAll(attachment, attachBox, attachedFile);
+        attachmentSection.getChildren().addAll(attachment, attachBox, attachmentDisplay);
+    }
+    // Load attachment after each upload
+
+    public void loadAttachment(Attachment a) {
+        String username = a.getUsername();
+        Label theFileName = new Label(a.getFileName());
+        theFileName.setId("fileName");
+        Label userLabel = new Label(" by " + username);
+        userLabel.setId("userLabel");
+        // Attachment file name
+
+        // Add all to the each comment box
+        HBox oneAttachment = new HBox();
+        oneAttachment.getChildren().addAll(theFileName, userLabel);
+        oneAttachment.setId("oneAttachment");
+        attachmentDisplay.getChildren().addAll(oneAttachment);
+
     }
 
     /* Display Bug Info */
@@ -422,27 +455,31 @@ public class BugInfoView {
         if (commentList.size() > 0) { // check if the list is empty
             for (Comment c : commentList) {
                 String cName = c.getUsername();
-
+                // Username
                 HBox userBox = new HBox();
                 userBox.setId("userCommentBox");
                 Label commentUser = new Label(cName);
                 commentUser.setId("userCommentLabel");
+
+                // User Role
                 Label commentRole = new Label(bugInfoControl.getUserRole(cName).name());
                 commentRole.setId("commentRole");
                 userBox.getChildren().addAll(commentUser, commentRole);
                 userBox.setSpacing(10);
 
+                // Comment remarks
                 HBox remarksBox = new HBox();
                 remarksBox.setId("remarksBox");
                 Label commentRemarks = new Label(c.getRemarks());
                 remarksBox.getChildren().addAll(commentRemarks);
+
+                // Add all to the each comment box
                 VBox oneComment = new VBox(userBox, remarksBox);
                 oneComment.setId("eachComment");
                 commentDisplay.getChildren().addAll(oneComment);
                 commentDisplay.setSpacing(10);
             }
         }
-
         commentSection.setMinWidth(USE_PREF_SIZE);
         commentSection.setSpacing(10);
         commentSection.getChildren().addAll(comments, newComment, commentBtnBox, commentDisplay);
@@ -478,7 +515,7 @@ public class BugInfoView {
         displayCategory(bugReport);
         displayPeople(bugReport);
         displayDetails(bugReport, user);
-        displayAttachment(user);
+        displayAttachment(bugReport, user);
         displayComments(bugReport, user);
 
 //        gp.setGridLinesVisible(true);
@@ -516,7 +553,6 @@ public class BugInfoView {
         return scrollInfoView;
     }
 
-
     /* Developer and Reviewer */
     public ScrollPane BugInfo(BugReport bugReport, User user) {
         displayNormalNavi(user);
@@ -527,5 +563,4 @@ public class BugInfoView {
         //used when searching for bug reports
         return scrollInfoView;
     }
-
 }

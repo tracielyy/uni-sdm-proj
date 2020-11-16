@@ -115,3 +115,18 @@
     -fx-padding:10;
 }
 
+/* Attachment */
+#fileName{
+    -fx-text-fill: turquoise;
+    -fx-font-weight:bold;
+}
+#userLabel{
+    -fx-text-fill: white;
+}
+#oneAttachment{
+    -fx-padding: 10;
+    -fx-border-color: gray;
+    -fx-background-color: gray;
+    -fx-border-radius:5;
+    -fx-background-radius:5;
+}

@@ -157,9 +157,9 @@ public class BugEditView {
         idBox.getChildren().addAll(idLbl, id);
         HBox dateBox = new HBox();
 
-        Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()) + " day(s) ago");
+        Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()));
         if (bugReport.getDateClosed() != null) {
-            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()) + " day(s) ago");
+            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()) );
             dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
         } else {
             dateBox.getChildren().addAll(openDateLbl);
@@ -435,7 +435,6 @@ public class BugEditView {
 
     /* Reviewer Editable Bug Information UI */
     public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
-        currentEditReport = new BugReport(bugReport);
         /* --------------- Custom --------------- */
         displayCategory(bugReport);
         displayPeople(bugReport, user);
