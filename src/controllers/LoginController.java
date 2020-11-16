@@ -1,6 +1,6 @@
 package controllers;
 
-import models.User;
+import entities.User;
 import enums.Role;
 
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import main.Main;
-import views.LoginView;
+import boundaries.LoginView;
 
 public class LoginController {
 

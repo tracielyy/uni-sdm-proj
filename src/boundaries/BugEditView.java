@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package views;
+package boundaries;
 
 import controllers.*;
 import enums.BugStatus;
@@ -32,8 +32,8 @@ import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 import main.Main;
-import models.BugReport;
-import models.User;
+import entities.BugReport;
+import entities.User;
 
 /**
  *

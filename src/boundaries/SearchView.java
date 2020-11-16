@@ -3,13 +3,13 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package views;
+package boundaries;
 
 import controllers.*;
 import enums.Role;
 import main.Main;
-import models.User;
-import models.BugReport;
+import entities.User;
+import entities.BugReport;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

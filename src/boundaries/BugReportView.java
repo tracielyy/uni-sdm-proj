@@ -1,4 +1,4 @@
-package views;
+package boundaries;
 
 import main.Main;
 import controllers.*;
@@ -18,7 +18,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.geometry.Pos;
-import models.User;
+import entities.User;
 
 public class BugReportView {
 

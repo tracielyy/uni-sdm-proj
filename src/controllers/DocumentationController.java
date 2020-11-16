@@ -5,10 +5,10 @@
  */
 package controllers;
 
+import boundaries.DocumentationView;
 import javafx.scene.Scene;
 import main.Main;
-import models.User;
-import views.*;
+import entities.User;
 
 /**
  *

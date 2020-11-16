@@ -1,5 +1,5 @@
 
-package models;
+package entities;
 
 import javafx.event.EventHandler;
 import javafx.scene.control.TableCell;

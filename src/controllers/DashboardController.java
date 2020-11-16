@@ -2,9 +2,9 @@ package controllers;
 
 import javafx.scene.Scene;
 import main.Main;
-import models.User;
-import models.BugReport;
-import views.DashboardView;
+import entities.User;
+import entities.BugReport;
+import boundaries.DashboardView;
 import enums.Role;
 import java.util.ArrayList;
 

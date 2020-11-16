@@ -1,5 +1,9 @@
 package controllers;
 
+import boundaries.BugInfoView;
+import entities.User;
+import entities.BugReport;
+import entities.Comment;
 import enums.BugStatus;
 import enums.Category;
 import enums.Classification;
@@ -7,8 +11,6 @@ import enums.Role;
 import enums.Priority;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import views.*;
-import models.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;

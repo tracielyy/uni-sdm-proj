@@ -8,8 +8,8 @@ package controllers;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import main.Main;
-import models.User;
-import views.StatisticsView;
+import entities.User;
+import boundaries.StatisticsView;
 
 public class StatisticsController
 {

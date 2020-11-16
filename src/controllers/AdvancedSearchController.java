@@ -5,14 +5,14 @@
  */
 package controllers;
 
+import boundaries.AdvancedSearchView;
 import enums.*;
-import views.*;
 import main.Main;
-import models.BugReport;
+import entities.BugReport;
 import javafx.scene.Scene;
 import java.util.ArrayList;
 import java.util.HashSet;
-import models.User;
+import entities.User;
 
 /**
  *

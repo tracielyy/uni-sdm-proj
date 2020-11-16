@@ -1,8 +1,9 @@
 package controllers;
 
+import boundaries.BugReportView;
+import entities.User;
+import entities.BugReport;
 import enums.*;
-import models.*;
-import views.*;
 import main.Main;
 import javafx.scene.Scene;
 import javafx.scene.control.*;

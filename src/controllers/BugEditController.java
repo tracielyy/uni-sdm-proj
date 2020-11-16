@@ -19,10 +19,10 @@ import java.util.HashSet;
 import java.util.List;
 import javafx.scene.Scene;
 import main.Main;
-import models.BugReport;
-import models.User;
-import views.BugEditView;
-import views.BugInfoView;
+import entities.BugReport;
+import entities.User;
+import boundaries.BugEditView;
+import boundaries.BugInfoView;
 
 /**
  *

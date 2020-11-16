@@ -1,4 +1,4 @@
-package models;
+package entities;
 
 import enums.Role;
 import java.sql.Connection;

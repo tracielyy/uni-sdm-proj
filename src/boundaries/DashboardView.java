@@ -1,8 +1,9 @@
-package views;
+package boundaries;
 
+import entities.User;
+import entities.BugReport;
 import controllers.*;
 import enums.Role;
-import models.*;
 import main.Main;
 
 import javafx.event.EventHandler;

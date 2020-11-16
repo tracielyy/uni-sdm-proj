@@ -1,4 +1,4 @@
-package views;
+package boundaries;
 
 // project library
 import main.Main;
@@ -12,7 +12,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
-import models.User;
+import entities.User;
 
 public class DocumentationView {
     

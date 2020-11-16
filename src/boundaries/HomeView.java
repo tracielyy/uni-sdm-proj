@@ -1,4 +1,4 @@
-package views;
+package boundaries;
 
 // project library
 import controllers.*;
@@ -24,7 +24,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
-import models.User;
+import entities.User;
 
 // Home Page UI
 public class HomeView {

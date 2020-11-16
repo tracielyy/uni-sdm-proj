@@ -1,4 +1,4 @@
-package views;
+package boundaries;
 
 // project library
 import controllers.*;

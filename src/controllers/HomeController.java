@@ -5,14 +5,14 @@
  */
 package controllers;
 
+import boundaries.HomeView;
+import entities.User;
 import enums.Role;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import main.Main;
-import views.*;
-import models.*;
 
 /**
  *

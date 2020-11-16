@@ -6,9 +6,9 @@
 package controllers;
 
 import java.util.ArrayList;
-import models.BugReport;
-import models.User;
-import views.SearchView;
+import entities.BugReport;
+import entities.User;
+import boundaries.SearchView;
 import javafx.scene.Scene;
 import main.Main;
 import javafx.scene.control.Hyperlink;

@@ -1,4 +1,4 @@
-package views;
+package boundaries;
 
 // project library
 import main.Main;
@@ -17,7 +17,7 @@ import javafx.collections.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.paint.Color;
-import models.User;
+import entities.User;
 
 public class AdvancedSearchView {
 

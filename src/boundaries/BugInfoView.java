@@ -1,9 +1,12 @@
-package views;
+package boundaries;
 
+import entities.User;
+import entities.BugReport;
+import entities.Comment;
 import main.Main;
-import models.*;
 import controllers.*;
 import enums.Role;
+import java.io.File;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -22,9 +25,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Background;
@@ -211,7 +218,7 @@ public class BugInfoView {
         detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
     }
 
-        /* Display Triager's UI Navigation */
+    /* Display Triager's UI Navigation */
     public void displayNormalNavi(User user) {
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
@@ -222,7 +229,6 @@ public class BugInfoView {
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
         link[2].setOnAction(e -> loginControl.LogOut());
-
 
         linkBox.getChildren().addAll(link);
         linkBox.setMinWidth(USE_PREF_SIZE);
@@ -237,11 +243,7 @@ public class BugInfoView {
         topBox.setSpacing(400);
         topBox.getChildren().addAll(titleLbl, linkBox);
     }
-    
-    
-    
-    
-    
+
     /* Display Triager's UI Navigation */
     public void displayTriagerNavi(User user) {
         link = new Hyperlink[4];
@@ -255,7 +257,6 @@ public class BugInfoView {
         link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
         link[2].setOnAction(e -> statsControl.displayReport(user));
         link[3].setOnAction(e -> loginControl.LogOut());
-
 
         linkBox.getChildren().addAll(link);
         linkBox.setMinWidth(USE_PREF_SIZE);
@@ -275,22 +276,30 @@ public class BugInfoView {
     public void displayAttachment(User user) {
         Label attachment = new Label("Attachments");
         attachment.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
-        Button attachFile = new Button("Add New File");
+        HBox attachBox = new HBox();
+        Button attachBtn = new Button("Add New File");
+        VBox attachedFile = new VBox();
 
+        Label fileName = new Label();
         /* Open up the file explorer */
-        attachFile.setOnAction(e -> {
+        attachBtn.setOnAction(e -> {
             FileChooser fileUpload = new FileChooser();
             fileUpload.setTitle("Upload Attachment"); // title of the file explorer
-            fileUpload.showOpenDialog(new Stage());
             fileUpload.getExtensionFilters().addAll(
                     new FileChooser.ExtensionFilter("Text Files", "*.txt"),
                     new FileChooser.ExtensionFilter("Image Files", "*.jpg", "*.png")
             );
-        });
+            File file = fileUpload.showOpenDialog(new Stage());
+            fileName.setText(file.getAbsolutePath() + " selected");
 
+        });
+        attachBox.getChildren().addAll(attachBtn,fileName);
+        attachBox.setSpacing(10);
+        
+//        attachedFile.getChildren().addAll();
         attachmentSection.setSpacing(10);
         attachmentSection.setMinWidth(USE_PREF_SIZE); // prevent ellipsis
-        attachmentSection.getChildren().addAll(attachment, attachFile);
+        attachmentSection.getChildren().addAll(attachment, attachBox, attachedFile);
     }
 
     /* Display Bug Info */
@@ -495,14 +504,14 @@ public class BugInfoView {
     }
 
     /* Triager */
-    public ScrollPane TriagerBugInfo(BugReport bugReport, User user){
+    public ScrollPane TriagerBugInfo(BugReport bugReport, User user) {
         displayTriagerNavi(user);
         editButton(bugReport, user);
-        basicDisplay(bugReport,user);
+        basicDisplay(bugReport, user);
         gp.add(editBtnBox, 0, 1);
         return scrollInfoView;
     }
-    
+
 
     /* Developer and Reviewer */
     public ScrollPane BugInfo(BugReport bugReport, User user) {
