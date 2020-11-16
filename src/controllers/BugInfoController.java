@@ -33,6 +33,8 @@ public class BugInfoController {
                 BugInfoScene = new Scene(bugInfoView.ReporterBugInfo(bugReport, user), width, height);
                 break;
             case Triager:
+                BugInfoScene = new Scene(bugInfoView.TriagerBugInfo(bugReport, user), width, height);
+                break;
             case Reviewer:
             case Developer:
                 BugInfoScene = new Scene(bugInfoView.BugInfo(bugReport, user), width, height);

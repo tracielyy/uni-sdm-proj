@@ -211,8 +211,39 @@ public class BugInfoView {
         detailSection.getChildren().addAll(detail, bugStatusBox, descriptionBox);
     }
 
-    /* Display UI Navigation */
-    public void displayTitleNavigation(User user) {
+        /* Display Triager's UI Navigation */
+    public void displayNormalNavi(User user) {
+        link = new Hyperlink[3];
+        link[0] = new Hyperlink("Home");
+        link[1] = new Hyperlink("Dashboard");
+        link[2] = new Hyperlink("Logout");
+
+        /* ActionEvents */
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
+        link[2].setOnAction(e -> loginControl.LogOut());
+
+
+        linkBox.getChildren().addAll(link);
+        linkBox.setMinWidth(USE_PREF_SIZE);
+        linkBox.setAlignment(Pos.BOTTOM_CENTER);
+
+        /* Header */
+        topBox = new HBox();
+        titleLbl = new Label("Bug Information");
+        titleLbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+        titleLbl.setMinWidth(USE_PREF_SIZE);
+
+        topBox.setSpacing(400);
+        topBox.getChildren().addAll(titleLbl, linkBox);
+    }
+    
+    
+    
+    
+    
+    /* Display Triager's UI Navigation */
+    public void displayTriagerNavi(User user) {
         link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -225,11 +256,6 @@ public class BugInfoView {
         link[2].setOnAction(e -> statsControl.displayReport(user));
         link[3].setOnAction(e -> loginControl.LogOut());
 
-        if (user.getRole() == Role.Triager) {
-            link[2].setVisible(true);
-        } else {
-            link[2].setVisible(false);
-        }
 
         linkBox.getChildren().addAll(link);
         linkBox.setMinWidth(USE_PREF_SIZE);
@@ -256,6 +282,10 @@ public class BugInfoView {
             FileChooser fileUpload = new FileChooser();
             fileUpload.setTitle("Upload Attachment"); // title of the file explorer
             fileUpload.showOpenDialog(new Stage());
+            fileUpload.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("Text Files", "*.txt"),
+                    new FileChooser.ExtensionFilter("Image Files", "*.jpg", "*.png")
+            );
         });
 
         attachmentSection.setSpacing(10);
@@ -431,7 +461,7 @@ public class BugInfoView {
         gp = Main.mainGrid();
 
         displayBugInfo(bugReport);
-        displayTitleNavigation(user); // Scene title and navigation
+//        displayTitleNavigation(user); // Scene title and navigation
         displayCategory(bugReport);
         displayPeople(bugReport);
         displayDetails(bugReport, user);
@@ -457,14 +487,26 @@ public class BugInfoView {
         scrollInfoView.setContent(gp);
     }
 
+    /* Reporter */
     public ScrollPane ReporterBugInfo(BugReport bugReport, User user) {
+        displayNormalNavi(user);
         basicDisplay(bugReport, user);
         return scrollInfoView;
     }
 
+    /* Triager */
+    public ScrollPane TriagerBugInfo(BugReport bugReport, User user){
+        displayTriagerNavi(user);
+        editButton(bugReport, user);
+        basicDisplay(bugReport,user);
+        gp.add(editBtnBox, 0, 1);
+        return scrollInfoView;
+    }
+    
 
-    /* BugInfo Layout with Edit Function */
+    /* Developer and Reviewer */
     public ScrollPane BugInfo(BugReport bugReport, User user) {
+        displayNormalNavi(user);
         editButton(bugReport, user);
         basicDisplay(bugReport, user);
         gp.add(editBtnBox, 0, 1);

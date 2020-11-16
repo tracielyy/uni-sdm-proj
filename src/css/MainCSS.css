@@ -14,6 +14,11 @@
 
 }
 
+/* Special Customisation for dashboard links */
+#tableLink{
+    -fx-text-fill: teal;
+}
+
 .text-field 
 {
     -fx-background-radius: 10;  /* for rounded textbox */

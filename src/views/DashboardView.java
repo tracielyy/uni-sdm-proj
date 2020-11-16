@@ -30,8 +30,8 @@ public class DashboardView {
     StatisticsController statsControl = new StatisticsController();
 
     private HBox linkBox = new HBox(); // contain hyperlinks
+    private Hyperlink link[];
     private HBox topBox = new HBox(); // contain linkBox and the label
-    private Hyperlink link[] = new Hyperlink[3]; // navigation links
     private Label dashboardLabel;
 
     /* Table Display */
@@ -44,12 +44,10 @@ public class DashboardView {
     TableColumn dateReportedCol = new TableColumn("Date Reported");
     TableColumn developerCol = new TableColumn("Developer");
 
-    public void displayDefault(User user) {
-        table.setPrefWidth(800);
-        gp = Main.mainGrid();  // default main gridpane
-        linkBox.setSpacing(20); // set link container gap
-
+    public void displayTriagerNavi(User user) {
         /* Navigation and Label */
+        link = new Hyperlink[3]; // navigation links
+
         dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Statistics");
@@ -59,18 +57,37 @@ public class DashboardView {
         link[1].setOnAction(e -> statsControl.displayReport(user));
         link[2].setOnAction(e -> loginControl.LogOut());
 
-        /* Statistic only visible for triager */
-        if (user.getRole() == Role.Triager) {
-            link[1].setVisible(true);
-        } else {
-            link[1].setVisible(false);
-        }
         linkBox.getChildren().addAll(link);
         linkBox.setMinWidth(USE_PREF_SIZE);
         linkBox.setAlignment(Pos.BOTTOM_CENTER);
         topBox.getChildren().addAll(dashboardLabel, linkBox);
         topBox.setSpacing(450);
 
+    }
+
+    /* Without the statistic report navigation link */
+    public void displayNormalNavi(User user) {
+        /* Navigation and Label */
+        link = new Hyperlink[2]; // navigation links
+
+        dashboardLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+        link[0] = new Hyperlink("Home");
+        link[1] = new Hyperlink("Logout");
+
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> loginControl.LogOut());
+
+        linkBox.getChildren().addAll(link);
+        linkBox.setMinWidth(USE_PREF_SIZE);
+        linkBox.setAlignment(Pos.BOTTOM_CENTER);
+        topBox.getChildren().addAll(dashboardLabel, linkBox);
+        topBox.setSpacing(450);
+    }
+
+    public void displayDefault(User user) {
+        table.setPrefWidth(800);
+        gp = Main.mainGrid();  // default main gridpane
+        linkBox.setSpacing(20); // set link container gap
 
         /* Table Fields */
         bugIdCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("bugId"));
@@ -92,6 +109,7 @@ public class DashboardView {
                             setGraphic(null);
                             setText(null);
                         } else {
+                            link.setId("tableLink");
                             link.setOnAction(event -> {
                                 BugReport bugReport = getTableView().getItems().get(getIndex());
                                 bugInfoControl.displayBugInfo(bugReport, user);
@@ -114,9 +132,13 @@ public class DashboardView {
     /* Reporter's Dashboard */
     public GridPane reporterDashboard(User user) {
         BugReportController bugReportControl = new BugReportController();
+        /* Title */
+        dashboardLabel = new Label("Bugs reported by you");
+
+        /* Navigation*/
+        displayNormalNavi(user);
 
         /* Table initialise */
-        dashboardLabel = new Label("Bugs reported by you");
         assignedToCol = new TableColumn("Assigned To");
         displayDefault(user);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol, statusCol, assignedToCol, dateReportedCol);
@@ -136,9 +158,13 @@ public class DashboardView {
 
     /* Developer's Dashboard */
     public GridPane developerDashboard(User user) {
+        /* Title */
+        dashboardLabel = new Label("Bugs assigned to you");
+
+        /* Navigation */
+        displayNormalNavi(user);
 
         /* Table initialise */
-        dashboardLabel = new Label("Bugs assigned to you");
         assignedToCol = new TableColumn("Assigned To");
         displayDefault(user);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol, statusCol, assignedToCol, dateReportedCol);
@@ -151,9 +177,13 @@ public class DashboardView {
 
     /* Triager's Dashboard */
     public GridPane triagerDashboard(User user) {
+        /* Title */
+        dashboardLabel = new Label("Bugs reported");
+
+        /* Navigation */
+        displayTriagerNavi(user);
 
         /* Table initialise */
-        dashboardLabel = new Label("Bugs reported");
         assignedToCol = new TableColumn("Assigned To");
         assignedToCol.setOnEditCommit(new EventHandler<CellEditEvent<BugReport, String>>() {
             @Override
@@ -174,9 +204,13 @@ public class DashboardView {
 
     /* Reviewer's Dashboard */
     public GridPane reviewerDashboard(User user) {
+        /* Title */
+        dashboardLabel = new Label("Bugs reported");
+
+        /* Navigation and Title */
+        displayNormalNavi(user);
 
         /* Table initialise */
-        dashboardLabel = new Label("Bugs reported");
         assignedToCol = new TableColumn("Assigned To");
         displayDefault(user);
         table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol, statusCol, assignedToCol, dateReportedCol);
