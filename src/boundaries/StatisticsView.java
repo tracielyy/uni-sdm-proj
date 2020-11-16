@@ -121,7 +121,10 @@ public class StatisticsView
         TableColumn monthCol = new TableColumn("Month");
         TableColumn numberCol = new TableColumn("Number of Bugs Reported");
         
-        statsTable.getColumns().addAll(monthCol, numberCol);        
+        statsTable.getColumns().addAll(monthCol, numberCol);     
+        String statement = "SELECT DATE(DATE_FORMAT(dateReported, '%Y-%m-01')) AS month_beginning, COUNT(*) AS total_bugs FROM BugReports GROUP BY DATE(DATE_FORMAT(dateReported, '%Y-%m-01')) ORDER BY DATE(DATE_FORMAT(dateReported, '%Y-%m-01'));";
+        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
+        //statsTable.setItems(data);
    }
     
     public void weeklyBugFixedStat()
@@ -132,6 +135,9 @@ public class StatisticsView
         TableColumn numberCol = new TableColumn("Number of Bugs Fixed");
         
         statsTable.getColumns().addAll(weekCol, numberCol);
+        String statement = "SELECT FROM_DAYS(TO_DAYS(dateReported) -MOD(TO_DAYS(dateReported) -1, 7)) AS week_beginning, COUNT(*) AS total_bugs FROM BugReports GROUP BY FROM_DAYS(TO_DAYS(dateReported) -MOD(TO_DAYS(dateReported) -1, 7)) ORDER BY FROM_DAYS(TO_DAYS(dateReported) -MOD(TO_DAYS(dateReported) -1, 7));";
+        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
+        //statsTable.setItems(data);
     }
     
     public void bestReporter()
@@ -142,6 +148,9 @@ public class StatisticsView
         TableColumn numberCol = new TableColumn("Number of Bugs Reported");
         
         statsTable.getColumns().addAll(nameCol, numberCol);
+        String statement = "SELECT reporter, COUNT(*) AS total_bugs FROM BugReports GROUP BY reporter ORDER By total_bugs DESC;";
+        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
+        //statsTable.setItems(data);
     }
     
     public void bestDeveloper()
@@ -152,5 +161,8 @@ public class StatisticsView
         TableColumn numberCol = new TableColumn("Number of Bugs Fixed");
         
         statsTable.getColumns().addAll(nameCol, numberCol);
+        String statement = "SELECT developer, COUNT(*) AS total_bugs FROM BugReports GROUP BY developer ORDER By total_bugs DESC;";
+        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
+        //statsTable.setItems(data);
     }
 }

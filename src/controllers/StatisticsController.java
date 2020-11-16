@@ -6,10 +6,10 @@
 package controllers;
 
 import javafx.scene.Scene;
-import javafx.scene.layout.VBox;
 import main.Main;
 import entities.User;
 import boundaries.StatisticsView;
+import java.util.ArrayList;
 
 public class StatisticsController
 {
@@ -21,5 +21,7 @@ public class StatisticsController
         Main.getStage().setScene(reportScene);
     }
 
-    
+//    public ArrayList getStats(String query){
+//        
+//    }
 }
