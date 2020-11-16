@@ -18,6 +18,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import main.Main;
 import entities.User;
+import java.util.ArrayList;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -43,7 +44,7 @@ public class StatisticsView
     
     public GridPane displayReport (User user)
     {
-        statsTable.setPrefWidth(300);
+        statsTable.setPrefWidth(800);
         
         HBox linkBox = new HBox(); // contain hyperlinks
         Hyperlink link[] = new Hyperlink[2]; // navigation links
@@ -61,7 +62,7 @@ public class StatisticsView
         Label reportView = new Label("View Statistics of Bugs Reported");
         reportView.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         topBox.getChildren().addAll(reportView, linkBox);
-        topBox.setSpacing(450);
+        topBox.setSpacing(150);
         
         HBox row3 = new HBox();
         HBox buttonBox = new HBox();
@@ -69,7 +70,7 @@ public class StatisticsView
         reportType.getItems().addAll("Bugs reported in a month", "Bugs resolved in a week", "Best performed reporters", "Best performed Developers");
         VBox vbox = new VBox();
         Button generateReport = new Button("Generate Report");
-        EventHandler<ActionEvent> generateReportEventHandler = (ActionEvent e) -> {
+        EventHandler<ActionEvent> generateStatsEventHandler = (ActionEvent e) -> {
             if (reportType.getValue() != null && !reportType.getValue().toString().isEmpty()){
                 if (!vbox.getChildren().isEmpty()){
                     tableLabel.setText("");
@@ -103,15 +104,42 @@ public class StatisticsView
                 row3.setAlignment(Pos.CENTER);
             }           
         };
-        generateReport.addEventFilter(ActionEvent.ACTION, generateReportEventHandler);
-        Button saveReport = new Button ("Save Report");
+        generateReport.addEventFilter(ActionEvent.ACTION, generateStatsEventHandler);
         
-        buttonBox.getChildren().addAll(reportType, generateReport, saveReport);
+        Label statLabel = new Label("");
+        statLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
+        Button saveReport = new Button ("Save Report");
+        EventHandler<ActionEvent> saveStatsEventHandler = (ActionEvent e) -> {            
+            StringBuilder sb = new StringBuilder();
+            sb.append(tableLabel.getText());
+            sb.append(",");
+            sb.append("\n");
+            for (int i=0; i<statsTable.getColumns().size(); i++) {
+                sb.append(statsControl.setStr(statsTable.getColumns().get(i).getText()));
+            }
+            sb.append("\n");
+            for (int i=0; i<statsTable.getItems().size(); i++) {
+                sb.append (statsControl.setStr(statsTable.getItems().get(i).statProperty().getValue()));
+                sb.append(statsTable.getItems().get(i).countProperty().getValue());
+                sb.append("\n");
+            }
+            
+            if(statsControl.storeData(sb.toString())){
+                statLabel.setText("Stats successfully saved to Report.xls");
+                
+            }
+            else {
+                statLabel.setText("Unable to save report");
+            }
+        };
+        saveReport.addEventFilter(ActionEvent.ACTION, saveStatsEventHandler);
+        
+        buttonBox.getChildren().addAll(reportType, generateReport, saveReport, statLabel);
         buttonBox.setSpacing(20);        
         
         gp.add (topBox, 0, 0);
         gp.add (buttonBox, 0, 1);
-        gp.add (row3, 0, 2, 3, 1);
+        gp.add (row3, 0, 2, 2, 1);
         gp.add (vbox, 0, 3);
         
         return gp;

@@ -12,6 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
 import javafx.scene.control.Hyperlink;
 import utils.ConnectionUtil;
 
@@ -176,6 +177,14 @@ public class BugReport {
     private String getCount(){
         return count.get();
     }
+    
+    public StringProperty statProperty(){
+        return stat;
+    }
+    
+    public StringProperty countProperty(){
+        return count;
+    }    
     
     private void setBugId(String bugid) {
         bugId.set(bugid);
