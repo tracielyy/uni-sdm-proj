@@ -10,6 +10,11 @@ import main.Main;
 import entities.User;
 import boundaries.StatisticsView;
 import java.util.ArrayList;
+import entities.BugReport;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+
+
 
 public class StatisticsController
 {
@@ -21,7 +26,33 @@ public class StatisticsController
         Main.getStage().setScene(reportScene);
     }
 
-//    public ArrayList getStats(String query){
-//        
-//    }
+    public ArrayList getStats(String query){
+        BugReport bugReport = new BugReport();
+        return bugReport.getStats(query);
+    }
+    
+    public String setStr(String s){
+        StringBuilder sb = new StringBuilder();
+        
+        sb.append(s);
+        sb.append(",");
+        
+        return sb.toString();
+    }
+    
+    public boolean storeData(String str){
+        boolean isError = false;
+        try {
+            BufferedWriter outputFile = new BufferedWriter(new FileWriter("Reports.csv"));
+            
+            outputFile.write(str);            
+            outputFile.flush();
+            outputFile.close();
+            System.out.println("Reports.csv written to disk");
+        } catch (Exception ex) {            
+            System.out.println("Error in writing file to disk");
+            isError = true;
+        }
+        return !isError;
+    }
 }

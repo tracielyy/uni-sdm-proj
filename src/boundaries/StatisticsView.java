@@ -6,9 +6,9 @@
 package boundaries;
 
 import controllers.*;
+import entities.BugReport;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.event.EventType;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -18,6 +18,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import main.Main;
 import entities.User;
+import java.util.ArrayList;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -32,15 +36,15 @@ public class StatisticsView
     HomeController homeControl = new HomeController();
     LoginController loginControl = new LoginController();
     BugInfoController bugInfoControl = new BugInfoController();    
-    StatisticsController reportControl = new StatisticsController();
+    StatisticsController statsControl = new StatisticsController();
     
-    private TableView statsTable = new TableView();
+    private TableView<BugReport> statsTable = new TableView();
     private Label tableLabel;
     
     
     public GridPane displayReport (User user)
     {
-        statsTable.setPrefWidth(300);
+        statsTable.setPrefWidth(800);
         
         HBox linkBox = new HBox(); // contain hyperlinks
         Hyperlink link[] = new Hyperlink[2]; // navigation links
@@ -58,7 +62,7 @@ public class StatisticsView
         Label reportView = new Label("View Statistics of Bugs Reported");
         reportView.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         topBox.getChildren().addAll(reportView, linkBox);
-        topBox.setSpacing(450);
+        topBox.setSpacing(150);
         
         HBox row3 = new HBox();
         HBox buttonBox = new HBox();
@@ -66,7 +70,7 @@ public class StatisticsView
         reportType.getItems().addAll("Bugs reported in a month", "Bugs resolved in a week", "Best performed reporters", "Best performed Developers");
         VBox vbox = new VBox();
         Button generateReport = new Button("Generate Report");
-        EventHandler<ActionEvent> generateReportEventHandler = (ActionEvent e) -> {
+        EventHandler<ActionEvent> generateStatsEventHandler = (ActionEvent e) -> {
             if (reportType.getValue() != null && !reportType.getValue().toString().isEmpty()){
                 if (!vbox.getChildren().isEmpty()){
                     tableLabel.setText("");
@@ -100,15 +104,42 @@ public class StatisticsView
                 row3.setAlignment(Pos.CENTER);
             }           
         };
-        generateReport.addEventFilter(ActionEvent.ACTION, generateReportEventHandler);
-        Button saveReport = new Button ("Save Report");
+        generateReport.addEventFilter(ActionEvent.ACTION, generateStatsEventHandler);
         
-        buttonBox.getChildren().addAll(reportType, generateReport, saveReport);
+        Label statLabel = new Label("");
+        statLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
+        Button saveReport = new Button ("Save Report");
+        EventHandler<ActionEvent> saveStatsEventHandler = (ActionEvent e) -> {            
+            StringBuilder sb = new StringBuilder();
+            sb.append(tableLabel.getText());
+            sb.append(",");
+            sb.append("\n");
+            for (int i=0; i<statsTable.getColumns().size(); i++) {
+                sb.append(statsControl.setStr(statsTable.getColumns().get(i).getText()));
+            }
+            sb.append("\n");
+            for (int i=0; i<statsTable.getItems().size(); i++) {
+                sb.append (statsControl.setStr(statsTable.getItems().get(i).statProperty().getValue()));
+                sb.append(statsTable.getItems().get(i).countProperty().getValue());
+                sb.append("\n");
+            }
+            
+            if(statsControl.storeData(sb.toString())){
+                statLabel.setText("Stats successfully saved to Report.xls");
+                
+            }
+            else {
+                statLabel.setText("Unable to save report");
+            }
+        };
+        saveReport.addEventFilter(ActionEvent.ACTION, saveStatsEventHandler);
+        
+        buttonBox.getChildren().addAll(reportType, generateReport, saveReport, statLabel);
         buttonBox.setSpacing(20);        
         
         gp.add (topBox, 0, 0);
         gp.add (buttonBox, 0, 1);
-        gp.add (row3, 0, 2, 3, 1);
+        gp.add (row3, 0, 2, 2, 1);
         gp.add (vbox, 0, 3);
         
         return gp;
@@ -118,13 +149,18 @@ public class StatisticsView
     {
         tableLabel = new Label("Bugs reported in a month");
         tableLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
-        TableColumn monthCol = new TableColumn("Month");
-        TableColumn numberCol = new TableColumn("Number of Bugs Reported");
+        TableColumn monthYearCol = new TableColumn("Year/Month");
+        TableColumn countCol = new TableColumn("Number of Bugs Reported");
         
-        statsTable.getColumns().addAll(monthCol, numberCol);     
-        String statement = "SELECT DATE(DATE_FORMAT(dateReported, '%Y-%m-01')) AS month_beginning, COUNT(*) AS total_bugs FROM BugReports GROUP BY DATE(DATE_FORMAT(dateReported, '%Y-%m-01')) ORDER BY DATE(DATE_FORMAT(dateReported, '%Y-%m-01'));";
-        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
-        //statsTable.setItems(data);
+        statsTable.getColumns().addAll(monthYearCol, countCol);     
+        
+        monthYearCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("stat"));
+        countCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("count"));
+        
+        String statement = "SELECT CONCAT(YEAR(dateReported),'/', MONTH(dateReported)) AS month_year, COUNT(bugId) AS total_bugs FROM BugReports GROUP BY month_year ORDER BY month_year DESC;";
+      
+        ObservableList<BugReport> data = FXCollections.observableArrayList(statsControl.getStats(statement));    
+        statsTable.setItems(data);
    }
     
     public void weeklyBugFixedStat()
@@ -132,12 +168,16 @@ public class StatisticsView
         tableLabel = new Label ("Bugs resolved in a week");
         tableLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         TableColumn weekCol = new TableColumn("Week");
-        TableColumn numberCol = new TableColumn("Number of Bugs Fixed");
+        TableColumn countCol = new TableColumn("Number of Bugs Fixed");
         
-        statsTable.getColumns().addAll(weekCol, numberCol);
-        String statement = "SELECT FROM_DAYS(TO_DAYS(dateReported) -MOD(TO_DAYS(dateReported) -1, 7)) AS week_beginning, COUNT(*) AS total_bugs FROM BugReports GROUP BY FROM_DAYS(TO_DAYS(dateReported) -MOD(TO_DAYS(dateReported) -1, 7)) ORDER BY FROM_DAYS(TO_DAYS(dateReported) -MOD(TO_DAYS(dateReported) -1, 7));";
-        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
-        //statsTable.setItems(data);
+        statsTable.getColumns().addAll(weekCol, countCol);
+        
+        weekCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("stat"));
+        countCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("count"));
+        
+        String statement = "SELECT FROM_DAYS(TO_DAYS(dateReported) -MOD(TO_DAYS(dateReported) -1, 7)) AS week_beginning, COUNT(bugId) AS total_bugs FROM BugReports WHERE dateClosed IS NOT NULL GROUP BY week_beginning ORDER BY week_beginning DESC;";
+        ObservableList<BugReport> data = FXCollections.observableArrayList(statsControl.getStats(statement));
+        statsTable.setItems(data);
     }
     
     public void bestReporter()
@@ -145,12 +185,16 @@ public class StatisticsView
         tableLabel = new Label("Best performed reporters");
         tableLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         TableColumn nameCol = new TableColumn("Reporter");
-        TableColumn numberCol = new TableColumn("Number of Bugs Reported");
+        TableColumn countCol = new TableColumn("Number of Bugs Reported");
         
-        statsTable.getColumns().addAll(nameCol, numberCol);
-        String statement = "SELECT reporter, COUNT(*) AS total_bugs FROM BugReports GROUP BY reporter ORDER By total_bugs DESC;";
-        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
-        //statsTable.setItems(data);
+        statsTable.getColumns().addAll(nameCol, countCol);
+        
+        nameCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("stat"));
+        countCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("count"));
+        
+        String statement = "SELECT reporter, COUNT(bugId) AS total_bugs FROM BugReports WHERE reporter  IS NOT NULL GROUP BY reporter ORDER By total_bugs DESC;";
+        ObservableList<BugReport> data = FXCollections.observableArrayList(statsControl.getStats(statement));
+        statsTable.setItems(data);
     }
     
     public void bestDeveloper()
@@ -158,11 +202,15 @@ public class StatisticsView
         tableLabel = new Label("Best performed Developers");
         tableLabel.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
         TableColumn nameCol = new TableColumn("Developer");
-        TableColumn numberCol = new TableColumn("Number of Bugs Fixed");
+        TableColumn countCol = new TableColumn("Number of Bugs Fixed");
         
-        statsTable.getColumns().addAll(nameCol, numberCol);
-        String statement = "SELECT developer, COUNT(*) AS total_bugs FROM BugReports GROUP BY developer ORDER By total_bugs DESC;";
-        //ObservableList<> data = FXCollections.observableArrayList(statsControl.getStats(statement));
-        //statsTable.setItems(data);
+        statsTable.getColumns().addAll(nameCol, countCol);
+        
+        nameCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("stat"));
+        countCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("count"));
+        
+        String statement = "SELECT developer, COUNT(bugId) AS total_bugs FROM BugReports WHERE developer  IS NOT NULL GROUP BY developer ORDER By total_bugs DESC;";
+        ObservableList<BugReport> data = FXCollections.observableArrayList(statsControl.getStats(statement));
+        statsTable.setItems(data);
     }
 }

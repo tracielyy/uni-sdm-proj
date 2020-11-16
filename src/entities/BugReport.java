@@ -12,6 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
 import javafx.scene.control.Hyperlink;
 import utils.ConnectionUtil;
 
@@ -32,7 +33,10 @@ public class BugReport {
     private SimpleStringProperty description;
     private SimpleStringProperty comments;
     private Hyperlink titleLink;
-
+    private SimpleStringProperty stat;
+    private SimpleStringProperty count;
+    
+    
     public BugReport() {
 
     }
@@ -102,7 +106,13 @@ public class BugReport {
         this.comments = new SimpleStringProperty(comments);
 
     }
-
+    
+    //constructor for statistics report
+    public BugReport(String stat, String count){
+        this.stat = new SimpleStringProperty(stat);
+        this.count = new SimpleStringProperty(count);
+    }   
+    
     public String getBugId() {
         return bugId.get();
     }
@@ -160,6 +170,22 @@ public class BugReport {
         return comments.get();
     }
 
+    private String getStat(){
+        return stat.get();
+    }
+    
+    private String getCount(){
+        return count.get();
+    }
+    
+    public StringProperty statProperty(){
+        return stat;
+    }
+    
+    public StringProperty countProperty(){
+        return count;
+    }    
+    
     private void setBugId(String bugid) {
         bugId.set(bugid);
     }
@@ -217,6 +243,14 @@ public class BugReport {
         this.comments.set(comments);
     }
 
+    private void setStat(String stat){
+        this.stat.set(stat);
+    }
+    
+    private void setCount(String count){
+        this.count.set(count);
+    }
+    
     public String toString() {
         String bugStr = "Bug ID: " + bugId.get() + ", product category: " + product.get() + ", priority is: " + priority.get() + ", classification type is: " + type.get();
         return bugStr;
@@ -361,4 +395,57 @@ public class BugReport {
         }
     }
 
+    public ArrayList<BugReport> getStats(String query){
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        ArrayList<BugReport> bugReportStatsArrayList = new ArrayList<>();
+        
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            stm = dbCon.prepareStatement(query);
+            rs = stm.executeQuery();
+            if (query.contains("reporter")) {
+                while (rs.next()) // cursor points to the first row
+                {
+                    BugReport bugReport = new BugReport(rs.getString("reporter"), rs.getString("total_bugs"));
+                    bugReportStatsArrayList.add(bugReport);
+                }
+            }
+            else if (query.contains("developer")) {
+                while (rs.next()) // cursor points to the first row
+                {
+                    BugReport bugReport = new BugReport(rs.getString("developer"), rs.getString("total_bugs"));
+                    bugReportStatsArrayList.add(bugReport);
+                }
+            }
+            else if (query.contains("MONTH")) {
+                while (rs.next()) // cursor points to the first row
+                {
+                    BugReport bugReport = new BugReport(rs.getString("month_year"), rs.getString("total_bugs"));
+                    bugReportStatsArrayList.add(bugReport);
+                }
+            }
+            else if (query.contains("week")) {
+                while (rs.next()) // cursor points to the first row
+                {
+                    BugReport bugReport = new BugReport(rs.getString("week_beginning"), rs.getString("total_bugs"));
+                    bugReportStatsArrayList.add(bugReport);
+                }
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                rs.close();
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+        return bugReportStatsArrayList;
+    }
+    
 }
