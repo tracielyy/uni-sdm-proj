@@ -47,9 +47,9 @@ public class BugInfoController {
         Main.getStage().setScene(BugInfoScene);
     }
 
-    public int getDuration(String dStart) {
+    public String getDuration(String dStart) {
         long timeDiff = 0;
-        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         try {
             Date current = new Date(); // get current date
             Date start = formatter.parse(dStart);
@@ -60,18 +60,31 @@ public class BugInfoController {
         }
         /* Days working but not hours and mins due to the way it is stored */
         int duration;
+        long yearsDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) / 365l;
         long daysDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) % 365;
         long hoursDiff = TimeUnit.MILLISECONDS.toHours(timeDiff) % 24;
         long minsDiff = TimeUnit.MILLISECONDS.toMinutes(timeDiff) % 60;
-        if (daysDiff >= 1) {
+        String output;
+        if (yearsDiff >= 1) {
+            duration = (int) yearsDiff;
+            output = duration + " year(s) ago";
+        } else if (daysDiff >= 1) {
             duration = (int) daysDiff;
+            output = duration + " day(s) ago";
         } else if (hoursDiff >= 1) {
-            duration = (int) hoursDiff;
+//            duration = (int) hoursDiff;
+//            output = duration + " hour(s)";
+            output = "today";
         } else {
-            duration = (int) minsDiff;
+//            duration = (int) minsDiff;
+//            output = duration + " min(s)";
+            output = "today";
         }
+        return output;
+    }
 
-        return duration;
+    public void uploadFile() {
+
     }
 
     /* Get Comments related to the bug report */
@@ -80,16 +93,16 @@ public class BugInfoController {
         ArrayList<Comment> commentList = comment.retrieveComment(Integer.parseInt(bugReport.getBugId()));
         return commentList;
     }
-    
+
     /* Add Comments */
-    public boolean addComments(Comment bugComment){
+    public boolean addComments(Comment bugComment) {
         Comment comment = new Comment();
         boolean action = comment.insertComments(bugComment);
         return action;
     }
-    
+
     /* Get Role of the user */
-    public Role getUserRole(String username){
+    public Role getUserRole(String username) {
         User user = new User();
         return user.retrieveRole(username);
     }

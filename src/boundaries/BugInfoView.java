@@ -291,6 +291,10 @@ public class BugInfoView {
             );
             File file = fileUpload.showOpenDialog(new Stage());
             fileName.setText(file.getAbsolutePath() + " selected");
+            /* Less than 60 kb file size */
+           if ((double) file.length() / 1024 < 60){
+               
+           }
 
         });
         attachBox.getChildren().addAll(attachBtn,fileName);
@@ -320,9 +324,9 @@ public class BugInfoView {
         idBox.getChildren().addAll(idLbl, id);
         HBox dateBox = new HBox();
 
-        Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()) + " day(s) ago");
+        Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()));
         if (bugReport.getDateClosed() != null) {
-            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()) + " day(s) ago");
+            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()));
             dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
         } else {
             dateBox.getChildren().addAll(openDateLbl);

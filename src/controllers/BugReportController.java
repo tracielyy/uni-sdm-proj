@@ -73,7 +73,7 @@ public class BugReportController {
 
     /* Get Current Date */
     public String getDate() {
-        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         Date date = new Date();
         System.out.println(formatter.format(date)); // debug
         return formatter.format(date);
