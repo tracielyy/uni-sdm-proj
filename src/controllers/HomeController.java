@@ -1,4 +1,4 @@
-/*
+    /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
@@ -35,8 +35,10 @@ public class HomeController {
                 break;
             case Developer:
             case Reviewer:
-            case Triager:
                 pane = hv.Home(user); // other user home
+                break;
+            case Triager:
+                pane = hv.TriagerHome(user); //  triager home
                 break;
         }
         
