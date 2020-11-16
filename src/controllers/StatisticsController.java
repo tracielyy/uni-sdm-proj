@@ -6,15 +6,13 @@
 package controllers;
 
 import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
 import main.Main;
 import models.User;
 import views.StatisticsView;
 
 public class StatisticsController
 {
-
-    
-
     public void displayReport(User user)
     {
         StatisticsView reportView = new StatisticsView();
@@ -23,23 +21,5 @@ public class StatisticsController
         Main.getStage().setScene(reportScene);
     }
 
-    public void displayTable(String tableType)
-    {
-        StatisticsView reportView = new StatisticsView();
-        switch(tableType)
-        {
-            case "Bugs reported in a month":
-                reportView.monthlyBugReportStat();
-                break;
-            case "Bugs resolved in a week":
-                reportView.weeklyBugFixedStat();
-                break;
-            case "Best performed reporters":
-                reportView.bestReporter();
-                break;
-            case "Best performed Developers":
-                reportView.bestDeveloper();
-                break;
-        }
-    }
+    
 }
