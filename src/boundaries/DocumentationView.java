@@ -13,27 +13,24 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import entities.User;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import static javafx.scene.layout.Region.USE_PREF_SIZE;
 
 public class DocumentationView {
     
     private Hyperlink link[], documentLink[], reportLink[];
     private Label document, report;
     GridPane gp;
+    HBox linkBox = new HBox(4);
+    HBox naviBox = new HBox(2);
 
-    public GridPane document(User user) {
+    public void displayTriagerNavi(User user) {
         HomeController homeControl = new HomeController();
         DashboardController dashControl = new DashboardController();
         LoginController loginControl = new LoginController();
-        BugReportController bugReportControl = new BugReportController();
-        DocumentationController documentControl = new DocumentationController();
         StatisticsController statsControl = new StatisticsController();
-        gp = Main.mainGrid(); // create default grid
-
-        document = new Label("Documentation");
-        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
-
-        HBox hb = new HBox(4);
-
+        
         link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -41,16 +38,59 @@ public class DocumentationView {
         link[3] = new Hyperlink("Logout"); // if user is logged in
 
         link[0].setOnAction(e -> homeControl.displayHome(user));
-        link[1].setOnAction(e -> dashControl.displayDashboard(user));
-        link[2].setOnAction(e -> statsControl.displayReport(user));        
+        link[1].setOnAction(e -> dashControl.displayDashboard(user)); // dashboard page
+        link[2].setOnAction(e -> statsControl.displayReport(user));
         link[3].setOnAction(e -> loginControl.LogOut());
-        
-        if(user.getRole() == Role.Triager)
-            link[2].setVisible(true);
-        else
-            link[2].setVisible(false);
 
-        hb.getChildren().addAll(link);
+        linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.CENTER);
+        linkBox.setMinWidth(USE_PREF_SIZE);
+
+        linkBox.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
+        naviBox.getChildren().addAll(document, linkBox);
+        naviBox.setSpacing(300.0);
+        naviBox.setAlignment(Pos.CENTER);
+    }
+
+    public void displayNormalNavi(User user) {
+        HomeController homeControl = new HomeController();
+        DashboardController dashControl = new DashboardController();
+        LoginController loginControl = new LoginController();
+        
+        
+        link = new Hyperlink[3];
+        link[0] = new Hyperlink("Home");
+        link[1] = new Hyperlink("Dashboard");
+        link[2] = new Hyperlink("Logout"); // if user is logged in
+        
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashControl.displayDashboard(user)); // dashboard page
+        link[2].setOnAction(e -> loginControl.LogOut());
+
+        linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.CENTER);
+        linkBox.setMinWidth(USE_PREF_SIZE);
+
+        linkBox.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
+        naviBox.getChildren().addAll(document, linkBox);
+        naviBox.setSpacing(300.0);
+        naviBox.setAlignment(Pos.CENTER);
+    }
+    
+    public GridPane document(User user) {
+        
+        BugReportController bugReportControl = new BugReportController();
+        DocumentationController documentControl = new DocumentationController();
+        
+        gp = Main.mainGrid(); // create default grid
+
+        document = new Label("Documentation");
+        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+
+        if(user.getRole() == Role.Triager)
+            displayTriagerNavi(user);
+        else
+            displayNormalNavi(user);        
 
         documentLink = new Hyperlink[3];
         documentLink[0] = new Hyperlink("1. About this document");
@@ -71,84 +111,45 @@ public class DocumentationView {
         reportLink[0].setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 12));
         reportLink[0].setOnAction(e -> bugReportControl.displayBugReportPage1(user));
 
-        gp.add(document, 0, 0);
-        gp.add(hb, 4, 0);
-        gp.add(documentLink[0], 2, 1);
-        gp.add(documentLink[1], 2, 2);
-        gp.add(documentLink[2], 2, 3);
-        gp.add(report, 2, 4);
-        gp.add(reportLink[0], 3, 4);
+        HBox reportBox = new HBox();
+        reportBox.getChildren().addAll(report, reportLink[0]);
+        
+        gp.add(naviBox, 0, 0);
+        gp.add(documentLink[0], 0, 1);
+        gp.add(documentLink[1], 0, 2);
+        gp.add(documentLink[2], 0, 3);
+        gp.add(reportBox, 0, 4);
         return gp;
-    }
+    }        
     
     public GridPane documentation(User user)
-    {
-        HomeController homeControl = new HomeController();
-        DashboardController dashControl = new DashboardController();
-        LoginController loginControl = new LoginController();
-        StatisticsController statsControl = new StatisticsController();
-        
+    {        
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("About Us");
-        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
-        
-        HBox hb = new HBox(4);
-
-        link = new Hyperlink[4];
-        link[0] = new Hyperlink("Home");
-        link[1] = new Hyperlink("Dashboard");
-        link[2] = new Hyperlink("Statistics");
-        link[3] = new Hyperlink("Logout"); // if user is logged in
-
-        link[0].setOnAction(e -> homeControl.displayHome(user));
-        link[1].setOnAction(e -> dashControl.displayDashboard(user));
-        link[2].setOnAction(e -> statsControl.displayReport(user));
-        link[3].setOnAction(e -> loginControl.LogOut());
+        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));        
         
         if(user.getRole() == Role.Triager)
-            link[2].setVisible(true);
+            displayTriagerNavi(user);
         else
-            link[2].setVisible(false);
+            displayNormalNavi(user);        
         
-        hb.getChildren().addAll(link);
-        
-        gp.add(document, 0, 0);
-        gp.add(hb, 4, 0);
+        gp.add(naviBox, 0, 0);
         return gp;
     }
     
     public GridPane userGuide(User user)
-    {
-        HomeController homeControl = new HomeController();
-        DashboardController dashControl = new DashboardController();
-        LoginController loginControl = new LoginController();
-        StatisticsController statsControl = new StatisticsController();
-        
+    {        
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("User Guide");
-        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
-        
-        HBox hb = new HBox(4);
-
-        link = new Hyperlink[4];
-        link[0] = new Hyperlink("Home");
-        link[1] = new Hyperlink("Dashboard");
-        link[2] = new Hyperlink("Statistics");
-        link[3] = new Hyperlink("Logout"); // if user is logged in
-
-        link[0].setOnAction(e -> homeControl.displayHome(user));
-        link[1].setOnAction(e -> dashControl.displayDashboard(user));
-        link[2].setOnAction(e -> statsControl.displayReport(user));
-        link[3].setOnAction(e -> loginControl.LogOut());
+        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));        
         
         if(user.getRole() == Role.Triager)
-            link[2].setVisible(true);
+            displayTriagerNavi(user);
         else
-            link[2].setVisible(false);
+            displayNormalNavi(user);      
         
-        hb.getChildren().addAll(link);
         
         Label label = new Label("2.1 Account Creation");
         label.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
@@ -163,8 +164,7 @@ public class DocumentationView {
         Label label6 = new Label("2.4.1 Advanced Search");
         label6.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
         
-        gp.add(document, 0, 0);
-        gp.add(hb, 4, 0);
+        gp.add(naviBox, 0, 0);
         gp.add(label, 0, 1);
         gp.add(label2, 0, 2);
         gp.add(label3, 0, 3);
@@ -176,39 +176,18 @@ public class DocumentationView {
     }
     
     public GridPane adminGuide(User user)
-    {
-        HomeController homeControl = new HomeController();
-        DashboardController dashControl = new DashboardController();
-        LoginController loginControl = new LoginController();
-        StatisticsController statsControl = new StatisticsController();
-        
+    {        
         gp = Main.mainGrid(); // create default grid
 
         document = new Label("Administration Guide");
-        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
-        
-        HBox hb = new HBox(4);
-
-        link = new Hyperlink[4];
-        link[0] = new Hyperlink("Home");
-        link[1] = new Hyperlink("Dashboard");
-        link[2] = new Hyperlink("Statistics");
-        link[3] = new Hyperlink("Logout"); // if user is logged in
-
-        link[0].setOnAction(e -> homeControl.displayHome(user));
-        link[1].setOnAction(e -> dashControl.displayDashboard(user));
-        link[2].setOnAction(e -> statsControl.displayReport(user));
-        link[3].setOnAction(e -> loginControl.LogOut());
+        document.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));        
 
         if(user.getRole() == Role.Triager)
-            link[2].setVisible(true);
+            displayTriagerNavi(user);
         else
-            link[2].setVisible(false);
+            displayNormalNavi(user);        
         
-        hb.getChildren().addAll(link);
-        
-        gp.add(document, 0, 0);
-        gp.add(hb, 4, 0);
+        gp.add(naviBox, 0, 0);
         return gp;
     }
 }

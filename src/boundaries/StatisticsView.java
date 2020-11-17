@@ -37,6 +37,7 @@ public class StatisticsView
     LoginController loginControl = new LoginController();
     BugInfoController bugInfoControl = new BugInfoController();    
     StatisticsController statsControl = new StatisticsController();
+    DashboardController dashControl = new DashboardController();
     
     private TableView<BugReport> statsTable = new TableView();
     private Label tableLabel;
@@ -44,15 +45,20 @@ public class StatisticsView
     
     public GridPane displayReport (User user)
     {
-        statsTable.setPrefWidth(800);
+        statsTable.setPrefWidth(150);        
+        
+        gp = Main.mainGrid();
         
         HBox linkBox = new HBox(); // contain hyperlinks
-        Hyperlink link[] = new Hyperlink[2]; // navigation links
-        gp = Main.mainGrid();
+        Hyperlink link[] = new Hyperlink[3]; // navigation links
+        
         link[0] = new Hyperlink("Home");
-        link[1] = new Hyperlink("Logout");
+        link[1] = new Hyperlink("Dashboard");
+        link[2] = new Hyperlink("Logout");
+        
         link[0].setOnAction(e -> homeControl.displayHome(user));
-        link[1].setOnAction(e -> loginControl.LogOut());
+        link[1].setOnAction(e -> dashControl.displayDashboard(user));
+        link[2].setOnAction(e -> loginControl.LogOut());
         linkBox.getChildren().addAll(link);
         linkBox.setSpacing(20);
         linkBox.setAlignment(Pos.BOTTOM_CENTER);
