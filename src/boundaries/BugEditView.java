@@ -67,7 +67,7 @@ public class BugEditView {
     /* Navigation */
     private Hyperlink link[];
     HBox linkBox = new HBox(4); // contain navi links
-
+    HBox naviBox = new HBox(2);
     /* Category */
     VBox categorySection = new VBox();
     HBox categoryRow1 = new HBox(2);
@@ -80,8 +80,8 @@ public class BugEditView {
     VBox detailSection = new VBox();
 
     /* Attachment */
-    VBox attachmentSection = new VBox();
-
+    VBox attachmentSection = new VBox();    
+    
     /* Display Cancel and Save Button */
     private void displayActionButton(BugReport bugReport, User user) {
         cancelBtn = new Button("Cancel");
@@ -110,33 +110,55 @@ public class BugEditView {
 
 
     /* Display UI Navigation */
-    private void displayNavigation(User user) {
+    public void displayTriagerNavi(User user) {
+                
         link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Statistics");
-        link[3] = new Hyperlink("Logout");
+        link[3] = new Hyperlink("Logout"); // if user is logged in
 
-        /* ActionEvents */
         link[0].setOnAction(e -> homeControl.displayHome(user));
-        link[1].setOnAction(e -> dashboardControl.displayDashboard(user));
-        link[2].setOnAction(e -> statsControl.displayReport(user));        
+        link[1].setOnAction(e -> dashboardControl.displayDashboard(user)); // dashboard page
+        link[2].setOnAction(e -> statsControl.displayReport(user));
         link[3].setOnAction(e -> loginControl.LogOut());
-        
-        if(user.getRole() == Role.Triager)
-            link[2].setVisible(true);
-        else
-            link[2].setVisible(false);
 
         linkBox.getChildren().addAll(link);
-        linkBox.setAlignment(Pos.BOTTOM_CENTER);
+        linkBox.setAlignment(Pos.CENTER);
+        linkBox.setMinWidth(USE_PREF_SIZE);
 
+        linkBox.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
         /* Header Title */
         Label infoTitle = new Label("Edit Bug Information");
         infoTitle.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         headerBox.getChildren().addAll(infoTitle, linkBox);
         headerBox.setSpacing(300);
-        headerBox.setAlignment(Pos.CENTER);
+        headerBox.setAlignment(Pos.CENTER);        
+    }
+
+    public void displayNormalNavi(User user) {
+             
+        
+        link = new Hyperlink[3];
+        link[0] = new Hyperlink("Home");
+        link[1] = new Hyperlink("Dashboard");
+        link[2] = new Hyperlink("Logout"); // if user is logged in
+        
+        link[0].setOnAction(e -> homeControl.displayHome(user));
+        link[1].setOnAction(e -> dashboardControl.displayDashboard(user)); // dashboard page
+        link[2].setOnAction(e -> loginControl.LogOut());
+
+        linkBox.getChildren().addAll(link);
+        linkBox.setAlignment(Pos.CENTER);
+        linkBox.setMinWidth(USE_PREF_SIZE);
+
+        linkBox.setPadding(new Insets(0, 20, 0, 0)); // TopRightBottomLeft
+        /* Header Title */
+        Label infoTitle = new Label("Edit Bug Information");
+        infoTitle.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+        headerBox.getChildren().addAll(infoTitle, linkBox);
+        headerBox.setSpacing(300);
+        headerBox.setAlignment(Pos.CENTER);        
     }
 
       /* Display Bug Info */
@@ -406,7 +428,10 @@ public class BugEditView {
         displayActionButton(bugReport, user);
 
         /* Navigation and Header  */
-        displayNavigation(user);
+        if(user.getRole() == Role.Triager)
+            displayTriagerNavi(user);
+        else
+            displayNormalNavi(user);
 
         /* Bug Info */
         displayBugInfo(bugReport);
