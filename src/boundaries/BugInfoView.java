@@ -47,41 +47,42 @@ public class BugInfoView {
     BugEditController bugEditControl = new BugEditController();
     StatisticsController statsControl = new StatisticsController();
     /* Header */
-    HBox topBox;
+    private HBox topBox;
     /* Edit button */
-    HBox editBtnBox = new HBox(2);
+    private HBox editBtnBox = new HBox(2);
 
     /* Bug Info */
-    VBox bugInfoSection = new VBox();
+    private VBox bugInfoSection = new VBox();
 
     /* Navigation */
     private Hyperlink link[];
-    HBox linkBox = new HBox(4); // contain navi links
+    private HBox linkBox = new HBox(4); // contain navi links
 
     /* Category */
-    VBox categorySection = new VBox();
-    HBox leftCategoryBox = new HBox();
-    HBox rightCategoryBox = new HBox();
+    private VBox categorySection = new VBox();
+    private HBox leftCategoryBox = new HBox();
+    private HBox rightCategoryBox = new HBox();
 
     /* People */
-    VBox peopleSection = new VBox();
-    HBox hb4 = new HBox(2);
-    HBox leftPeopleBox = new HBox();
-    HBox rightPeoplBox = new HBox();
+    private VBox peopleSection = new VBox();
+    private HBox hb4 = new HBox(2);
+    private HBox leftPeopleBox = new HBox();
+    private HBox rightPeoplBox = new HBox();
 
     /* Details */
-    VBox detailSection = new VBox();
+    private VBox detailSection = new VBox();
 
     /* Attachment */
-    VBox attachmentSection = new VBox();
-    VBox attachmentDisplay = new VBox();
+    private Label attachment;
+    private VBox attachmentSection = new VBox();
+    private VBox attachmentDisplay = new VBox();
 
     /* Comments */
-    VBox commentSection = new VBox();
-    VBox commentDisplay = new VBox(); // contain all comments
+    private VBox commentSection = new VBox();
+    private VBox commentDisplay = new VBox(); // contain all comments
 
     /* Display Category Section */
-    public void displayCategory(BugReport bugReport) {
+    private void displayCategory(BugReport bugReport) {
         /* Fields */
         VBox leftLabelBox = new VBox();
         VBox leftInfoBox = new VBox();
@@ -137,7 +138,7 @@ public class BugInfoView {
     }
 
     /* Display People Section */
-    public void displayPeople(BugReport bugReport) {
+    private void displayPeople(BugReport bugReport) {
         /* Fields */
         HBox assigneeBox = new HBox(2);
         HBox triagerBox = new HBox(2);
@@ -177,7 +178,7 @@ public class BugInfoView {
     }
 
     /* Display Bug Details */
-    public void displayDetails(BugReport bugReport, User user) {
+    private void displayDetails(BugReport bugReport, User user) {
         /* Fields */
         HBox bugStatusBox = new HBox(2);
         HBox descriptionBox = new HBox(2);
@@ -203,7 +204,7 @@ public class BugInfoView {
     }
 
     /* Display Triager's UI Navigation */
-    public void displayNormalNavi(User user) {
+    private void displayNormalNavi(User user) {
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -229,7 +230,7 @@ public class BugInfoView {
     }
 
     /* Display Triager's UI Navigation */
-    public void displayTriagerNavi(User user) {
+    private void displayTriagerNavi(User user) {
         link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -256,13 +257,18 @@ public class BugInfoView {
         topBox.getChildren().addAll(titleLbl, linkBox);
     }
 
-    /* Display Attachment Section */
-    public void displayAttachment(BugReport bugReport, User user) {
-        Label attachment = new Label("Attachments");
+    private void displayAttachmentTitle() {
+        attachment = new Label("Solution");
         attachment.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
+        attachmentSection.getChildren().addAll(attachment);
+        attachmentSection.setSpacing(10);
+        attachmentSection.setMinWidth(USE_PREF_SIZE); // prevent ellipsis
+
+    }
+
+    private void displayAttachmentBtn(BugReport bugReport, User user) {
         HBox attachBox = new HBox();
-        Button attachBtn = new Button("Add New File");
-        VBox attachedFile = new VBox(); // contain all the attachment objects
+        Button attachBtn = new Button("Upload Solution");
 
         Label fileName = new Label();
         HBox fileBox = new HBox();
@@ -295,6 +301,12 @@ public class BugInfoView {
         fileBox.setAlignment(Pos.CENTER);
         attachBox.getChildren().addAll(attachBtn, fileBox);
         attachBox.setSpacing(10);
+        attachmentSection.getChildren().addAll(attachBox);
+
+    }
+
+    /* Display Attachment Section */
+    private void displayAttachmentList(BugReport bugReport) {
 
         // Display All the Attachments
         ArrayList<Attachment> attachList = bugInfoControl.getAttachmentList(bugReport);
@@ -317,13 +329,11 @@ public class BugInfoView {
             }
         }
 
-        attachmentSection.setSpacing(10);
-        attachmentSection.setMinWidth(USE_PREF_SIZE); // prevent ellipsis
-        attachmentSection.getChildren().addAll(attachment, attachBox, attachmentDisplay);
+        attachmentSection.getChildren().addAll(attachmentDisplay);
     }
     // Load attachment after each upload
 
-    public void loadAttachment(Attachment a) {
+    private void loadAttachment(Attachment a) {
         String username = a.getUsername();
         Label theFileName = new Label(a.getFileName());
         theFileName.setId("fileName");
@@ -339,8 +349,19 @@ public class BugInfoView {
 
     }
 
+    private void displayDeveloperAttachment(BugReport bugReport, User user) {
+        displayAttachmentTitle();
+        displayAttachmentBtn(bugReport, user);
+        displayAttachmentList(bugReport);
+    }
+
+    private void displayNormalAttachment(BugReport bugReport, User user) {
+        displayAttachmentTitle();
+        displayAttachmentList(bugReport);
+    }
+
     /* Display Bug Info */
-    public void displayBugInfo(BugReport bugReport) {
+    private void displayBugInfo(BugReport bugReport) {
 
         //VBox to hold the open date, close date, bug id and bug title in one section
         HBox infoRow1 = new HBox();  //hold the id hbox and title hbox together       
@@ -376,7 +397,7 @@ public class BugInfoView {
     }
 
     /* Edit button */
-    public void editButton(BugReport bugReport, User user) {
+    private void editButton(BugReport bugReport, User user) {
         editBtnBox.setSpacing(100);
         editBtnBox.setMinWidth(USE_PREF_SIZE);
         Button editBtn = new Button("Edit Bug");  // should disable for reporter
@@ -385,7 +406,7 @@ public class BugInfoView {
     }
 
     /* Comments Section */
-    public void displayComments(BugReport bugReport, User user) {
+    private void displayComments(BugReport bugReport, User user) {
         String uName = user.getUsername();
         int bugId = Integer.parseInt(bugReport.getBugId());
         Label comments = new Label("Comments"); // comment section header
@@ -487,7 +508,7 @@ public class BugInfoView {
     }
 
     /* Call after every successful comment added */
-    public void loadComment(Comment com) {
+    private void loadComment(Comment com) {
         String cName = com.getUsername();
         HBox userBox = new HBox();
         userBox.setId("userCommentBox");
@@ -507,7 +528,7 @@ public class BugInfoView {
         commentDisplay.getChildren().addAll(oneComment);
     }
 
-    public void basicDisplay(BugReport bugReport, User user) {
+    private void basicDisplay(BugReport bugReport, User user) {
         gp = Main.mainGrid();
 
         displayBugInfo(bugReport);
@@ -515,7 +536,6 @@ public class BugInfoView {
         displayCategory(bugReport);
         displayPeople(bugReport);
         displayDetails(bugReport, user);
-        displayAttachment(bugReport, user);
         displayComments(bugReport, user);
 
 //        gp.setGridLinesVisible(true);
@@ -537,9 +557,11 @@ public class BugInfoView {
         scrollInfoView.setContent(gp);
     }
 
+    // --------------------- Public Methods ------------------
     /* Reporter */
     public ScrollPane ReporterBugInfo(BugReport bugReport, User user) {
         displayNormalNavi(user);
+        displayNormalAttachment(bugReport, user);
         basicDisplay(bugReport, user);
         return scrollInfoView;
     }
@@ -548,15 +570,28 @@ public class BugInfoView {
     public ScrollPane TriagerBugInfo(BugReport bugReport, User user) {
         displayTriagerNavi(user);
         editButton(bugReport, user);
+        displayNormalAttachment(bugReport, user);
+        basicDisplay(bugReport, user);
+
+        gp.add(editBtnBox, 0, 1);
+        return scrollInfoView;
+    }
+
+    /* Developer */
+    public ScrollPane DeveloperBugInfo(BugReport bugReport, User user) {
+        displayNormalNavi(user);
+        editButton(bugReport, user);
+        displayDeveloperAttachment(bugReport, user);
         basicDisplay(bugReport, user);
         gp.add(editBtnBox, 0, 1);
         return scrollInfoView;
     }
 
-    /* Developer and Reviewer */
-    public ScrollPane BugInfo(BugReport bugReport, User user) {
+    /*  Reviewer */
+    public ScrollPane ReviewerBugInfo(BugReport bugReport, User user) {
         displayNormalNavi(user);
         editButton(bugReport, user);
+        displayNormalAttachment(bugReport, user);
         basicDisplay(bugReport, user);
         gp.add(editBtnBox, 0, 1);
 

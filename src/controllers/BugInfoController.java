@@ -25,7 +25,7 @@ public class BugInfoController {
     private int width = 900;
     private int height = 500;
     private Scene BugInfoScene;
-    
+
     /* Display Non Editable Information */
     public void displayBugInfo(BugReport bugReport, User user) {
         BugInfoView bugInfoView = new BugInfoView();
@@ -37,8 +37,10 @@ public class BugInfoController {
                 BugInfoScene = new Scene(bugInfoView.TriagerBugInfo(bugReport, user), width, height);
                 break;
             case Reviewer:
+                BugInfoScene = new Scene(bugInfoView.ReviewerBugInfo(bugReport, user), width, height);
+                break;
             case Developer:
-                BugInfoScene = new Scene(bugInfoView.BugInfo(bugReport, user), width, height);
+                BugInfoScene = new Scene(bugInfoView.DeveloperBugInfo(bugReport, user), width, height);
                 break;
         }
 
@@ -85,8 +87,8 @@ public class BugInfoController {
     public void uploadFile(Attachment a) {
         a.insertAttachment(a);
     }
-    
-    public ArrayList<Attachment> getAttachmentList(BugReport bugReport){
+
+    public ArrayList<Attachment> getAttachmentList(BugReport bugReport) {
         Attachment a = new Attachment();
         ArrayList<Attachment> attachList = a.getBugAttachment(Integer.valueOf(bugReport.getBugId()));
         return attachList;
