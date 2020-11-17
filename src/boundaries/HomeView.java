@@ -184,12 +184,12 @@ public class HomeView {
         searchBar.setMaxWidth(300);
 
 //         call Search View
+        Label note = new Label("Please select a search option");
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
                 if (filterOption.getValue() != null && !filterOption.getValue().toString().isEmpty()) {
                     searchControl.displaySearch(user, searchBar.getText().toLowerCase(), filterOption.getValue().toString());
                 } else {
-                    Label note = new Label("Please select a search option");
                     note.setTextFill(Color.RED);
                     note.setVisible(true);
 
