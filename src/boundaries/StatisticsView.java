@@ -123,7 +123,7 @@ public class StatisticsView
                 sb.append(statsTable.getItems().get(i).countProperty().getValue());
                 sb.append("\n");
             }
-            
+            sb.append("\n");
             if(statsControl.storeData(sb.toString())){
                 statLabel.setText("Stats successfully saved to Report.xls");
                 
