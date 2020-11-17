@@ -60,7 +60,7 @@ public class BugEditView {
     HBox cancelSaveBtnBox = new HBox();
     Button cancelBtn;
     Button saveBtn;
-
+    Button deleteBtn;
     /* Bug Info */
     VBox bugInfoSection = new VBox();
 
@@ -86,8 +86,10 @@ public class BugEditView {
     private void displayActionButton(BugReport bugReport, User user) {
         cancelBtn = new Button("Cancel");
         saveBtn = new Button("Save");
+        deleteBtn = new Button("Delete");
         cancelBtn.setMinWidth(60);
         saveBtn.setMinWidth(60);
+        deleteBtn.setMinWidth(60);
         BugReport nonEditReport = bugEditControl.getCurrentReport(Integer.parseInt(bugReport.getBugId()));
 
         /* Button Action Event */
@@ -103,8 +105,17 @@ public class BugEditView {
             System.out.println("The closed date: " + bugReport.getDateClosed());
             bugEditControl.saveBugEdit(bugReport, user);
         });
-        cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn);
-        cancelSaveBtnBox.setSpacing(650);
+        
+        deleteBtn.setOnAction(e -> {            
+            //delete function
+            if(bugEditControl.deleteBug(bugReport.getBugId())){
+                dashboardControl.displayDashboard(user);
+           //go back to dashboard after delete
+            }
+        });
+        
+        cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn, deleteBtn);
+        cancelSaveBtnBox.setSpacing(250);
         cancelSaveBtnBox.setAlignment(Pos.CENTER_LEFT);
     }
 

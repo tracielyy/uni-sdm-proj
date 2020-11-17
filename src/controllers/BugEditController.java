@@ -10,10 +10,8 @@ import enums.Category;
 import enums.Classification;
 import enums.Priority;
 import enums.Role;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -22,7 +20,6 @@ import main.Main;
 import entities.BugReport;
 import entities.User;
 import boundaries.BugEditView;
-import boundaries.BugInfoView;
 
 /**
  *
@@ -188,4 +185,15 @@ public class BugEditController {
         return formatter.format(date);
     }
 
+    public boolean deleteBug(String bugId)
+    {
+        boolean recordDeleted = false;
+        BugReport bugReport = new BugReport();
+        
+        if(bugReport.removeDuplicate(bugId))
+            recordDeleted = true;
+       
+        return recordDeleted;
+    }
+    
 }

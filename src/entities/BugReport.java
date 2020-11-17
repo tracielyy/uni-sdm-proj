@@ -448,4 +448,29 @@ public class BugReport {
         return bugReportStatsArrayList;
     }
     
+    public boolean removeDuplicate(String bugId){
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        boolean deleted = false;
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            /* 6 insert elements */
+            stm = dbCon.prepareStatement("DELETE FROM BugReports " + "WHERE bugId = ?");            
+            stm.setInt(1, Integer.parseInt(bugId));
+            stm.execute(); // insert value to database
+            deleted = true;
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+        return deleted;
+    }
 }
