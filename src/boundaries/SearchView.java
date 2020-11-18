@@ -130,6 +130,7 @@ public class SearchView
                             setGraphic(null);
                             setText(null);
                         } else {
+                            link.setId("tableLink");    // CSS
                             link.setOnAction(event -> {
                                 BugReport bugReport = getTableView().getItems().get(getIndex());
                                 bugInfoControl.displayBugInfo(bugReport, user);

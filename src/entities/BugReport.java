@@ -251,6 +251,7 @@ public class BugReport {
         this.count.set(count);
     }
     
+    @Override
     public String toString() {
         String bugStr = "Bug ID: " + bugId.get() + ", product category: " + product.get() + ", priority is: " + priority.get() + ", classification type is: " + type.get();
         return bugStr;
@@ -271,8 +272,21 @@ public class BugReport {
             rs = stm.executeQuery();
             while (rs.next()) // cursor points to the first row
             {
-                BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), rs.getString("priority"), rs.getString("bugStatus"),
-                        rs.getString("assignee"), rs.getString("dateReported"), rs.getString("developer"), rs.getString("dateClosed"), rs.getString("product"), rs.getString("classification"),
+                String priority="";
+                String dateClosed="";
+                String developer ="";
+                if(rs.getString("priority")!=null){
+                    priority = rs.getString("priority");
+                }
+                if(rs.getString("dateClosed")!= null){
+                    dateClosed = rs.getString("dateClosed");
+                }
+                if(rs.getString("developer")!= null){
+                    developer = rs.getString("developer");
+                }
+                
+                BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), priority, rs.getString("bugStatus"),
+                        rs.getString("assignee"), rs.getString("dateReported"),developer, dateClosed, rs.getString("product"), rs.getString("classification"),
                         rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
                 bugReportArrayList.add(bugReport);
             }

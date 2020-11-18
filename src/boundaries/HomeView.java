@@ -28,6 +28,7 @@ import entities.User;
 
 // Home Page UI
 public class HomeView {
+
     ScrollPane scroll = new ScrollPane();
     /* Controller Objects */
     LoginController loginControl = new LoginController();
@@ -184,19 +185,23 @@ public class HomeView {
         searchBar.setMaxWidth(300);
 
 //         call Search View
-        Label note = new Label("Please select a search option");
+        Label note = new Label("Please make sure search option and search field is not EMPTY");
+        note.setVisible(false);
+        noteBox.getChildren().add(note);
+        noteBox.setAlignment(Pos.CENTER);
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
-                if (filterOption.getValue() != null && !filterOption.getValue().toString().isEmpty()) {
+                // Check if the dropdown opt is empty    AND Check if user input is empty
+                if (filterOption.getValue() != null && !filterOption.getValue().toString().isEmpty()
+                        && searchBar.getText() != null && !searchBar.getText().isEmpty() && searchBar.getText().trim().length() >0) {
+                    note.setVisible(false);
                     searchControl.displaySearch(user, searchBar.getText().toLowerCase(), filterOption.getValue().toString());
                 } else {
                     note.setTextFill(Color.RED);
                     note.setVisible(true);
-
-                    noteBox.getChildren().add(note);
-                    noteBox.setAlignment(Pos.CENTER);
                 }
             }
+
         };
         searchBar.addEventFilter(KeyEvent.KEY_RELEASED, enterHandler);
         /* Add to Container */
