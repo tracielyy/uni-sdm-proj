@@ -49,6 +49,8 @@ public class BugInfoController {
     }
 
     public String getDuration(String dStart) {
+        String output;
+
         long timeDiff = 0;
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         try {
@@ -56,31 +58,33 @@ public class BugInfoController {
             Date start = formatter.parse(dStart);
             Date end = formatter.parse(formatter.format(current));
             timeDiff = end.getTime() - start.getTime();  // in milliseconds
-        } catch (ParseException e) {
-            e.printStackTrace();
-        }
-        /* Days working but not hours and mins due to the way it is stored */
-        int duration;
-        long yearsDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) / 365l;
-        long daysDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) % 365;
-        long hoursDiff = TimeUnit.MILLISECONDS.toHours(timeDiff) % 24;
-        long minsDiff = TimeUnit.MILLISECONDS.toMinutes(timeDiff) % 60;
-        String output;
-        if (yearsDiff >= 1) {
-            duration = (int) yearsDiff;
-            output = duration + " year(s) ago";
-        } else if (daysDiff >= 1) {
-            duration = (int) daysDiff;
-            output = duration + " day(s) ago";
-        } else if (hoursDiff >= 1) {
+            /* Days working but not hours and mins due to the way it is stored */
+            int duration;
+            long yearsDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) / 365l;
+            long daysDiff = TimeUnit.MILLISECONDS.toDays(timeDiff) % 365;
+            long hoursDiff = TimeUnit.MILLISECONDS.toHours(timeDiff) % 24;
+            long minsDiff = TimeUnit.MILLISECONDS.toMinutes(timeDiff) % 60;
+
+            if (yearsDiff >= 1) {
+                duration = (int) yearsDiff;
+                output = duration + " year(s) ago";
+            } else if (daysDiff >= 1) {
+                duration = (int) daysDiff;
+                output = duration + " day(s) ago";
+            } else if (hoursDiff >= 1) {
 //            duration = (int) hoursDiff;
 //            output = duration + " hour(s)";
-            output = "today";
-        } else {
+                output = "today";
+            } else {
 //            duration = (int) minsDiff;
 //            output = duration + " min(s)";
-            output = "today";
+                output = "today";
+            }
+
+        } catch (ParseException e) {
+            output ="";
         }
+
         return output;
     }
 

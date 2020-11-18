@@ -311,7 +311,7 @@ public class BugInfoView {
         // Display All the Attachments
         ArrayList<Attachment> attachList = bugInfoControl.getAttachmentList(bugReport);
         /* Display the attachment related to the bug report */
-        if (attachList.size() > 0) { // check if the list is empty
+        if (!attachList.isEmpty()) { // check if the list is empty
             for (Attachment a : attachList) {
                 String username = a.getUsername();
                 Label theFileName = new Label(a.getFileName());
@@ -379,7 +379,7 @@ public class BugInfoView {
         HBox dateBox = new HBox();
 
         Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()));
-        if (bugReport.getDateClosed() != null) {
+        if (bugReport.getDateClosed() != null && !"".equals(bugReport.getDateClosed())) {
             Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()));
             dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
         } else {

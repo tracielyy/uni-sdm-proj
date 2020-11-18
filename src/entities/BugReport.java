@@ -275,13 +275,13 @@ public class BugReport {
                 String priority="";
                 String dateClosed="";
                 String developer ="";
-                if(rs.getString("priority")!=null){
+                if(rs.getString("priority")!=null || "".equals(rs.getString("priority"))){
                     priority = rs.getString("priority");
                 }
-                if(rs.getString("dateClosed")!= null){
+                if(rs.getString("dateClosed")!= null ||"".equals(rs.getString("dateClosed"))){
                     dateClosed = rs.getString("dateClosed");
                 }
-                if(rs.getString("developer")!= null){
+                if(rs.getString("developer")!= null || "".equals(rs.getString("developer"))){
                     developer = rs.getString("developer");
                 }
                 
