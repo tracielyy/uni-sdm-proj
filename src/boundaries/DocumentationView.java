@@ -180,9 +180,6 @@ public class DocumentationView {
         VBox vbox3 = new VBox();
         VBox vbox4 = new VBox();
         VBox vbox5 = new VBox();
-        VBox vbox6 = new VBox();
-        VBox vbox7 = new VBox();
-        VBox vbox8 = new VBox();
         VBox guideInfo = new VBox();
         
         Label label = new Label("2.1 Account Creation");
@@ -214,12 +211,7 @@ public class DocumentationView {
         
         Label label10 = new Label("You can search for bug reports using the advanced search funciton if you want a specific kind of bug\nIf not you can use the search bar to find");
         label10.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));       
-        
-        Label label11 = new Label("2.4.1 Advanced Search");
-        label11.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 15));
-        
-        Label label12 = new Label("Select one of each category and then click on search to find the bug");
-        label12.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 15));
+       
         
         vbox1.getChildren().addAll(label, label2);
         vbox2.getChildren().addAll(label3, label4);
@@ -230,9 +222,9 @@ public class DocumentationView {
         
         
         vbox5.getChildren().addAll(label9, label10);
-        vbox6.getChildren().addAll(label11, label12);
+
         
-        guideInfo.getChildren().addAll(vbox1, vbox2, vbox3, vbox4, vbox5, vbox6);
+        guideInfo.getChildren().addAll(vbox1, vbox2, vbox3, vbox4, vbox5);
         guideInfo.setSpacing(20);
         
         gp.add(naviBox, 0, 0);
