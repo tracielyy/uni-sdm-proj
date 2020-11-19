@@ -305,7 +305,7 @@ public class BugInfoView {
 
     }
 
-    /* Display Attachment Section */
+    /* Display Attachment Section (For all Users) */
     private void displayAttachmentList(BugReport bugReport) {
 
         // Display All the Attachments
@@ -534,7 +534,7 @@ public class BugInfoView {
         displayBugInfo(bugReport);
 //        displayTitleNavigation(user); // Scene title and navigation
         displayCategory(bugReport);
-        displayPeople(bugReport);
+        displayPeople(bugReport);   // assignee, reporter, triager
         displayDetails(bugReport, user);
         displayComments(bugReport, user);
 
