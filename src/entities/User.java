@@ -10,11 +10,11 @@ import utils.ConnectionUtil;
 
 public class User {
 
-    private static User currentUser; // current login user
     private String username; // email
     private String password;
     private Role role;
     private int uId;
+
     //default constructor
     public User() {
 
@@ -33,9 +33,10 @@ public class User {
         this.role = role;
     }
 
-    public void setUID(int uId){
+    public void setUID(int uId) {
         this.uId = uId;
     }
+
     public void setUsername(String username) {
         this.username = username;
     }
@@ -47,7 +48,8 @@ public class User {
     public void setRole(Role role) {
         this.role = role;
     }
-    public int getUID(){
+
+    public int getUID() {
         return uId;
     }
 
@@ -64,17 +66,8 @@ public class User {
         return role;
     }
 
-    public void setCurrentUser(User user) {
-        System.out.println("Setting current user"); // debug
-        currentUser = user;
-    }
 
-    public User getCurrentUser() {
-        System.out.println("Getting current user"); // debug
-        return currentUser;
-    }
-    
-      public Role retrieveRole(String username) {
+    public Role retrieveRole(String username) {
         System.out.println("Retrieving Role of " + username);
         Connection dbCon = null;
         PreparedStatement stm = null;
@@ -84,12 +77,12 @@ public class User {
         try {
             dbCon = ConnectionUtil.connectdb();
             stm = dbCon.prepareStatement("SELECT role FROM Users WHERE email = ? ");
-            stm.setString(1,username);
+            stm.setString(1, username);
             rs = stm.executeQuery();
             while (rs.next()) // cursor points to the first row
             {
-                role =Role.valueOf(rs.getString(1));
-                System.out.println("Assign Role: "+ role);
+                role = Role.valueOf(rs.getString(1));
+                System.out.println("Assign Role: " + role);
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -104,8 +97,8 @@ public class User {
         }
         return role;
     }
-    
-      public ArrayList<User> retrieveDeveloper() {
+
+    public ArrayList<User> retrieveDeveloper() {
         System.out.print("Retrieving Developer");
         Connection dbCon = null;
         PreparedStatement stm = null;
@@ -136,8 +129,6 @@ public class User {
         }
         return uArrayList;
     }
-
-
 
     public ArrayList<User> retrieveTriager() {
         System.out.print("Retrieving Triager");
@@ -171,6 +162,7 @@ public class User {
         return uArrayList;
     }
 
+    /* For login */
     public ArrayList<User> retrieveUser() {
         System.out.println("Retrieve user");
         Connection dbCon = null;
