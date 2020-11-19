@@ -19,7 +19,6 @@ import utils.ConnectionUtil;
 public class BugReport {
 
     private SimpleStringProperty bugId;
-    private SimpleStringProperty title;
     private SimpleStringProperty priority;
     private SimpleStringProperty status;
     private SimpleStringProperty assignee;
@@ -27,8 +26,8 @@ public class BugReport {
     private SimpleStringProperty dateClosed;
     private SimpleStringProperty product;
     private SimpleStringProperty type;
-    private SimpleStringProperty reporter;
-    private SimpleStringProperty triager;
+    private SimpleStringProperty reporter;  // quinn@ice.com
+    private SimpleStringProperty triager;   // han@ice.com
     private SimpleStringProperty developer;
     private SimpleStringProperty description;
     private SimpleStringProperty comments;
