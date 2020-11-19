@@ -80,19 +80,32 @@ public class BugEditView {
     VBox detailSection = new VBox();
 
     /* Attachment */
-    VBox attachmentSection = new VBox();    
-    
+    VBox attachmentSection = new VBox();
+
+    //  Delete Button
+    private void deleteBtn(BugReport bugReport, User user) {
+        deleteBtn = new Button("Delete");
+        deleteBtn.setMinWidth(60);
+        deleteBtn.setOnAction(e -> {
+            //delete function
+            if (bugEditControl.deleteBug(bugReport.getBugId())) {
+                dashboardControl.displayDashboard(user);
+                //go back to dashboard after delete
+            }
+        });
+        cancelSaveBtnBox.getChildren().addAll(deleteBtn);
+    }
+
     /* Display Cancel and Save Button */
     private void displayActionButton(BugReport bugReport, User user) {
         cancelBtn = new Button("Cancel");
         saveBtn = new Button("Save");
-        deleteBtn = new Button("Delete");
         cancelBtn.setMinWidth(60);
         saveBtn.setMinWidth(60);
-        deleteBtn.setMinWidth(60);
+
         BugReport nonEditReport = bugEditControl.getCurrentReport(Integer.parseInt(bugReport.getBugId()));
 
-        /* Button Action Event */
+        //  Button Action Event
         cancelBtn.setOnAction(e -> {
             System.out.println(nonEditReport.getProduct() + nonEditReport.getType() + nonEditReport.getPriority());
             bugInfoControl.displayBugInfo(nonEditReport, user);
@@ -105,35 +118,39 @@ public class BugEditView {
             System.out.println("The closed date: " + bugReport.getDateClosed());
             bugEditControl.saveBugEdit(bugReport, user);
         });
-        
-        deleteBtn.setOnAction(e -> {            
-            //delete function
-            if(bugEditControl.deleteBug(bugReport.getBugId())){
-                dashboardControl.displayDashboard(user);
-           //go back to dashboard after delete
-            }
-        });
-        
-        cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn, deleteBtn);
-        cancelSaveBtnBox.setSpacing(250);
+
+        cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn);
+        cancelSaveBtnBox.setSpacing(100);
         cancelSaveBtnBox.setAlignment(Pos.CENTER_LEFT);
     }
 
+    //  Triager Button
+    private void triagerButton(BugReport bugReport, User user) {
+        /* Save and Cancel Button */
+        displayActionButton(bugReport, user);
+        deleteBtn(bugReport, user); // Only for Triager to delete duplicates
+    }
+
+    private void normalButton(BugReport bugReport, User user) {
+        /* Save and Cancel Button */
+        displayActionButton(bugReport, user);
+    }
 
     /* Display UI Navigation */
     public void displayTriagerNavi(User user) {
-                
         link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Statistics");
         link[3] = new Hyperlink("Logout"); // if user is logged in
 
+        // Link to other controller for navigation
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashboardControl.displayDashboard(user)); // dashboard page
         link[2].setOnAction(e -> statsControl.displayReport(user));
         link[3].setOnAction(e -> loginControl.LogOut());
 
+        // Add the link to the container
         linkBox.getChildren().addAll(link);
         linkBox.setAlignment(Pos.CENTER);
         linkBox.setMinWidth(USE_PREF_SIZE);
@@ -144,17 +161,17 @@ public class BugEditView {
         infoTitle.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         headerBox.getChildren().addAll(infoTitle, linkBox);
         headerBox.setSpacing(300);
-        headerBox.setAlignment(Pos.CENTER);        
+        headerBox.setMinWidth(USE_PREF_SIZE);
+        headerBox.setAlignment(Pos.CENTER);
     }
 
+    //  Normal Navigation Excluding Triager
     public void displayNormalNavi(User user) {
-             
-        
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
-        
+
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashboardControl.displayDashboard(user)); // dashboard page
         link[2].setOnAction(e -> loginControl.LogOut());
@@ -169,10 +186,10 @@ public class BugEditView {
         infoTitle.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
         headerBox.getChildren().addAll(infoTitle, linkBox);
         headerBox.setSpacing(300);
-        headerBox.setAlignment(Pos.CENTER);        
+        headerBox.setAlignment(Pos.CENTER);
     }
 
-      /* Display Bug Info */
+    /* Display Bug Info */
     public void displayBugInfo(BugReport bugReport) {
 
         //VBox to hold the open date, close date, bug id and bug title in one section
@@ -190,15 +207,16 @@ public class BugEditView {
         idBox.getChildren().addAll(idLbl, id);
         HBox dateBox = new HBox();
 
+        //  Date Labels
         Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()));
         if (bugReport.getDateClosed() != null) {
-            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()) );
+            Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()));
             dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
         } else {
             dateBox.getChildren().addAll(openDateLbl);
         }
         dateBox.setSpacing(15);
-        infoRow1.getChildren().addAll(idBox,dateBox);
+        infoRow1.getChildren().addAll(idBox, dateBox);
         Label bugTitleLbl = new Label("Bug Title:");
         Label bugTitle = new Label(bugReport.getTitle().getText());
         titleBox.getChildren().addAll(bugTitleLbl, bugTitle);
@@ -220,9 +238,11 @@ public class BugEditView {
         typeBox.setAlignment(Pos.CENTER);
         priorityBox.setSpacing(10);
 
+        //  Category
         Label category = new Label("Category"); //Section label
         category.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 20));
 
+        // Product
         Label productLbl = new Label("Product:");
         productLbl.setTextFill(Color.DIMGREY);
         ComboBox product = new ComboBox(FXCollections.observableArrayList(bugEditControl.categoryOpt()));
@@ -237,6 +257,7 @@ public class BugEditView {
         });
         productBox.getChildren().addAll(productLbl, product);
 
+        // Type
         Label typeLbl = new Label("Type:");
         typeLbl.setTextFill(Color.DIMGREY);
         ComboBox type = new ComboBox(FXCollections.observableArrayList(bugEditControl.classificationOpt()));
@@ -262,6 +283,7 @@ public class BugEditView {
         });
         priorityBox.getChildren().addAll(priorityLbl, priority);
 
+        // Add to Container
         categoryRow1.getChildren().addAll(productBox, typeBox);
         categorySection.setSpacing(10);
         categorySection.getChildren().addAll(category, categoryRow1, priorityBox);
@@ -435,14 +457,14 @@ public class BugEditView {
 
     /* Default View */
     private void basicBugEditView(BugReport bugReport, User user) {
-        /* Save and Cancel Button */
-        displayActionButton(bugReport, user);
+
 
         /* Navigation and Header  */
-        if(user.getRole() == Role.Triager)
+        if (user.getRole() == Role.Triager) {
             displayTriagerNavi(user);
-        else
+        } else {
             displayNormalNavi(user);
+        }
 
         /* Bug Info */
         displayBugInfo(bugReport);
@@ -472,6 +494,7 @@ public class BugEditView {
     /* Reviewer Editable Bug Information UI */
     public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
         /* --------------- Custom --------------- */
+        normalButton(bugReport, user);
         displayCategory(bugReport);
         displayPeople(bugReport, user);
         /* --------------- Basic View --------------- */
@@ -484,6 +507,7 @@ public class BugEditView {
     /* Developer Editable Bug Information UI */
     public ScrollPane DeveloperBugEditView(BugReport bugReport, User user) {
         /* --------------- Custom --------------- */
+        normalButton(bugReport, user);
         displayCategory(bugReport);
         editablePeople(bugReport, user); // People Section (Editable)
         /* --------------- Basic View --------------- */
@@ -494,8 +518,8 @@ public class BugEditView {
 
     /* Triager Editable Bug Information UI */
     public ScrollPane TriagerBugEditView(BugReport bugReport, User user) {
-
         /* --------------- Custom --------------- */
+        triagerButton(bugReport, user); // delete button special to triager only
         editableCategory(bugReport, user);  // Category Section (Editable)
         editablePeople(bugReport, user); // People Section (Editable)
         /* --------------- Basic View --------------- */
