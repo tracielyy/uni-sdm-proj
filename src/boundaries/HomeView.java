@@ -34,7 +34,6 @@ public class HomeView {
     LoginController loginControl = new LoginController();
     DashboardController dashboardControl = new DashboardController();
     BugReportController bugReportControl = new BugReportController();
-    AdvancedSearchController advancedSearchControl = new AdvancedSearchController();
     DocumentationController documentControl = new DocumentationController();
     SearchController searchControl = new SearchController();
     StatisticsController statsControl = new StatisticsController();
@@ -59,11 +58,12 @@ public class HomeView {
     private TextField searchBar;
     private Image documentationIcon, advSearchIcon, submitIcon;
     private ImageView documentation, advancedSearch, submitNewBug;
+    //  Task :  Reduced to bug title, assignee, keyword (description, title) 
     private ComboBox filterOption = new ComboBox(FXCollections.observableArrayList("Bug ID", "Bug Title", "Priority", "Bug Status", "Assignee", "Date Reported",
             "Date Closed", "Product", "Type", "Reporter", "Triager", "Developer"));
     HBox noteBox = new HBox();
     GridPane gp;
-
+    // Triager only navigation
     public void displayTriagerNavi(User user) {
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Dashboard");
@@ -83,12 +83,13 @@ public class HomeView {
         naviBox.setSpacing(500.0);
         naviBox.setAlignment(Pos.CENTER);
     }
-
+    // Users Exclude Triager
     public void displayNormalNavi(User user) {
         link = new Hyperlink[2];
         link[0] = new Hyperlink("Dashboard");
         link[1] = new Hyperlink("Logout"); // if user is logged in
 
+        //  Action Event 
         link[0].setOnAction(e -> dashboardControl.displayDashboard(user)); // dashboard page
         link[1].setOnAction(e -> loginControl.LogOut());
 
@@ -109,9 +110,9 @@ public class HomeView {
         grpLogo = new ImageView(new Image(ic,
                 150, 80, false, false)); // place image in image view    
     }
-
+    // Common Button For All Users
     public void displayCommonBtn(User user) {
-        //create icons for documentation, advanced search and submit new bug
+        //create icons for documentation
         documentationIcon = new Image("icons/Documentation.jpg");
         documentation = new ImageView(documentationIcon);
         documentation.setFitHeight(80);
@@ -127,30 +128,11 @@ public class HomeView {
         };
         documentationBtn.addEventFilter(ActionEvent.ACTION, documentationEventHandler);
 
-        advSearchIcon = new Image("icons/AdvancedSearch.jpg");
-        advancedSearch = new ImageView(advSearchIcon);
-        advancedSearch.setFitHeight(80);
-        advancedSearch.setPreserveRatio(true);
-        advancedSearchBtn = new Button();
-
-        advancedSearchBtn.setGraphic(advancedSearch);
-        advancedSearchBtn.getStyleClass().add("btnGraphicWhite");
-        advsearch = new Label("Advanced Search");
-        advsearch.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 12));
-
-        // call AdvanceSearchView
-        EventHandler<ActionEvent> advSearchEventHandler = (ActionEvent e) -> {
-            advancedSearchControl.displayAdvancedSearch(user);
-        };
-        advancedSearchBtn.addEventFilter(ActionEvent.ACTION, advSearchEventHandler);
-
         /* Adding to container */
         documentBox.getChildren().addAll(documentationBtn, document);
         documentBox.setSpacing(10.0);
-        advancedSearchBox.getChildren().addAll(advancedSearchBtn, advsearch);
-        advancedSearchBox.setSpacing(10.0);
 
-        homeBox.getChildren().addAll(documentBox, advancedSearchBox);
+        homeBox.getChildren().addAll(documentBox);
         homeBox.setSpacing(50.0);
         homeBox.setAlignment(Pos.CENTER);
     }
