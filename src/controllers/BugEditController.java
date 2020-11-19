@@ -27,7 +27,7 @@ import boundaries.BugEditView;
  */
 public class BugEditController {
 
-    int width = 900;
+    int width = 950;
     int height = 500;
 
     Scene BugEditScene;
@@ -55,6 +55,7 @@ public class BugEditController {
         Main.getStage().setScene(BugEditScene);
     }
 
+    /* Check if Developer is Assigned to the bug */
     public boolean developerAssigned(String assignee) {
         User user = new User();
         /* Get Assignee Role */
@@ -190,6 +191,7 @@ public class BugEditController {
         boolean recordDeleted = false;
         BugReport bugReport = new BugReport();
         
+        // call BugReport Entity
         if(bugReport.removeDuplicate(bugId))
             recordDeleted = true;
        
