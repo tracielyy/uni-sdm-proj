@@ -10,6 +10,7 @@ import enums.Role;
 import main.Main;
 import entities.User;
 import entities.BugReport;
+import java.util.ArrayList;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -24,8 +25,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.*;
 import static javafx.scene.layout.Region.USE_PREF_SIZE;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
+import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 
 
@@ -145,14 +148,22 @@ public class SearchView
         };
         titleCol.setCellValueFactory(new PropertyValueFactory<BugReport, Hyperlink>("title"));
         titleCol.setCellFactory(hlinkFactory);
-        ObservableList<BugReport> data = FXCollections.observableArrayList(searchControl.getSearchResult(input, condition));
-        table.setItems(data);
-        
         VBox vbox = new VBox();
         vbox.setSpacing(10);
-        
-        vbox.getChildren().addAll(naviBox, table);
-        
+        ArrayList<BugReport> searchResult = searchControl.getSearchResult(input, condition);
+        if (!searchResult.isEmpty()) {
+            ObservableList<BugReport> data = FXCollections.observableArrayList(searchResult);
+            table.setItems(data);
+            
+            vbox.getChildren().addAll(naviBox, table);
+        }       
+        else {
+            Label lbl = new Label("Cannot Find search Results");
+            lbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
+            lbl.setTextFill(Color.RED);
+            vbox.getChildren().addAll(naviBox, lbl);
+        }   
+
         gp.add(vbox, 0 ,0);
         return gp;
     }

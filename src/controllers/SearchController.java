@@ -31,15 +31,6 @@ public class SearchController
         searchResults = new ArrayList<>();
         switch(condition)
         {
-            case "Bug ID":
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getBugId().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
             case "Bug Title":
                 for (int i=0; i<bugReports.size(); i++)
                 {
@@ -49,25 +40,7 @@ public class SearchController
                     }
                 }
                 break;
-            case "Priority": 
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getPriority().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Bug Status":
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getStatus().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Assignee": 
+           case "Assignee": 
                 for (int i=0; i<bugReports.size(); i++)
                 {
                     if (input.equals(bugReports.get(i).getAssignee().toLowerCase())){
@@ -76,68 +49,10 @@ public class SearchController
                     }
                 }
                 break;
-            case "Date Reported": 
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getDateReported().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Date Closed": 
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getDateClosed().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Product": 
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getProduct().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Type": 
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getType().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Reporter": 
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getReporter().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Triager": 
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getTriager().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
-                break;
-            case "Developer":
-                for (int i=0; i<bugReports.size(); i++)
-                {
-                    if (input.equals(bugReports.get(i).getDeveloper().toLowerCase())){
-                        searchResults.add(bugReports.get(i));
-                        System.out.println (searchResults.size());
-                    }
-                }
+           case "Keyword":                 
+                String str = "'%" + input + "%'";                                        
+                searchResults = bugReport.getSearchResults(input);
+                System.out.println (searchResults.size());                
                 break;
         }
         return searchResults;

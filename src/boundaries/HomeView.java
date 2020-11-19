@@ -59,8 +59,7 @@ public class HomeView {
     private Image documentationIcon, advSearchIcon, submitIcon;
     private ImageView documentation, advancedSearch, submitNewBug;
     //  Task :  Reduced to bug title, assignee, keyword (description, title) 
-    private ComboBox filterOption = new ComboBox(FXCollections.observableArrayList("Bug ID", "Bug Title", "Priority", "Bug Status", "Assignee", "Date Reported",
-            "Date Closed", "Product", "Type", "Reporter", "Triager", "Developer"));
+    private ComboBox filterOption = new ComboBox(FXCollections.observableArrayList("Bug Title", "Assignee", "Keyword"));
     HBox noteBox = new HBox();
     GridPane gp;
     // Triager only navigation

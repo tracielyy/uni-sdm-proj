@@ -486,4 +486,68 @@ public class BugReport {
         }
         return deleted;
     }
+    public ArrayList<BugReport> getSearchResults(String input) {
+        Connection dbCon = null;
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        ArrayList<BugReport> bugReportArrayList = new ArrayList<>();
+        
+        //try connecting to database
+        try {
+            dbCon = ConnectionUtil.connectdb();
+            String query = "SELECT * FROM BugReports WHERE (bugId LIKE ? OR priority LIKE ? OR bugStatus LIKE ? OR dateReported LIKE ? "
+                            + "OR dateClosed LIKE ? OR developer LIKE ? OR product LIKE ? OR classification LIKE ? OR reporter LIKE ?"
+                            + "OR triager LIKE ? OR descriptions LIKE ?);";
+            stm = dbCon.prepareStatement(query);
+            if (input.matches (".*\\d.*")) {
+                stm.setInt(1, Integer.parseInt(input));
+            }
+            else {
+                stm.setInt(1, 0);
+            }
+            stm.setString(2, input);
+            stm.setString(3, input);
+            stm.setString(4, input);
+            stm.setString(5, input);
+            stm.setString(6, input);
+            stm.setString(7, input);
+            stm.setString(8, input);
+            stm.setString(9, input);
+            stm.setString(10, input);
+            stm.setString(11, input);
+            rs = stm.executeQuery();            
+                while (rs.next()) // cursor points to the first row
+                {
+                    String priority="";
+                    String dateClosed="";
+                    String developer ="";
+                    if(rs.getString("priority")!=null || "".equals(rs.getString("priority"))){
+                        priority = rs.getString("priority");
+                    }
+                    if(rs.getString("dateClosed")!= null ||"".equals(rs.getString("dateClosed"))){
+                        dateClosed = rs.getString("dateClosed");
+                    }
+                    if(rs.getString("developer")!= null || "".equals(rs.getString("developer"))){
+                        developer = rs.getString("developer");
+                    }
+
+                    BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), priority, rs.getString("bugStatus"),
+                            rs.getString("assignee"), rs.getString("dateReported"),developer, dateClosed, rs.getString("product"), rs.getString("classification"),
+                            rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
+                    bugReportArrayList.add(bugReport);
+                }
+            
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                rs.close();
+                stm.close();
+                dbCon.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+         return bugReportArrayList;
+        }
+    }
 }
