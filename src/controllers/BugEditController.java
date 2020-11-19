@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package controllers;
 
 import enums.BugStatus;
@@ -21,17 +16,13 @@ import entities.BugReport;
 import entities.User;
 import boundaries.BugEditView;
 
-/**
- *
- * @author yanyi
- */
+
 public class BugEditController {
 
     int width = 950;
     int height = 500;
 
     Scene BugEditScene;
-
     HashSet bugStatusOpt;
 
     /* Display Edit View */
@@ -145,6 +136,7 @@ public class BugEditController {
         return productSet;
     }
 
+    // List of users roles
     public List<String> userType() {
         List<String> userTypeSet = new ArrayList<>();
         for (Role r : Role.values()) {
@@ -158,12 +150,18 @@ public class BugEditController {
         return br.retrieveCurrentReport(bugId);
     }
 
+    // Display the list of assignee
     public List<String> getAssigneeList(BugReport bugReport) {
         User user = new User();
-        ArrayList<User> devList = user.retrieveDeveloper();
+        ArrayList<User> devList ;
         List<String> assigneeList = new ArrayList<>();
 
+        // Will only display whole list of developer if it was not prior assigned
         if (bugReport.getDeveloper() == null) {
+            
+            // Will be retrieved if developer not found
+            devList = user.retrieveDeveloper();
+            
             /* Add Developer List */
             devList.forEach(u -> {
                 assigneeList.add("[" + Role.Developer.name() + "] " + u.getUsername());
@@ -175,10 +173,10 @@ public class BugEditController {
         /* Add Reporter */
         assigneeList.add("[" + Role.Reporter.name() + "] " + bugReport.getReporter());
 
-        /* Sorting */
         return assigneeList;
     }
 
+    // Will return current date
     public String getClosedDate() {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         Date date = new Date();
@@ -186,16 +184,16 @@ public class BugEditController {
         return formatter.format(date);
     }
 
-    public boolean deleteBug(String bugId)
-    {
+    public boolean deleteBug(String bugId) {
         boolean recordDeleted = false;
         BugReport bugReport = new BugReport();
-        
+
         // call BugReport Entity
-        if(bugReport.removeDuplicate(bugId))
+        if (bugReport.removeDuplicate(bugId)) {
             recordDeleted = true;
-       
+        }
+
         return recordDeleted;
     }
-    
+
 }

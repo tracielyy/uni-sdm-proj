@@ -31,9 +31,8 @@ import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 
+public class SearchView {
 
-public class SearchView
-{
     GridPane gp;
     HomeController homeControl = new HomeController();
     LoginController loginControl = new LoginController();
@@ -41,16 +40,16 @@ public class SearchView
     SearchController searchControl = new SearchController();
     StatisticsController statsControl = new StatisticsController();
     DashboardController dashControl = new DashboardController();
-    
+
     private Hyperlink link[]; // navigation links
-    
+
     HBox linkBox = new HBox(4);
     HBox naviBox = new HBox(2);
 
     private Label searchLbl = new Label();
-    
+
     public void displayTriagerNavi(User user) {
-              
+
         link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -73,12 +72,12 @@ public class SearchView
     }
 
     public void displayNormalNavi(User user) {
-               
+
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
         link[2] = new Hyperlink("Logout"); // if user is logged in
-        
+
         link[0].setOnAction(e -> homeControl.displayHome(user));
         link[1].setOnAction(e -> dashControl.displayDashboard(user)); // dashboard page
         link[2].setOnAction(e -> loginControl.LogOut());
@@ -92,18 +91,19 @@ public class SearchView
         naviBox.setSpacing(300.0);
         naviBox.setAlignment(Pos.CENTER);
     }
-    
-    public GridPane displaySearchResult(User user, String input, String condition){
-        
+
+    public GridPane displaySearchResult(User user, String input, String condition) {
+
         gp = Main.mainGrid();
-       
+
         searchLbl.setText("Search Results");
         searchLbl.setFont(Font.font("Comic Sans MS", FontPosture.REGULAR, 30));
-       if(user.getRole() == Role.Triager)
+        if (user.getRole() == Role.Triager) {
             displayTriagerNavi(user);
-        else
-            displayNormalNavi(user);       
-        
+        } else {
+            displayNormalNavi(user);
+        }
+
         TableView<BugReport> table = new TableView<>();
         TableColumn bugIdCol = new TableColumn("Bug ID");
         TableColumn titleCol = new TableColumn("Title");
@@ -112,14 +112,14 @@ public class SearchView
         TableColumn assignedToCol = new TableColumn("Assigned To");
         TableColumn dateReportedCol = new TableColumn("Date Reported");
         TableColumn developerCol = new TableColumn("Developer");
-        
+
         bugIdCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("bugId"));
         priorityCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("priority"));
         statusCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("status"));
         assignedToCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("assignee"));
         dateReportedCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("dateReported"));
-        developerCol.setCellValueFactory(new PropertyValueFactory<BugReport,String>("developer"));
-        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol,  statusCol, assignedToCol, dateReportedCol);
+        developerCol.setCellValueFactory(new PropertyValueFactory<BugReport, String>("developer"));
+        table.getColumns().addAll(bugIdCol, titleCol, priorityCol, developerCol, statusCol, assignedToCol, dateReportedCol);
         table.setPrefWidth(650);
         Callback<TableColumn<BugReport, Hyperlink>, TableCell<BugReport, Hyperlink>> hlinkFactory
                 = new Callback<TableColumn<BugReport, Hyperlink>, TableCell<BugReport, Hyperlink>>() {
@@ -154,17 +154,16 @@ public class SearchView
         if (!searchResult.isEmpty()) {
             ObservableList<BugReport> data = FXCollections.observableArrayList(searchResult);
             table.setItems(data);
-            
+
             vbox.getChildren().addAll(naviBox, table);
-        }       
-        else {
-            Label lbl = new Label("Cannot Find search Results");
+        } else {
+            Label lbl = new Label("No Search Result Found");
             lbl.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, FontPosture.REGULAR, 30));
             lbl.setTextFill(Color.RED);
             vbox.getChildren().addAll(naviBox, lbl);
-        }   
+        }
 
-        gp.add(vbox, 0 ,0);
+        gp.add(vbox, 0, 0);
         return gp;
     }
 }

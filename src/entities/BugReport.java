@@ -35,7 +35,7 @@ public class BugReport {
     private SimpleStringProperty stat;
     private SimpleStringProperty count;
     
-    
+    // Default Constructor
     public BugReport() {
 
     }
@@ -256,6 +256,10 @@ public class BugReport {
         return bugStr;
     }
 
+    //============================================
+    //      Methods Accessing Database (Only Called by Controllers)
+    //============================================
+    
     /* get all bug reports from database and store in arraylist */
     public ArrayList<BugReport> retrieveBugReport() {
         Connection dbCon = null;

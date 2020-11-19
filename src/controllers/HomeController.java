@@ -14,10 +14,6 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import main.Main;
 
-/**
- *
- * @author yanyi
- */
 public class HomeController {
     int width = 900;
     int height = 500;

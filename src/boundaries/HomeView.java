@@ -58,10 +58,10 @@ public class HomeView {
     private TextField searchBar;
     private Image documentationIcon, advSearchIcon, submitIcon;
     private ImageView documentation, advancedSearch, submitNewBug;
-    //  Task :  Reduced to bug title, assignee, keyword (description, title) 
     private ComboBox filterOption = new ComboBox(FXCollections.observableArrayList("Bug Title", "Assignee", "Keyword"));
     HBox noteBox = new HBox();
     GridPane gp;
+
     // Triager only navigation
     public void displayTriagerNavi(User user) {
         link = new Hyperlink[3];
@@ -82,6 +82,7 @@ public class HomeView {
         naviBox.setSpacing(500.0);
         naviBox.setAlignment(Pos.CENTER);
     }
+
     // Users Exclude Triager
     public void displayNormalNavi(User user) {
         link = new Hyperlink[2];
@@ -109,6 +110,7 @@ public class HomeView {
         grpLogo = new ImageView(new Image(ic,
                 150, 80, false, false)); // place image in image view    
     }
+
     // Common Button For All Users
     public void displayCommonBtn(User user) {
         //create icons for documentation
@@ -164,17 +166,19 @@ public class HomeView {
         searchBar.setPromptText("Search");
         searchBar.setMinWidth(300);
         searchBar.setMaxWidth(300);
+        
+        filterOption.getSelectionModel().selectFirst();
 
-//         call Search View
+        //  call Search View
         Label note = new Label("Please make sure search option and search field is not EMPTY");
         note.setVisible(false);
         noteBox.getChildren().add(note);
         noteBox.setAlignment(Pos.CENTER);
         EventHandler<KeyEvent> enterHandler = (KeyEvent k) -> {
             if (k.getCode().equals(KeyCode.ENTER)) {
-                // Check if the dropdown opt is empty    AND Check if user input is empty
+                // Check if the dropdown opt is empty    AND    Check if user input is empty
                 if (filterOption.getValue() != null && !filterOption.getValue().toString().isEmpty()
-                        && searchBar.getText() != null && !searchBar.getText().isEmpty() && searchBar.getText().trim().length() >0) {
+                        && searchBar.getText() != null && !searchBar.getText().isEmpty() && searchBar.getText().trim().length() > 0) {
                     note.setVisible(false);
                     searchControl.displaySearch(user, searchBar.getText().toLowerCase(), filterOption.getValue().toString());
                 } else {
@@ -197,7 +201,7 @@ public class HomeView {
         gp.add(noteBox, 0, 4, 3, 1);
         gp.setAlignment(Pos.TOP_CENTER);
 
-//        gp.setGridLinesVisible(true); // for debugging
+        // gp.setGridLinesVisible(true); // for debugging
         scroll.setContent(gp);
         scroll.setFitToWidth(true);
         scroll.setFitToHeight(true);
@@ -205,7 +209,7 @@ public class HomeView {
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
     }
 
-    //return Home Layout
+    // Reporter Home
     public ScrollPane ReporterHome(User user) {
         gp = Main.mainGrid(); // create default grid
         displayLogo();
@@ -217,6 +221,7 @@ public class HomeView {
         return scroll;
     }
 
+    // Triager Home
     public ScrollPane TriagerHome(User user) {
         gp = Main.mainGrid();
         displayLogo();
@@ -227,7 +232,7 @@ public class HomeView {
         return scroll;
     }
 
-    //return Home Layout
+    // Normal User Home Layout
     public ScrollPane Home(User user) {
         gp = Main.mainGrid(); // create default grid
 

@@ -119,6 +119,7 @@ public class BugEditView {
             bugEditControl.saveBugEdit(bugReport, user);
         });
 
+        // Add buttons to container
         cancelSaveBtnBox.getChildren().addAll(cancelBtn, saveBtn);
         cancelSaveBtnBox.setSpacing(100);
         cancelSaveBtnBox.setAlignment(Pos.CENTER_LEFT);
@@ -131,6 +132,7 @@ public class BugEditView {
         deleteBtn(bugReport, user); // Only for Triager to delete duplicates
     }
 
+    // Other Normal Users
     private void normalButton(BugReport bugReport, User user) {
         /* Save and Cancel Button */
         displayActionButton(bugReport, user);

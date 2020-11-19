@@ -71,6 +71,10 @@ public class Attachment {
         return attachmentId;
     }
 
+    //============================================
+    //      Methods Accessing Database (Only Called by Controllers)
+    //============================================
+
     /* Retrieve file */
     public ArrayList<Attachment> getBugAttachment(int bugId) {
         ArrayList<Attachment> attachmentList = new ArrayList<>();

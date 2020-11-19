@@ -87,6 +87,10 @@ public class Comment {
     public void setRemarks(String remarks) {
         this.remarks = remarks;
     }
+    
+    //============================================
+    //      Methods Accessing Database (Only Called by Controllers)
+    //============================================
 
     /* Retrieve List of Comments */
     public ArrayList<Comment> retrieveComment(int bugId) {

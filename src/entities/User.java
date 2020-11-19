@@ -66,7 +66,11 @@ public class User {
         return role;
     }
 
-
+    //============================================
+    //      Methods Accessing Database (Only Called by Controllers)
+    //============================================
+    
+    // Get a specified user's role
     public Role retrieveRole(String username) {
         System.out.println("Retrieving Role of " + username);
         Connection dbCon = null;
@@ -98,6 +102,7 @@ public class User {
         return role;
     }
 
+    // Get the list of developers
     public ArrayList<User> retrieveDeveloper() {
         System.out.print("Retrieving Developer");
         Connection dbCon = null;
@@ -130,6 +135,7 @@ public class User {
         return uArrayList;
     }
 
+    // Get the list of triager
     public ArrayList<User> retrieveTriager() {
         System.out.print("Retrieving Triager");
         Connection dbCon = null;
@@ -162,7 +168,8 @@ public class User {
         return uArrayList;
     }
 
-    /* For login */
+    // For login
+    // Get the list of users
     public ArrayList<User> retrieveUser() {
         System.out.println("Retrieve user");
         Connection dbCon = null;
