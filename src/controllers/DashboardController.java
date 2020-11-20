@@ -5,10 +5,12 @@ import main.Main;
 import entities.User;
 import entities.BugReport;
 import boundaries.DashboardView;
+import enums.BugStatus;
 import enums.Role;
 import java.util.ArrayList;
 
-public class DashboardController {
+public class DashboardController
+{
 
     /* Controller Objects */
     LoginController loginControl = new LoginController();
@@ -17,10 +19,12 @@ public class DashboardController {
     Scene dashboardScene;
 
     /* Route to correct user's display */
-    public void displayDashboard(User user) {
+    public void displayDashboard(User user)
+    {
         Role userRole = user.getRole();
         DashboardView dashboardView = new DashboardView();
-        switch (userRole) {
+        switch (userRole)
+        {
             case Reporter:
                 dashboardScene = new Scene(dashboardView.reporterDashboard(user));
                 break;
@@ -40,36 +44,51 @@ public class DashboardController {
     }
 
     //get all information from database and display according to user name and role
-    public ArrayList<BugReport> retrieveUserBugReports(User user) {
+    public ArrayList<BugReport> retrieveUserBugReports(User user)
+    {
         ArrayList<BugReport> bugReports = bugReport.retrieveBugReport();
         ArrayList<BugReport> userBugReports = new ArrayList<BugReport>();
         Role userRole = user.getRole();
         String username = user.getUsername();
 
-        switch (userRole) {
+        switch (userRole)
+        {
             case Reporter:
-                for (BugReport br : bugReports) {
-                    if (username.equals(br.getReporter())) {
+                for (BugReport br : bugReports)
+                {
+                    if (username.equals(br.getReporter()))
+                    {
                         userBugReports.add(br);
                     }
                 }
                 break;
             case Developer:
-                for (BugReport br : bugReports) {
-                    if (username.equals(br.getDeveloper())) {
+                for (BugReport br : bugReports)
+                {
+                    if (username.equals(br.getDeveloper()))
+                    {
                         userBugReports.add(br);
                     }
                 }
                 break;
             case Triager:
-                for (BugReport br : bugReports) {
-                    if (username.equals(br.getTriager())) {
+                for (BugReport br : bugReports)
+                {
+                    if (username.equals(br.getTriager()))
+                    {
                         userBugReports.add(br);
                     }
                 }
                 break;
             case Reviewer:
-                userBugReports = bugReports;
+                for (BugReport br : bugReports)
+                {
+                    if (br.getStatus().equals(BugStatus.Fixed.name()))
+                    {
+                        userBugReports.add(br);
+
+                    }
+                }
                 break;
         }
 
