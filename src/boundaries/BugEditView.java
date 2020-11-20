@@ -39,7 +39,8 @@ import entities.User;
  *
  * @author yanyi
  */
-public class BugEditView {
+public class BugEditView
+{
 
     private GridPane grid = Main.mainGrid();
     private ScrollPane scrollEditView = new ScrollPane();
@@ -83,12 +84,15 @@ public class BugEditView {
     VBox attachmentSection = new VBox();
 
     //  Delete Button
-    private void deleteBtn(BugReport bugReport, User user) {
+    private void deleteBtn(BugReport bugReport, User user)
+    {
         deleteBtn = new Button("Delete");
         deleteBtn.setMinWidth(60);
-        deleteBtn.setOnAction(e -> {
+        deleteBtn.setOnAction(e ->
+        {
             //delete function
-            if (bugEditControl.deleteBug(bugReport.getBugId())) {
+            if (bugEditControl.deleteBug(bugReport.getBugId()))
+            {
                 dashboardControl.displayDashboard(user);
                 //go back to dashboard after delete
             }
@@ -97,7 +101,8 @@ public class BugEditView {
     }
 
     /* Display Cancel and Save Button */
-    private void displayActionButton(BugReport bugReport, User user) {
+    private void displayActionButton(BugReport bugReport, User user)
+    {
         cancelBtn = new Button("Cancel");
         saveBtn = new Button("Save");
         cancelBtn.setMinWidth(60);
@@ -106,13 +111,16 @@ public class BugEditView {
         BugReport nonEditReport = bugEditControl.getCurrentReport(Integer.parseInt(bugReport.getBugId()));
 
         //  Button Action Event
-        cancelBtn.setOnAction(e -> {
+        cancelBtn.setOnAction(e ->
+        {
             System.out.println(nonEditReport.getProduct() + nonEditReport.getType() + nonEditReport.getPriority());
             bugInfoControl.displayBugInfo(nonEditReport, user);
         });
-        saveBtn.setOnAction(e -> {
+        saveBtn.setOnAction(e ->
+        {
             System.out.println(bugReport.getProduct() + bugReport.getType() + bugReport.getPriority());
-            if (bugReport.getStatus().equals(BugStatus.Closed.name()) && (bugReport.getDateClosed() == null)) {
+            if (bugReport.getStatus().equals(BugStatus.Closed.name()) && (bugReport.getDateClosed() == null || bugReport.getDateClosed().equals("")))
+            {
                 bugReport.setDateClosed(bugEditControl.getClosedDate()); // get the closed date
             }
             System.out.println("The closed date: " + bugReport.getDateClosed());
@@ -126,20 +134,23 @@ public class BugEditView {
     }
 
     //  Triager Button
-    private void triagerButton(BugReport bugReport, User user) {
+    private void triagerButton(BugReport bugReport, User user)
+    {
         /* Save and Cancel Button */
         displayActionButton(bugReport, user);
         deleteBtn(bugReport, user); // Only for Triager to delete duplicates
     }
 
     // Other Normal Users
-    private void normalButton(BugReport bugReport, User user) {
+    private void normalButton(BugReport bugReport, User user)
+    {
         /* Save and Cancel Button */
         displayActionButton(bugReport, user);
     }
 
     /* Display UI Navigation */
-    public void displayTriagerNavi(User user) {
+    public void displayTriagerNavi(User user)
+    {
         link = new Hyperlink[4];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -168,7 +179,8 @@ public class BugEditView {
     }
 
     //  Normal Navigation Excluding Triager
-    public void displayNormalNavi(User user) {
+    public void displayNormalNavi(User user)
+    {
         link = new Hyperlink[3];
         link[0] = new Hyperlink("Home");
         link[1] = new Hyperlink("Dashboard");
@@ -192,7 +204,8 @@ public class BugEditView {
     }
 
     /* Display Bug Info */
-    public void displayBugInfo(BugReport bugReport) {
+    public void displayBugInfo(BugReport bugReport)
+    {
 
         //VBox to hold the open date, close date, bug id and bug title in one section
         HBox infoRow1 = new HBox();  //hold the id hbox and title hbox together       
@@ -211,10 +224,12 @@ public class BugEditView {
 
         //  Date Labels
         Label openDateLbl = new Label("Opened " + bugInfoControl.getDuration(bugReport.getDateReported()));
-        if (bugReport.getDateClosed() != null) {
+        if (!"".equals(bugReport.getDateClosed()))
+        {
             Label closeDateLbl = new Label("Closed " + bugInfoControl.getDuration(bugReport.getDateClosed()));
             dateBox.getChildren().addAll(openDateLbl, closeDateLbl);
-        } else {
+        } else
+        {
             dateBox.getChildren().addAll(openDateLbl);
         }
         dateBox.setSpacing(15);
@@ -228,7 +243,8 @@ public class BugEditView {
         bugInfoSection.getChildren().addAll(infoRow1, titleBox);
     }
 
-    private void editableCategory(BugReport bugReport, User user) {
+    private void editableCategory(BugReport bugReport, User user)
+    {
         /* Category Section (The editables)  */
         HBox productBox = new HBox(2);
         HBox typeBox = new HBox(2);
@@ -249,9 +265,11 @@ public class BugEditView {
         productLbl.setTextFill(Color.DIMGREY);
         ComboBox product = new ComboBox(FXCollections.observableArrayList(bugEditControl.categoryOpt()));
         product.getSelectionModel().select(bugReport.getProduct());
-        product.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+        product.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>()
+        {
             @Override
-            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal)
+            {
                 bugReport.setProduct(newVal);
                 System.out.println("Change listener");
                 System.out.println(bugReport.toString());
@@ -264,9 +282,11 @@ public class BugEditView {
         typeLbl.setTextFill(Color.DIMGREY);
         ComboBox type = new ComboBox(FXCollections.observableArrayList(bugEditControl.classificationOpt()));
         type.getSelectionModel().select(bugReport.getType());
-        type.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+        type.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>()
+        {
             @Override
-            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal)
+            {
                 bugReport.setType(newVal);
             }
         });
@@ -277,9 +297,11 @@ public class BugEditView {
         ComboBox priority = new ComboBox(FXCollections.observableArrayList(bugEditControl.priorityOpt()));
         priority.getSelectionModel().select(bugReport.getPriority());
 
-        priority.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+        priority.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>()
+        {
             @Override
-            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal)
+            {
                 bugReport.setPriority(newVal);
             }
         });
@@ -292,7 +314,8 @@ public class BugEditView {
     }
 
     /* Editable People Section */
-    private void editablePeople(BugReport bugReport, User user) {
+    private void editablePeople(BugReport bugReport, User user)
+    {
         /* Fields */
         HBox assigneeBox = new HBox(2);
         HBox triagerBox = new HBox(2);
@@ -313,11 +336,14 @@ public class BugEditView {
 
         ComboBox assignee = new ComboBox(FXCollections.observableArrayList(bugEditControl.getAssigneeList(bugReport)));
         assignee.getSelectionModel().select(bugReport.getAssignee());
-        assignee.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+        assignee.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>()
+        {
             @Override
-            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal)
+            {
                 bugReport.setAssignee(newVal.split("] ")[1]);
-                if (bugReport.getDeveloper() == null && (bugEditControl.developerAssigned(bugReport.getAssignee()))) {
+                if ((bugReport.getDeveloper() == null || bugReport.getDeveloper().equals(""))&& (bugEditControl.developerAssigned(bugReport.getAssignee())))
+                {
                     bugReport.setDeveloper(newVal.split("] ")[1]);
                 }
             }
@@ -343,7 +369,8 @@ public class BugEditView {
 
 
     /* Display Bug Details */
-    private void editableDetails(BugReport bugReport, User user) {
+    private void editableDetails(BugReport bugReport, User user)
+    {
 
         /* Fields */
         HBox bugStatusBox = new HBox(2);
@@ -359,9 +386,11 @@ public class BugEditView {
 
         ComboBox bugStatus = new ComboBox(FXCollections.observableArrayList(bugEditControl.statusOpt(user)));
         bugStatus.getSelectionModel().select(bugReport.getStatus());
-        bugStatus.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+        bugStatus.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>()
+        {
             @Override
-            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal) {
+            public void changed(ObservableValue<? extends String> ov, String oldVal, String newVal)
+            {
                 bugReport.setStatus(newVal);
             }
         });
@@ -376,7 +405,8 @@ public class BugEditView {
     }
 
     /* Display People Section */
-    private void displayPeople(BugReport bugReport, User user) {
+    private void displayPeople(BugReport bugReport, User user)
+    {
         /* Fields */
         HBox assigneeBox = new HBox(2);
         HBox triagerBox = new HBox(2);
@@ -414,7 +444,8 @@ public class BugEditView {
     }
 
     /* Display Bug Category */
-    private void displayCategory(BugReport bugReport) {
+    private void displayCategory(BugReport bugReport)
+    {
         /* Category Section (The editables)  */
         HBox productBox = new HBox(2);
         HBox typeBox = new HBox(2);
@@ -458,13 +489,14 @@ public class BugEditView {
 
 
     /* Default View */
-    private void basicBugEditView(BugReport bugReport, User user) {
-
-
+    private void basicBugEditView(BugReport bugReport, User user)
+    {
         /* Navigation and Header  */
-        if (user.getRole() == Role.Triager) {
+        if (user.getRole() == Role.Triager)
+        {
             displayTriagerNavi(user);
-        } else {
+        } else
+        {
             displayNormalNavi(user);
         }
 
@@ -494,7 +526,8 @@ public class BugEditView {
     }
 
     /* Reviewer Editable Bug Information UI */
-    public ScrollPane ReviewerBugEditView(BugReport bugReport, User user) {
+    public ScrollPane ReviewerBugEditView(BugReport bugReport, User user)
+    {
         /* --------------- Custom --------------- */
         normalButton(bugReport, user);
         displayCategory(bugReport);
@@ -507,7 +540,8 @@ public class BugEditView {
     }
 
     /* Developer Editable Bug Information UI */
-    public ScrollPane DeveloperBugEditView(BugReport bugReport, User user) {
+    public ScrollPane DeveloperBugEditView(BugReport bugReport, User user)
+    {
         /* --------------- Custom --------------- */
         normalButton(bugReport, user);
         displayCategory(bugReport);
@@ -519,7 +553,8 @@ public class BugEditView {
     }
 
     /* Triager Editable Bug Information UI */
-    public ScrollPane TriagerBugEditView(BugReport bugReport, User user) {
+    public ScrollPane TriagerBugEditView(BugReport bugReport, User user)
+    {
         /* --------------- Custom --------------- */
         triagerButton(bugReport, user); // delete button special to triager only
         editableCategory(bugReport, user);  // Category Section (Editable)

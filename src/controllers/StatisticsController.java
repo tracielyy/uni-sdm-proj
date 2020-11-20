@@ -21,7 +21,7 @@ public class StatisticsController
     public void displayReport(User user)
     {
         StatisticsView reportView = new StatisticsView();
-        Scene reportScene = new Scene(reportView.displayReport(user));
+        Scene reportScene = new Scene(reportView.displayReport(user), 900, 500);
         reportScene.getStylesheets().add("css/MainCSS.css");
         Main.getStage().setScene(reportScene);
     }
