@@ -16,7 +16,8 @@ import javafx.beans.property.StringProperty;
 import javafx.scene.control.Hyperlink;
 import utils.ConnectionUtil;
 
-public class BugReport {
+public class BugReport
+{
 
     private SimpleStringProperty bugId;
     private SimpleStringProperty priority;
@@ -34,14 +35,16 @@ public class BugReport {
     private Hyperlink titleLink;
     private SimpleStringProperty stat;
     private SimpleStringProperty count;
-    
+
     // Default Constructor
-    public BugReport() {
+    public BugReport()
+    {
 
     }
 
     //constructor for dashboard display
-    public BugReport(String bugId, String title, String priority, String status, String assignee, String dateReported, String developer) {
+    public BugReport(String bugId, String title, String priority, String status, String assignee, String dateReported, String developer)
+    {
         this.bugId = new SimpleStringProperty(bugId);
         this.status = new SimpleStringProperty(status);
         this.priority = new SimpleStringProperty(priority);
@@ -53,7 +56,8 @@ public class BugReport {
 
     //constructor for bug info display
     public BugReport(String bugId, String title, String priority, String status, String assignee, String dateReported, String developer,
-            String dateClosed, String product, String type, String reporter, String triager, String description) {
+            String dateClosed, String product, String type, String reporter, String triager, String description)
+    {
         this.bugId = new SimpleStringProperty(bugId);
         this.status = new SimpleStringProperty(status);
         this.priority = new SimpleStringProperty(priority);
@@ -70,7 +74,8 @@ public class BugReport {
     }
 
     /* Copy Constructor */
-    public BugReport(BugReport br) {
+    public BugReport(BugReport br)
+    {
         this.bugId = br.bugId;
         this.status = br.status;
         this.priority = br.priority;
@@ -88,7 +93,8 @@ public class BugReport {
     }
 
     /* Bug Info Display Copy Constructor with additional args */
-    public BugReport(BugReport br, String comments) {
+    public BugReport(BugReport br, String comments)
+    {
         this.bugId = br.bugId;
         this.status = br.status;
         this.priority = br.priority;
@@ -105,153 +111,189 @@ public class BugReport {
         this.comments = new SimpleStringProperty(comments);
 
     }
-    
+
     //constructor for statistics report
-    public BugReport(String stat, String count){
+    public BugReport(String stat, String count)
+    {
         this.stat = new SimpleStringProperty(stat);
         this.count = new SimpleStringProperty(count);
-    }   
-    
-    public String getBugId() {
+    }
+
+    public String getBugId()
+    {
         return bugId.get();
     }
 
-    public Hyperlink getTitle() {
+    public Hyperlink getTitle()
+    {
 //        return title.get();
         return titleLink;
     }
 
-    public String getPriority() {
+    public String getPriority()
+    {
         return priority.get();
     }
 
-    public String getDeveloper() {
+    public String getDeveloper()
+    {
         return developer.get();
     }
 
-    public String getStatus() {
+    public String getStatus()
+    {
         return status.get();
     }
 
-    public String getAssignee() {
+    public String getAssignee()
+    {
         return assignee.get();
     }
 
-    public String getDateReported() {
+    public String getDateReported()
+    {
         return dateReported.get();
     }
 
-    public String getDateClosed() {
+    public String getDateClosed()
+    {
         return dateClosed.get();
     }
 
-    public String getProduct() {
+    public String getProduct()
+    {
         return product.get();
     }
 
-    public String getType() {
+    public String getType()
+    {
         return type.get();
     }
 
-    public String getReporter() {
+    public String getReporter()
+    {
         return reporter.get();
     }
 
-    public String getTriager() {
+    public String getTriager()
+    {
         return triager.get();
     }
 
-    public String getDescription() {
+    public String getDescription()
+    {
         return description.get();
     }
 
-    public String getComments() {
+    public String getComments()
+    {
         return comments.get();
     }
 
-    private String getStat(){
+    private String getStat()
+    {
         return stat.get();
     }
-    
-    private String getCount(){
+
+    private String getCount()
+    {
         return count.get();
     }
-    
-    public StringProperty statProperty(){
+
+    public StringProperty statProperty()
+    {
         return stat;
     }
-    
-    public StringProperty countProperty(){
+
+    public StringProperty countProperty()
+    {
         return count;
-    }    
-    
-    private void setBugId(String bugid) {
+    }
+
+    private void setBugId(String bugid)
+    {
         bugId.set(bugid);
     }
 
-    private void setTitle(String title) {
+    private void setTitle(String title)
+    {
 //        this.title.set(title);
         this.titleLink = new Hyperlink(title);
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(String priority)
+    {
         this.priority.set(priority);
     }
 
-    public void setDeveloper(String developer) {
+    public void setDeveloper(String developer)
+    {
         this.developer.set(developer);
     }
 
-    public void setStatus(String status) {
+    public void setStatus(String status)
+    {
         this.status.set(status);
     }
 
-    public void setAssignee(String assignee) {
+    public void setAssignee(String assignee)
+    {
         this.assignee.set(assignee);
     }
 
-    private void setDateReported(String dateReported) {
+    private void setDateReported(String dateReported)
+    {
         this.dateReported.set(dateReported);
     }
 
-    public void setDateClosed(String dateClosed) {
+    public void setDateClosed(String dateClosed)
+    {
         this.dateClosed.set(dateClosed);
     }
 
-    public void setProduct(String product) {
+    public void setProduct(String product)
+    {
         this.product.set(product);
     }
 
-    public void setType(String type) {
+    public void setType(String type)
+    {
         this.type.set(type);
     }
 
-    private void setReporter(String reporter) {
+    private void setReporter(String reporter)
+    {
         this.reporter.set(reporter);
     }
 
-    private void setTriager(String triager) {
+    private void setTriager(String triager)
+    {
         this.triager.set(triager);
     }
 
-    private void setDescription(String description) {
+    private void setDescription(String description)
+    {
         this.description.set(description);
     }
 
-    private void setComments(String comments) {
+    private void setComments(String comments)
+    {
         this.comments.set(comments);
     }
 
-    private void setStat(String stat){
+    private void setStat(String stat)
+    {
         this.stat.set(stat);
     }
-    
-    private void setCount(String count){
+
+    private void setCount(String count)
+    {
         this.count.set(count);
     }
-    
+
     @Override
-    public String toString() {
+    public String toString()
+    {
         String bugStr = "Bug ID: " + bugId.get() + ", product category: " + product.get() + ", priority is: " + priority.get() + ", classification type is: " + type.get();
         return bugStr;
     }
@@ -259,9 +301,9 @@ public class BugReport {
     //============================================
     //      Methods Accessing Database (Only Called by Controllers)
     //============================================
-    
     /* get all bug reports from database and store in arraylist */
-    public ArrayList<BugReport> retrieveBugReport() {
+    public ArrayList<BugReport> retrieveBugReport()
+    {
         Connection dbCon = null;
         PreparedStatement stm = null;
         ResultSet rs = null;
@@ -269,38 +311,46 @@ public class BugReport {
         String query = "SELECT * FROM BugReports";
 
         //try connecting to database
-        try {
+        try
+        {
             dbCon = ConnectionUtil.connectdb();
             stm = dbCon.prepareStatement(query);
             rs = stm.executeQuery();
             while (rs.next()) // cursor points to the first row
             {
-                String priority="";
-                String dateClosed="";
-                String developer ="";
-                if(rs.getString("priority")!=null || "".equals(rs.getString("priority"))){
+                String priority = "";
+                String dateClosed = "";
+                String developer = "";
+                if (rs.getString("priority") != null || "".equals(rs.getString("priority")))
+                {
                     priority = rs.getString("priority");
                 }
-                if(rs.getString("dateClosed")!= null ||"".equals(rs.getString("dateClosed"))){
+                if (rs.getString("dateClosed") != null || "".equals(rs.getString("dateClosed")))
+                {
                     dateClosed = rs.getString("dateClosed");
                 }
-                if(rs.getString("developer")!= null || "".equals(rs.getString("developer"))){
+                if (rs.getString("developer") != null || "".equals(rs.getString("developer")))
+                {
                     developer = rs.getString("developer");
                 }
-                
+
                 BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), priority, rs.getString("bugStatus"),
-                        rs.getString("assignee"), rs.getString("dateReported"),developer, dateClosed, rs.getString("product"), rs.getString("classification"),
+                        rs.getString("assignee"), rs.getString("dateReported"), developer, dateClosed, rs.getString("product"), rs.getString("classification"),
                         rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
                 bugReportArrayList.add(bugReport);
             }
-        } catch (SQLException ex) {
+        } catch (SQLException ex)
+        {
             ex.printStackTrace();
-        } finally {
-            try {
+        } finally
+        {
+            try
+            {
                 rs.close();
                 stm.close();
                 dbCon.close();
-            } catch (SQLException ex) {
+            } catch (SQLException ex)
+            {
                 ex.printStackTrace();
             }
         }
@@ -308,7 +358,8 @@ public class BugReport {
     }
 
     /* get all bug reports from database and store in arraylist */
-    public BugReport retrieveCurrentReport(int bugId) {
+    public BugReport retrieveCurrentReport(int bugId)
+    {
         Connection dbCon = null;
         PreparedStatement stm = null;
         ResultSet rs = null;
@@ -316,7 +367,8 @@ public class BugReport {
         String query = "SELECT * FROM BugReports WHERE bugId = ? ";
 
         //try connecting to database
-        try {
+        try
+        {
             dbCon = ConnectionUtil.connectdb();
             stm = dbCon.prepareStatement(query);
             stm.setInt(1, bugId);
@@ -327,14 +379,18 @@ public class BugReport {
                         rs.getString("assignee"), rs.getString("dateReported"), rs.getString("developer"), rs.getString("dateClosed"), rs.getString("product"), rs.getString("classification"),
                         rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
             }
-        } catch (SQLException ex) {
+        } catch (SQLException ex)
+        {
             ex.printStackTrace();
-        } finally {
-            try {
+        } finally
+        {
+            try
+            {
                 rs.close();
                 stm.close();
                 dbCon.close();
-            } catch (SQLException ex) {
+            } catch (SQLException ex)
+            {
                 ex.printStackTrace();
             }
         }
@@ -343,12 +399,14 @@ public class BugReport {
 
     /* insert submitted bug report to database */
     public void insertBugReport(String title, String bugStatus, String assignee,
-            String dateReported, String reporter, String triager, String descriptions, String product, Classification type) {
+            String dateReported, String reporter, String triager, String descriptions, String product, Classification type)
+    {
         Connection dbCon = null;
         PreparedStatement stm = null;
 
         //try connecting to database
-        try {
+        try
+        {
             dbCon = ConnectionUtil.connectdb();
             /* 6 insert elements */
             stm = dbCon.prepareStatement("INSERT INTO BugReports(title, bugStatus, dateReported, reporter, triager, assignee, descriptions, product, classification) "
@@ -364,13 +422,17 @@ public class BugReport {
             stm.setString(9, type.name());
             stm.executeUpdate(); // insert value to database
 
-        } catch (SQLException ex) {
+        } catch (SQLException ex)
+        {
             ex.printStackTrace();
-        } finally {
-            try {
+        } finally
+        {
+            try
+            {
                 stm.close();
                 dbCon.close();
-            } catch (SQLException ex) {
+            } catch (SQLException ex)
+            {
                 ex.printStackTrace();
             }
         }
@@ -378,12 +440,14 @@ public class BugReport {
 
     /* insert submitted bug report to database */
     public void updateBugReport(String bugStatus, String assignee, String product,
-            String type, String priority, String developer, String dateClosed, String bugId) {
+            String type, String priority, String developer, String dateClosed, String bugId)
+    {
         Connection dbCon = null;
         PreparedStatement stm = null;
 
         //try connecting to database
-        try {
+        try
+        {
             dbCon = ConnectionUtil.connectdb();
             /* 6 insert elements */
             stm = dbCon.prepareStatement("UPDATE BugReports "
@@ -400,158 +464,207 @@ public class BugReport {
             int rowAffected = stm.executeUpdate(); // insert value to database
             System.out.println("Rows Affected: " + rowAffected);
 
-        } catch (SQLException ex) {
+        } catch (SQLException ex)
+        {
             ex.printStackTrace();
-        } finally {
-            try {
+        } finally
+        {
+            try
+            {
                 stm.close();
                 dbCon.close();
-            } catch (SQLException ex) {
+            } catch (SQLException ex)
+            {
                 ex.printStackTrace();
             }
         }
     }
 
-    public ArrayList<BugReport> getStats(String query){
+    public ArrayList<BugReport> getStats(String query)
+    {
         Connection dbCon = null;
         PreparedStatement stm = null;
         ResultSet rs = null;
         ArrayList<BugReport> bugReportStatsArrayList = new ArrayList<>();
-        
+
         //try connecting to database
-        try {
+        try
+        {
             dbCon = ConnectionUtil.connectdb();
             stm = dbCon.prepareStatement(query);
             rs = stm.executeQuery();
-            if (query.contains("reporter")) {
+            if (query.contains("reporter"))
+            {
                 while (rs.next()) // cursor points to the first row
                 {
                     BugReport bugReport = new BugReport(rs.getString("reporter"), rs.getString("total_bugs"));
                     bugReportStatsArrayList.add(bugReport);
                 }
-            }
-            else if (query.contains("developer")) {
+            } else if (query.contains("developer"))
+            {
                 while (rs.next()) // cursor points to the first row
                 {
                     BugReport bugReport = new BugReport(rs.getString("developer"), rs.getString("total_bugs"));
                     bugReportStatsArrayList.add(bugReport);
                 }
-            }
-            else if (query.contains("MONTH")) {
+            } else if (query.contains("MONTH"))
+            {
                 while (rs.next()) // cursor points to the first row
                 {
                     BugReport bugReport = new BugReport(rs.getString("month_year"), rs.getString("total_bugs"));
                     bugReportStatsArrayList.add(bugReport);
                 }
-            }
-            else if (query.contains("week")) {
+            } else if (query.contains("week"))
+            {
                 while (rs.next()) // cursor points to the first row
                 {
                     BugReport bugReport = new BugReport(rs.getString("week_beginning"), rs.getString("total_bugs"));
                     bugReportStatsArrayList.add(bugReport);
                 }
             }
-        } catch (SQLException ex) {
+        } catch (SQLException ex)
+        {
             ex.printStackTrace();
-        } finally {
-            try {
+        } finally
+        {
+            try
+            {
                 rs.close();
                 stm.close();
                 dbCon.close();
-            } catch (SQLException ex) {
+            } catch (SQLException ex)
+            {
                 ex.printStackTrace();
             }
         }
         return bugReportStatsArrayList;
     }
-    
-    public boolean removeDuplicate(String bugId){
+
+    public boolean removeDuplicate(String bugId)
+    {
         Connection dbCon = null;
         PreparedStatement stm = null;
         boolean deleted = false;
         //try connecting to database
-        try {
+        try
+        {
             dbCon = ConnectionUtil.connectdb();
             /* 6 insert elements */
-            stm = dbCon.prepareStatement("DELETE FROM BugReports " + "WHERE bugId = ?");            
+            stm = dbCon.prepareStatement("DELETE FROM BugReports " + "WHERE bugId = ?");
             stm.setInt(1, Integer.parseInt(bugId));
             stm.execute(); // insert value to database
             deleted = true;
 
-        } catch (SQLException ex) {
+        } catch (SQLException ex)
+        {
             ex.printStackTrace();
-        } finally {
-            try {
+        } finally
+        {
+            try
+            {
                 stm.close();
                 dbCon.close();
-            } catch (SQLException ex) {
+            } catch (SQLException ex)
+            {
                 ex.printStackTrace();
             }
         }
         return deleted;
     }
-    public ArrayList<BugReport> getSearchResults(String input) {
+
+    public ArrayList<BugReport> getSearchResults(String input, int opt)
+    {
         Connection dbCon = null;
         PreparedStatement stm = null;
         ResultSet rs = null;
         ArrayList<BugReport> bugReportArrayList = new ArrayList<>();
-        
-        //try connecting to database
-        try {
-            dbCon = ConnectionUtil.connectdb();
-            String query = "SELECT * FROM BugReports WHERE (bugId LIKE ? OR priority LIKE ? OR bugStatus LIKE ? OR dateReported LIKE ? "
-                            + "OR dateClosed LIKE ? OR developer LIKE ? OR product LIKE ? OR classification LIKE ? OR reporter LIKE ?"
-                            + "OR triager LIKE ? OR descriptions LIKE ?);";
-            stm = dbCon.prepareStatement(query);
-            if (input.matches (".*\\d.*")) {
-                stm.setInt(1, Integer.parseInt(input));
-            }
-            else {
-                stm.setInt(1, 0);
-            }
-            stm.setString(2, input);
-            stm.setString(3, input);
-            stm.setString(4, input);
-            stm.setString(5, input);
-            stm.setString(6, input);
-            stm.setString(7, input);
-            stm.setString(8, input);
-            stm.setString(9, input);
-            stm.setString(10, input);
-            stm.setString(11, input);
-            rs = stm.executeQuery();            
-                while (rs.next()) // cursor points to the first row
-                {
-                    String priority="";
-                    String dateClosed="";
-                    String developer ="";
-                    if(rs.getString("priority")!=null || "".equals(rs.getString("priority"))){
-                        priority = rs.getString("priority");
-                    }
-                    if(rs.getString("dateClosed")!= null ||"".equals(rs.getString("dateClosed"))){
-                        dateClosed = rs.getString("dateClosed");
-                    }
-                    if(rs.getString("developer")!= null || "".equals(rs.getString("developer"))){
-                        developer = rs.getString("developer");
-                    }
+        String query;
 
-                    BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), priority, rs.getString("bugStatus"),
-                            rs.getString("assignee"), rs.getString("dateReported"),developer, dateClosed, rs.getString("product"), rs.getString("classification"),
-                            rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
-                    bugReportArrayList.add(bugReport);
+        //try connecting to database
+        try
+        {
+            dbCon = ConnectionUtil.connectdb();
+
+            if (opt == 1)
+            {
+                input = input.replace("%", "!%");
+                query = "SELECT * FROM BugReports WHERE title LIKE ? ESCAPE '!' ;";
+                stm = dbCon.prepareStatement(query);
+                stm.setString(1, "%" + input + "%");
+
+            } else if (opt == 2)
+            {
+                input = input.replace("%", "!%");
+                query = "SELECT * FROM BugReports WHERE assignee LIKE ? ESCAPE '!'";
+                stm = dbCon.prepareStatement(query);
+                stm.setString(1, "%" + input + "%");
+            } else if (opt == 3)
+            {
+                query = "SELECT * FROM BugReports WHERE (bugId LIKE ? OR priority LIKE ? OR bugStatus LIKE ? OR dateReported LIKE ? "
+                        + "OR dateClosed LIKE ? OR developer LIKE ? OR product LIKE ? OR classification LIKE ? OR reporter LIKE ?"
+                        + "OR triager LIKE ? OR descriptions LIKE ? ESCAPE '!');";
+                stm = dbCon.prepareStatement(query);
+                if (input.matches(".*\\d.*"))
+                {
+                    stm.setInt(1, Integer.parseInt(input));
+                } else
+                {
+                    stm.setInt(1, 0);
                 }
-            
-        } catch (SQLException ex) {
+                stm.setString(2, "%" + input + "%");
+                stm.setString(3, "%" + input + "%");
+                stm.setString(4, "%" + input + "%");
+                stm.setString(5, "%" + input + "%");
+                stm.setString(6, "%" + input + "%");
+                stm.setString(7, "%" + input + "%");
+                stm.setString(8, "%" + input + "%");
+                stm.setString(9, "%" + input + "%");
+                stm.setString(10, "%" + input + "%");
+                stm.setString(11, "%" + input + "%");
+            }
+
+//            stm = dbCon.prepareStatement(query);
+//            stm.setInt(1, Integer.parseInt(input));
+            rs = stm.executeQuery();
+            while (rs.next()) // cursor points to the first row
+            {
+                String priority = "";
+                String dateClosed = "";
+                String developer = "";
+                if (rs.getString("priority") != null || "".equals(rs.getString("priority")))
+                {
+                    priority = rs.getString("priority");
+                }
+                if (rs.getString("dateClosed") != null || "".equals(rs.getString("dateClosed")))
+                {
+                    dateClosed = rs.getString("dateClosed");
+                }
+                if (rs.getString("developer") != null || "".equals(rs.getString("developer")))
+                {
+                    developer = rs.getString("developer");
+                }
+
+                BugReport bugReport = new BugReport(rs.getString("bugId"), rs.getString("title"), priority, rs.getString("bugStatus"),
+                        rs.getString("assignee"), rs.getString("dateReported"), developer, dateClosed, rs.getString("product"), rs.getString("classification"),
+                        rs.getString("reporter"), rs.getString("triager"), rs.getString("descriptions"));
+                bugReportArrayList.add(bugReport);
+            }
+
+        } catch (SQLException ex)
+        {
             ex.printStackTrace();
-        } finally {
-            try {
+        } finally
+        {
+            try
+            {
                 rs.close();
                 stm.close();
                 dbCon.close();
-            } catch (SQLException ex) {
+            } catch (SQLException ex)
+            {
                 ex.printStackTrace();
             }
-         return bugReportArrayList;
+            return bugReportArrayList;
         }
     }
 }
